@@ -1,0 +1,214 @@
+---
+title: Go context 取消与超时：让学员查询及时停止
+date: 2026-11-08
+lesson: 16
+tags:
+  - 每日学习
+  - Golang
+  - context
+  - 超时取消
+series: daily-golang
+---
+
+# Go context 取消与超时：让学员查询及时停止
+
+上一课用 Mutex 保护分数汇总，用 WaitGroup 等待任务完成。这节课换一个问题：如果调用方已经不需要结果，或查询超出了等待时间，怎样把“停止工作”的意图传给下游？
+
+前置课程是[第 15 课：sync 包与竞态检测](/docs/golang/daily-golang/lesson-15)，取消通知沿用[第 14 课](/docs/golang/daily-golang/lesson-14)的理解。继续使用“小李，当前分数 63”的样例，本课聚焦 `context.Context`、主动取消、超时与 HTTP 请求中的传递，不展开文件操作、JSON 或完整 API 路由。
+
+## 学习目标
+
+- 把 `context.Context` 作为函数的第一个参数，沿调用链传递。
+- 使用 `WithCancel`、`WithTimeout`，区分主动取消和截止时间到达。
+- 在可能等待的位置监听 `ctx.Done()`，并用 `ctx.Err()` 返回原因。
+- 在 HTTP Handler 中传递 `r.Context()`，不切断请求的取消关系。
+
+## 核心概念
+
+### 1. Context 传递的是工作范围，不是强制终止指令
+
+`context.Context` 可以携带截止时间、取消信号和请求范围的值。它不是 goroutine，也不会强制杀掉正在执行的代码；任务只有检查信号，或调用支持 context 的库函数，才能及时停止。
+
+常见约定是 `func query(ctx context.Context, ...) ...`：显式传参，参数名叫 `ctx`，不传 `nil`，也不要为了省事把每次请求的 context 存进长期复用的结构体。顶层命令行程序可用 `context.Background()` 建立根 context；下游函数应接收已有 context，而不是自行重新建立根。
+
+Context 可以被多个 goroutine 同时使用，但不会自动保护业务数据。上一课的 Mutex 和 WaitGroup 仍有各自用途：context 通知取消，不替代锁，也不证明任务已经退出。
+
+### 2. 派生 context 把取消向下传播
+
+- `context.WithCancel(parent)` 返回子 context 和 `cancel` 函数，调用 `cancel()` 主动请求取消。
+- `context.WithTimeout(parent, duration)` 为子 context 增加等待预算。
+- `context.WithDeadline(parent, deadline)` 使用绝对截止时间，本课示例只用 Timeout。
+
+父 context 取消会影响子 context；取消子 context 不会反向取消父 context。子 context 不能延长父级已有的更早截止时间。
+
+拿到 `cancel` 后通常马上写 `defer cancel()`，保证函数退出时释放关联资源；即使超时会自动发生，也应调用它。重复调用同一个 cancel 是安全的。循环中若每轮都创建 context，应在每轮工作完成后及时取消，或抽成小函数，不要把所有清理都拖到外层函数退出。
+
+### 3. Done 是信号，Err 是原因
+
+`ctx.Done()` 返回用于通知取消的只读 channel。未取消时等待它会阻塞，取消后通道关闭；没有取消能力的根 context，其 Done 可以是 `nil`，放在 `select` 中该分支不会就绪。不要自己关闭这个通道。
+
+`ctx.Err()` 在未取消时为 `nil`，主动取消后为 `context.Canceled`，截止时间到达后为 `context.DeadlineExceeded`。用 `errors.Is` 判断，方便处理之后可能被包装的错误。
+
+工作函数既可以在入口检查 `ctx.Err()`，也要在等待操作时用 `select` 监听 Done。如果执行长计算，需要在合适的循环边界检查；如果调用不支持 context 的阻塞函数，外面包一层 context 并不会让它自动中断。
+
+`select` 不保证取消分支优先。下面示例在入口先检查取消，让“开始前就已取消”的演示确定可复现；若任务完成与取消随后同时发生，仍不能承诺总是选择取消。
+
+### 4. HTTP 请求已经有自己的 context
+
+服务端 Handler 应从 `r.Context()` 开始向下传递。对于传入请求，客户端连接关闭、HTTP/2 请求取消，或 `ServeHTTP` 返回，都可能结束这个请求的 context。Handler 需要更短的业务预算时，可以基于它派生超时 context。
+
+不要在 Handler 里改用 `context.Background()` 调下游，否则请求取消将无法沿这条链传播。向其他 HTTP 服务发请求时，可用 `http.NewRequestWithContext(ctx, ...)` 绑定同一工作范围。
+
+HTTP 状态码与 context 错误不是自动一一对应的：取消请求时客户端可能已经离开，服务端写响应也未必能送达。本课用内存测试演示分支，暂把取消映射为 408、超时映射为 504，仅作为应用约定，不是所有服务必须遵守的规则。
+
+## 代码示例
+
+### 示例一：正常完成、主动取消、超时
+
+在新目录执行：
+
+```bash
+mkdir lesson16
+cd lesson16
+go mod init example.com/lesson16
+```
+
+把下面完整程序保存为 `main.go`。`time.NewTimer` 只模拟一次耗时查询，不使用 `Sleep` 猜测 goroutine 的调度顺序。
+
+```go
+package main
+
+import (
+    "context"
+    "errors"
+    "fmt"
+    "time"
+)
+
+func querySummary(ctx context.Context) (string, error) {
+    if err := ctx.Err(); err != nil {
+        return "", err
+    }
+    timer := time.NewTimer(10 * time.Millisecond)
+    defer timer.Stop()
+
+    select {
+    case <-ctx.Done():
+        return "", ctx.Err()
+    case <-timer.C:
+        return "小李，当前分数 63", nil
+    }
+}
+
+func main() {
+    summary, err := querySummary(context.Background())
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(summary)
+
+    canceledCtx, cancel := context.WithCancel(context.Background())
+    defer cancel()
+    cancel()
+    _, err = querySummary(canceledCtx)
+    fmt.Println("主动取消：", errors.Is(err, context.Canceled))
+
+    timeoutCtx, stop := context.WithTimeout(context.Background(), 0)
+    defer stop()
+    _, err = querySummary(timeoutCtx)
+    fmt.Println("超时退出：", errors.Is(err, context.DeadlineExceeded))
+}
+```
+
+运行：
+
+```bash
+gofmt -w main.go
+go vet ./...
+go run .
+```
+
+预期输出：
+
+```text
+小李，当前分数 63
+主动取消： true
+超时退出： true
+```
+
+这里的 `0` 让截止时间立即到达，适合观察可重复的超时分支，不代表真实查询应配置零预算。主动取消也在调用前发生，避免把“某次机器跑得快”当作正确性依据。函数内的 `select` 则负责处理查询等待期间到达的取消。
+
+### 示例二：从 HTTP 请求传到查询函数
+
+保留前面 `main.go` 的 imports 和 `querySummary`，把原来的 `main` 函数**替换**为以下代码，并在 import 列表中新增 `net/http`、`net/http/httptest` 和 `strings`。不要同时保留两个 main。
+
+`httptest` 是标准库的 HTTP 测试工具：这里直接调用 Handler，用 `ResponseRecorder` 记录响应，无需开放端口，也不需要先学习路由与 JSON。
+
+```go
+func summaryHandler(w http.ResponseWriter, r *http.Request) {
+    ctx, cancel := context.WithTimeout(r.Context(), time.Second)
+    defer cancel()
+
+    summary, err := querySummary(ctx)
+    if errors.Is(err, context.DeadlineExceeded) {
+        http.Error(w, "查询超时", http.StatusGatewayTimeout)
+        return
+    }
+    if errors.Is(err, context.Canceled) {
+        http.Error(w, "查询已取消", http.StatusRequestTimeout)
+        return
+    }
+    if err != nil {
+        http.Error(w, "查询失败", http.StatusInternalServerError)
+        return
+    }
+    fmt.Fprintln(w, summary)
+}
+
+func recordRequest(label string, ctx context.Context) {
+    req := httptest.NewRequest(http.MethodGet, "/summary", nil)
+    req = req.WithContext(ctx)
+    recorder := httptest.NewRecorder()
+    summaryHandler(recorder, req)
+    fmt.Printf("%s：%d %s\n", label, recorder.Code,
+        strings.TrimSpace(recorder.Body.String()))
+}
+
+func main() {
+    recordRequest("正常请求", context.Background())
+
+    ctx, cancel := context.WithCancel(context.Background())
+    defer cancel()
+    cancel()
+    recordRequest("取消请求", ctx)
+
+    ctx, stop := context.WithTimeout(context.Background(), 0)
+    defer stop()
+    recordRequest("过期请求", ctx)
+}
+```
+
+再次执行 `gofmt -w main.go`、`go vet ./...` 和 `go run .`，预期输出：
+
+```text
+正常请求：200 小李，当前分数 63
+取消请求：408 查询已取消
+过期请求：504 查询超时
+```
+
+正常请求经过约 10 毫秒的模拟查询后完成；另外两次的父 context 已经结束，因此 Handler 新增的 1 秒预算也不能让它们恢复。
+
+这个测试验证的是“请求 context → Handler 派生 context → 查询”的传递与错误分支，不是网络断连实验；真实断连后不能依赖客户端一定能收到上面的 408 响应。代码也没有启动独立后台任务：查询函数直接返回，Handler 不会把已取消的请求遗留给无人等待的 goroutine。
+
+## 练习
+
+1. 回到示例一，把零预算改成 `time.Hour`，运行并确认最后一行变成 `超时退出： false`。它现在正常完成；试着同时检查 `err == nil`，不要只用“不是超时”判断成功。
+2. 验证异步查询能够退出：在示例一的副本中把查询计时器改成 `time.Hour`。创建 WithCancel 子 context，在 goroutine 中调用查询，并把返回错误发送到容量为 1 的 error channel；主流程调用 cancel 后接收错误，检查它为 `context.Canceled`。不要用 Sleep 等待任务结束，以收到错误作为查询返回的确认。调度顺序不固定，这个练习可能由入口检查或 select 处理取消，并不证明取消一定发生在等待开始之后。
+3. 在示例二的副本里把 `WithTimeout(r.Context(), ...)` 改成 `WithTimeout(context.Background(), ...)`。预测并验证：取消请求与过期请求都会失去父级信号，得到 200。实验后恢复 `r.Context()`。
+4. 只做代码阅读：如果查询函数改用 `time.Sleep(time.Hour)`，随后才检查 context，为什么设置 1 秒超时也不能让它及时返回？如果启动 goroutine 后仅调用 cancel，为什么仍不能证明它已经退出？
+
+自查标准：能指出根 context、父子传递点、cancel 的归属与清理位置，能区分“取消已发出”“工作已返回”“响应已送达”这三个不同事件。
+
+## 小结
+
+Context 把取消与时间预算沿调用链向下传递，工作函数仍要主动响应。入口检查处理已结束的请求，等待处监听 Done 处理执行过程中的取消，Err 用于解释退出原因。HTTP Handler 从 `r.Context()` 派生业务超时，不用新的 Background 切断请求关系。Context 不替代锁或完成等待，也不保证取消后的响应可送达。下一课再学习标准库 io 与文件资源的读写、关闭。
