@@ -11,4 +11,4 @@ permissions:
 
 jobs:
   browser-smoke:
-    uses: Acongm/chat/.github/workflows/browser-smoke.yml@74f2c9ab03a65d84c882cb66836d92e042598951
+    uses: Acongm/chat/.github/workflows/browser-smoke.yml@80144c7a212dfc6e411e95a2f709cc9707dac584
