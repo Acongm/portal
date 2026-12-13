@@ -101,6 +101,30 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible();
   });
 
+  test('mobile docs keep the model and send controls usable in both themes', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 760 });
+    await installQualityGateMocks(page);
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto('/docs/core');
+      await openDocsDrawer(page);
+      const composer = await readyComposer(page);
+      const model = page.getByRole('combobox', { name: 'DeepSeek 模型' });
+      await expect(model).toHaveValue('deepseek-flash');
+      await expect(model).toBeInViewport({ ratio: 1 });
+      await model.selectOption('deepseek-v4-pro');
+      await expect(model).toHaveValue('deepseek-v4-pro');
+      await composer.fill('mobile ' + scheme);
+      const send = page.getByTitle('发送');
+      await expect(send).toBeInViewport({ ratio: 1 });
+      const post = page.waitForRequest((r) => r.url().endsWith('/messages/stream'));
+      await send.click();
+      expect((await post).postDataJSON()).toHaveProperty('model', 'deepseek-v4-pro');
+      await expect(page.getByText('mobile ' + scheme)).toBeVisible();
+      await expect(page.getByTitle('停止')).toHaveCount(0);
+    }
+  });
+
   test('docs A/B pages keep separate chat pointers and transcripts', async ({ page }) => {
     await installQualityGateMocks(page);
     await page.goto('/docs/core');

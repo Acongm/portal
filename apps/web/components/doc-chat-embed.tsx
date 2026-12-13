@@ -99,7 +99,7 @@ export function DocChatEmbed({
       tags: [],
       historyMode: 'long',
       callSourcePrefix: 'portal',
-      enableThinking: false,
+      defaultModel: 'deepseek-flash',
       chatId: chatId ?? undefined,
       chatsBaseUrl: CHAT_BASE,
       accessToken,
