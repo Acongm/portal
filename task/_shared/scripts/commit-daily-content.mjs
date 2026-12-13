@@ -29,19 +29,24 @@ function run(cmd, args, options = {}) {
   return result;
 }
 
+const branch = run('git', ['branch', '--show-current'], { stdio: 'pipe' }).stdout.trim();
+if (branch !== 'main') throw new Error('Daily content must run on main');
+if (!/^[a-zA-Z0-9_-]+$/.test(slug)) throw new Error('Invalid daily slug');
 run('git', ['add', '--', ...files]);
 
-const diff = spawnSync('git', ['diff', '--cached', '--quiet'], { cwd: repoRoot });
+const diff = spawnSync('git', ['diff', '--cached', '--quiet', '--', ...files], { cwd: repoRoot });
 if (diff.status === 0) {
   console.log('No staged changes; skip commit.');
   process.exit(0);
 }
 
+if (diff.status !== 1) throw new Error('Could not inspect staged content');
+
 const message = config.commitMessage
   ? config.commitMessage.replace('{{slug}}', slug).replace('{{date}}', date ?? slug)
   : `chore(${taskId}): add ${slug}`;
 
-run('git', ['commit', '-m', message]);
+run('git', ['commit', '--only', '-m', message, '--', ...files]);
 run('git', ['push', 'origin', 'main']);
 
 console.log(JSON.stringify({ committed: true, taskId, slug, files }, null, 2));

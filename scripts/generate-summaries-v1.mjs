@@ -39,7 +39,7 @@ const snapshot = restored.snapshot;
 const serviceId = process.env.PORTAL_SERVICE_ID || 'portal-ci';
 const serviceKeySet = Boolean(process.env.PORTAL_SERVICE_KEY);
 console.log(
-  `[generate-summaries-v1] env model=${model} baseUrl=${baseUrl} apiKey=${apiKey ? 'set' : 'missing'} restore=${restored.source} caller=svc:${serviceId} serviceKey=${serviceKeySet ? 'set' : 'missing'}`,
+  `[generate-summaries-v1] env model=${model} origin=${new URL(baseUrl).origin} apiKey=${apiKey ? 'set' : 'missing'} restore=${restored.source} caller=svc:${serviceId} serviceKey=${serviceKeySet ? 'set' : 'missing'}`,
 );
 
 if (!apiKey && provider !== 'mock' && !dryRun) {

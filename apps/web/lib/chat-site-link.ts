@@ -1,6 +1,6 @@
 import {
   buildChatSiteUrl as catalogBuildChatSiteUrl,
-} from '@acongm/kb-catalog';
+} from '@acongm-peng/kb-catalog';
 import { getDocModulesRegistry } from '@/lib/modules.registry';
 
 const DEFAULT_CHAT_BASE =

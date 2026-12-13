@@ -4,14 +4,14 @@ import { useEffect, useState } from 'react';
 import {
   buildArticleIndex,
   type ArticleIndexEntry,
-} from '@acongm/kb-catalog';
-import { loadSummaryV1Snapshot } from '@acongm/agent-session-sdk';
+} from '@acongm-peng/kb-catalog';
+import { DEFAULT_SUMMARIES_URL, loadSummaryV1Snapshot } from '@acongm-peng/agent-session-sdk';
 
-const DEFAULT_SUMMARIES_URL =
-  process.env.NEXT_PUBLIC_SUMMARIES_URL || '/summaries.v1.json';
+const summariesEndpoint =
+  process.env.NEXT_PUBLIC_SUMMARIES_URL || DEFAULT_SUMMARIES_URL;
 
 /** portal 文档站：加载构建期 summaries 供 @/+ 知识检索 */
-export function usePortalArticleIndex(summariesUrl = DEFAULT_SUMMARIES_URL) {
+export function usePortalArticleIndex(summariesUrl = summariesEndpoint) {
   const [articles, setArticles] = useState<ArticleIndexEntry[]>([]);
   const [loading, setLoading] = useState(true);
 
