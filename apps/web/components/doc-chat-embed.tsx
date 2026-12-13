@@ -8,11 +8,13 @@ import {
   createArticleRef,
   searchKnowledgeCatalog,
   type KnowledgeRef,
+  type ArticleIndexEntry,
   type KnowledgeSearchHit,
 } from '@acongm-peng/kb-catalog';
 import { extractDocPageContent, moduleKeyFromLegacyPath } from '@/lib/doc-chat-path';
 import { getDocModulesRegistry } from '@/lib/modules.registry';
-import { usePortalArticleIndex } from '@/lib/use-portal-article-index';
+import { DEFAULT_SUMMARIES_URL } from '@acongm-peng/agent-session-sdk';
+import type { ChatUiMessage } from '@acongm-peng/kb-types';
 
 const CHAT_BASE = '/api/chats';
 
@@ -28,11 +30,13 @@ function pointerKey(userId: string, pagePath: string): string {
 export function DocChatEmbed({
   pagePath,
   summaryPath,
+  initialMessages,
   pathname,
   title,
 }: {
   pagePath: string;
   summaryPath: string;
+  initialMessages: ChatUiMessage[];
   pathname: string;
   title: string;
 }) {
@@ -44,7 +48,6 @@ export function DocChatEmbed({
   const [chips, setChips] = useState<KnowledgeRef[]>(() => [
     createArticleRef({ moduleKey, pagePath: summaryPath, title }),
   ]);
-  const articleIndex = usePortalArticleIndex();
   const registry = useMemo(() => getDocModulesRegistry(), []);
   const pagePointerKey = useCallback((uid: string) => pointerKey(uid, pagePath), [pagePath]);
   const prepareAuth = useCallback(async () => {
@@ -97,6 +100,7 @@ export function DocChatEmbed({
       title: primary?.title || title,
       content: primary?.pagePath === summaryPath ? content || undefined : undefined,
       tags: [],
+      summariesUrl: process.env.NEXT_PUBLIC_SUMMARIES_URL || DEFAULT_SUMMARIES_URL,
       historyMode: 'long',
       callSourcePrefix: 'portal',
       defaultModel: 'deepseek-flash',
@@ -127,15 +131,15 @@ export function DocChatEmbed({
   ]);
 
   const resolveMentionHits = useCallback(
-    (query: string): KnowledgeSearchHit[] =>
+    (query: string, articles?: ArticleIndexEntry[]): KnowledgeSearchHit[] =>
       searchKnowledgeCatalog({
         registry,
         isolation: { allowedDomains: [], allowedModules: [] },
-        articles: articleIndex.articles,
+        articles,
         query,
         limit: 16,
       }),
-    [registry, articleIndex.articles],
+    [registry],
   );
 
   const blockedByRestore = Boolean(restoreError);
@@ -146,7 +150,8 @@ export function DocChatEmbed({
     chatReady,
     restoreError,
   });
-  const effectiveSeedMessages = blockedByRestore ? [] : seedMessages;
+  // Provide just this page's card. The client downloads the full index on @/+ only.
+  const effectiveSeedMessages = blockedByRestore || !chatReady ? [] : seedMessages ?? initialMessages;
 
   return (
     <DocsChatShell

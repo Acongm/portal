@@ -1,3 +1,5 @@
+import { buildSummaryCardContent, findSummaryV1ByPath } from '@acongm-peng/agent-session-sdk';
+import summaries from '@/public/summaries-v1.json';
 import { DocChatEmbed } from '@/components/doc-chat-embed';
 import { filePathToLegacyPagePath } from '@/lib/summary-path.mjs';
 import { getDocModulesRegistry } from '@/lib/modules.registry';
@@ -41,6 +43,12 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
         key={pagePath}
         pagePath={pagePath}
         summaryPath={summaryPath}
+        initialMessages={[{
+          id: 'summary-' + summaryPath,
+          role: 'assistant',
+          content: buildSummaryCardContent(findSummaryV1ByPath(summaries, summaryPath)),
+          isSummary: true,
+        }]}
         pathname={page.url}
         title={page.data.title}
       />

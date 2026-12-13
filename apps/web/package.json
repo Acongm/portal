@@ -15,7 +15,7 @@
     "@acongm-peng/agent-session-sdk": "0.3.1",
     "@acongm-peng/assistant-ui-theme": "0.3.0",
     "@acongm-peng/auth-client": "0.3.0",
-    "@acongm-peng/chat-ui": "0.3.2",
+    "@acongm-peng/chat-ui": "0.3.4",
     "@acongm-peng/kb-catalog": "0.3.1",
     "@acongm-peng/kb-types": "0.3.1",
     "@acongm-peng/ui-theme": "0.3.0",
