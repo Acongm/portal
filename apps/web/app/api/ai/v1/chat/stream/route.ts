@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 const UPSTREAM =
   process.env.AI_CHAT_UPSTREAM_URL?.trim() ||
-  'https://api.acongm.com/api/ai/v1/chat/stream';
+  (process.env.VERCEL_ENV === 'production' ? 'https://api.acongm.com/api/ai/v1/chat/stream' : '');
 
 const FORWARD_HEADERS = [
   'content-type',
@@ -26,6 +26,7 @@ const FORWARD_HEADERS = [
  * 同源 SSE 代理：本地 / Preview 可绕过 CORS；生产也可走此路径。
  */
 export async function POST(request: NextRequest) {
+  if (!UPSTREAM) return new Response(null, { status: 503 });
   const body = await request.text();
   const headers = new Headers();
   for (const name of FORWARD_HEADERS) {
@@ -46,7 +47,7 @@ export async function POST(request: NextRequest) {
       method: 'POST',
       headers,
       body,
-      // 流式透传
+      signal: request.signal,
       cache: 'no-store',
     });
   } catch (error) {
