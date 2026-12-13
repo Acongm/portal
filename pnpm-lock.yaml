@@ -27,8 +27,8 @@ importers:
         specifier: 0.3.0
         version: 0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/chat-ui':
-        specifier: 0.3.2
-        version: 0.3.2(@acongm-peng/auth-client@0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))
+        specifier: 0.3.4
+        version: 0.3.4(@acongm-peng/auth-client@0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))
       '@acongm-peng/kb-catalog':
         specifier: 0.3.1
         version: 0.3.1
@@ -120,8 +120,8 @@ packages:
       '@supabase/supabase-js': ^2.49.1
       react: ^19.0.0
 
-  '@acongm-peng/chat-ui@0.3.2':
-    resolution: {integrity: sha512-n53PktNdzld31pBaQMYLiNXqk4BUxZzei0ft/3lvhtg2YyF0NubVFeGy/rks5QtKY10/62z2DOq3nCmjyr+R5w==}
+  '@acongm-peng/chat-ui@0.3.4':
+    resolution: {integrity: sha512-gZr6BHKyIIcN9DPVQk3QDqrJpCICPIsatrDKlT/jGhUc7cFvuwJX2g386YeThCm9N5dkukgBPLgnBGIdduweUQ==}
     peerDependencies:
       '@acongm-peng/auth-client': 0.3.0
       react: ^19.0.0
@@ -3167,7 +3167,7 @@ snapshots:
       - date-fns
       - react-dom
 
-  '@acongm-peng/chat-ui@0.3.2(@acongm-peng/auth-client@0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))':
+  '@acongm-peng/chat-ui@0.3.4(@acongm-peng/auth-client@0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))':
     dependencies:
       '@acongm-peng/agent-session-sdk': 0.3.1
       '@acongm-peng/assistant-ui-theme': 0.3.0

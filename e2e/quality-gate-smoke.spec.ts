@@ -49,6 +49,10 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
 
   test('daily-news page mounts the docs assistant drawer', async ({ page }) => {
     await installQualityGateMocks(page);
+    const snapshots: string[] = [];
+    page.on('request', (req) => {
+      if (req.url().endsWith('/summaries-v1.json')) snapshots.push(req.url());
+    });
     await page.goto('/docs/news/daily-news/2026-08-18');
     await expect(page.locator('#nd-page h1').first()).toContainText('2026年8月18日');
     await expect(page.locator('#nd-page p').first()).toHaveText(/\S+/);
@@ -58,17 +62,32 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
       timeout: 30_000,
     });
     await expect(page.locator('.acongm-chat-rd .acongm-gpt-thread')).toBeVisible();
+    expect(snapshots).toHaveLength(0);
   });
 
   test('docs knowledge picker opens above the composer and stays in view', async ({ page }) => {
     await installQualityGateMocks(page);
+    let snapshots = 0;
+    await page.route('**/summaries-v1.json', (route) => {
+      snapshots++;
+      if (snapshots === 1) return route.fulfill({ status: 503, body: 'unavailable' });
+      return route.fulfill({
+        json: { version: 1, files: { '/core/PickerArticle.mdx': { status: 'success' } } },
+      });
+    });
     await page.goto('/docs/core');
     await page.getByRole('button', { name: /AI 阅读助手|AI 助手/ }).click();
     await expect(page.locator('.acongm-gpt-composer__input')).toBeEnabled({
       timeout: 30_000,
     });
 
-    await page.getByRole('button', { name: '添加知识' }).click();
+    expect(snapshots).toBe(0);
+    const add = page.getByRole('button', { name: '添加知识' });
+    const failure = page.waitForResponse(
+      (res) => res.url().endsWith('/summaries-v1.json') && res.status() === 503,
+    );
+    await add.click();
+    await failure;
     const menu = page.getByRole('listbox', { name: '关联知识' });
     await expect(menu).toBeVisible();
 
@@ -86,6 +105,16 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
 
     await page.keyboard.press('Escape');
     await expect(menu).toHaveCount(0);
+    await expect(add).toBeVisible();
+    await add.click();
+    await expect.poll(() => snapshots).toBe(2);
+    await expect(menu).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveCount(0);
+    await expect(add).toBeVisible();
+    await add.click();
+    await expect(menu).toBeVisible();
+    expect(snapshots).toBe(2);
   });
 
   test('docs drawer restores history after close, reopen, and refresh', async ({ page }) => {
@@ -176,6 +205,45 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
       timeout: 30_000,
     });
     await expect(page.getByText('message for doc golang')).toHaveCount(0);
+  });
+
+  test('loading the previous page keeps the latest drawer reply', async ({ page }) => {
+    await installQualityGateMocks(page);
+    await page.addInitScript(({ userId, pagePath, chatId }) => {
+      localStorage.setItem(`acongm.portal.chat.v2:${userId}:${pagePath}`, chatId);
+    }, { userId: MOCK_USER_ID, pagePath: CORE_PAGE_PATH, chatId: MOCK_CHAT_ID });
+    const history = Array.from({ length: 120 }, (_, i) => ({
+      id: 'row-' + i,
+      chat_id: MOCK_CHAT_ID,
+      user_id: MOCK_USER_ID,
+      parent_message_id: i ? 'row-' + (i - 1) : null,
+      created_at: new Date(i * 1000).toISOString(),
+      role: i % 2 ? 'assistant' : 'user',
+      parts: [{ type: 'text', text: '文档历史 ' + i }],
+      metadata: {},
+    }));
+    const url = '/api/chats/' + MOCK_CHAT_ID;
+    await page.route((request) => request.pathname === url, (route) => route.fulfill({
+      json: {
+        chat: { id: MOCK_CHAT_ID, user_id: MOCK_USER_ID, page_path: CORE_PAGE_PATH },
+        messages: history.slice(20), prevCursor: 'row-20',
+      },
+    }));
+    await page.route((request) => request.pathname === url + '/messages', (route) => route.fulfill({
+      json: { messages: history.slice(0, 20), prevCursor: null },
+    }));
+    await page.goto('/docs/core');
+    await openDocsDrawer(page);
+    await expect(page.getByText('文档历史 119', { exact: true })).toBeVisible();
+    const composer = await readyComposer(page);
+    await composer.fill('上翻前的追问');
+    await page.getByTitle('发送').click();
+    const answer = page.getByText(FIRST_ASSISTANT_REPLY, { exact: true });
+    await expect(answer).toBeVisible();
+    await page.locator('.acongm-gpt-thread__viewport').evaluate((node) => node.scrollTo(0, 0));
+    await expect(page.getByText('文档历史 0', { exact: true })).toBeVisible();
+    await expect(page.getByText('上翻前的追问', { exact: true })).toHaveCount(1);
+    await expect(answer).toHaveCount(1);
   });
 
   test('history restore failures surface retry and avoid a second transcript', async ({
