@@ -78,12 +78,17 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await page.goto('/docs/core');
     await openDocsDrawer(page);
     const composer = await readyComposer(page);
+    const formattedReply = page
+      .locator('.acongm-gpt-md')
+      .getByRole('paragraph')
+      .filter({ hasText: FIRST_ASSISTANT_REPLY });
     await composer.fill('persist drawer history');
     await page.getByTitle('发送').click();
     await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible({
       timeout: 30_000,
     });
 
+    await expect(formattedReply).toHaveText(FIRST_ASSISTANT_REPLY);
     await page.getByRole('button', { name: '关闭助手' }).click();
     await expect(page.getByRole('heading', { name: 'AI 阅读助手' })).toHaveCount(0);
 
@@ -99,6 +104,7 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
       timeout: 30_000,
     });
     await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible();
+    await expect(formattedReply).toHaveText(FIRST_ASSISTANT_REPLY);
   });
 
   test('mobile docs keep the model and send controls usable in both themes', async ({ page }) => {
