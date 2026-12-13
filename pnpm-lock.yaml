@@ -18,8 +18,8 @@ importers:
   apps/web:
     dependencies:
       '@acongm-peng/agent-session-sdk':
-        specifier: 0.3.0
-        version: 0.3.0
+        specifier: 0.3.1
+        version: 0.3.1
       '@acongm-peng/assistant-ui-theme':
         specifier: 0.3.0
         version: 0.3.0
@@ -27,14 +27,14 @@ importers:
         specifier: 0.3.0
         version: 0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/chat-ui':
-        specifier: 0.3.0
-        version: 0.3.0(@acongm-peng/auth-client@0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))
+        specifier: 0.3.1
+        version: 0.3.1(@acongm-peng/auth-client@0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))
       '@acongm-peng/kb-catalog':
-        specifier: 0.3.0
-        version: 0.3.0
+        specifier: 0.3.1
+        version: 0.3.1
       '@acongm-peng/kb-types':
-        specifier: 0.3.0
-        version: 0.3.0
+        specifier: 0.3.1
+        version: 0.3.1
       '@acongm-peng/ui-theme':
         specifier: 0.3.0
         version: 0.3.0
@@ -108,8 +108,8 @@ importers:
 
 packages:
 
-  '@acongm-peng/agent-session-sdk@0.3.0':
-    resolution: {integrity: sha512-wUa24sr2O4o/idP9XAmNY51DmxcbdKRcG1f5EwpQD6Zx+5q29C2BwG8OExYonopqQuYnjlj0p/AYRWxBt6DBEw==}
+  '@acongm-peng/agent-session-sdk@0.3.1':
+    resolution: {integrity: sha512-XzRZElLDidH7Yg9wzduXYQ9cfGP5NtcV5cfbmazz5a4eTj56bKX6jur4O3wqEfKP1R3or1/IE4APHsnHS+3+wQ==}
 
   '@acongm-peng/assistant-ui-theme@0.3.0':
     resolution: {integrity: sha512-zmSAZ/cVFirJXJbQ2bb8immTsRLvvf3RGLxJz7yzCIF3MroN38LQyXOAplfWRLA2EE0uc3gTdAsj2SPZKgTOUA==}
@@ -120,8 +120,8 @@ packages:
       '@supabase/supabase-js': ^2.49.1
       react: ^19.0.0
 
-  '@acongm-peng/chat-ui@0.3.0':
-    resolution: {integrity: sha512-LL4LhmxEwCN1YF7UjObd0RhGBWy4eLo7OSLKdMT7mz9d6P5vV1SWXhbKgQdEsKmCAdFSwhlgkwZckopb7XR2gA==}
+  '@acongm-peng/chat-ui@0.3.1':
+    resolution: {integrity: sha512-P7vR7i7dyA2KTYEweOhHs2NhZbd46ynEZ5hEIngYS2KdVR1Tl9tYvsANWU9ndZoU2bVdwsbpXIw6tnaUvN+L4Q==}
     peerDependencies:
       '@acongm-peng/auth-client': 0.3.0
       react: ^19.0.0
@@ -131,11 +131,11 @@ packages:
     resolution: {integrity: sha512-taXOqQbXhEESsxPNYCVmTo+Xj4NHuNJX9vR4DuPBbhq6619WC7I3usgS0QHw0c7OPkmT+p6HJNj0xJ2OWGoa7A==}
     hasBin: true
 
-  '@acongm-peng/kb-catalog@0.3.0':
-    resolution: {integrity: sha512-t81Bv2AdcIqoJVN7buWu7jytFjNnJQo+yFrAPCVNlycZm1hKp6pinskTaCRkITEgJEPsPpi2iDIcO3E2z9VBLQ==}
+  '@acongm-peng/kb-catalog@0.3.1':
+    resolution: {integrity: sha512-QYZBvxmQ+4OeqkMcoRs3RSve/XKiH18TNj+koKPY4iEy4BLJGqqffntlAkUBPMoLhGCbANLYCCC6DT6hrLJYlA==}
 
-  '@acongm-peng/kb-types@0.3.0':
-    resolution: {integrity: sha512-rT+kPYo9nWhOfw/ho3kP/wGU81H/xYSFiZaouQtF31zHGEQu5Z862CSWiEebsG9FFYFA7OC59baoySOeGjjtbg==}
+  '@acongm-peng/kb-types@0.3.1':
+    resolution: {integrity: sha512-Kj5DmNBUim7Jsrek7Hp8BJN3hS9b+A142L0gq2yfte8EQ7VzE0QoxpmViVDl3blR2COMi4KHHjmeL7YPftJmqw==}
 
   '@acongm-peng/ui-theme@0.3.0':
     resolution: {integrity: sha512-IkQqWw3kCAzDbvX6pJXdZOLTcWRVgNQcjlkB9Z3uAT7DDGMppKZAKffJDHdktaqTqH6gPf+bwQhVuvjDVI5eSA==}
@@ -3146,9 +3146,9 @@ onlyBuiltDependencies:
 
 snapshots:
 
-  '@acongm-peng/agent-session-sdk@0.3.0':
+  '@acongm-peng/agent-session-sdk@0.3.1':
     dependencies:
-      '@acongm-peng/kb-types': 0.3.0
+      '@acongm-peng/kb-types': 0.3.1
       eventsource-parser: 4.1.3
 
   '@acongm-peng/assistant-ui-theme@0.3.0':
@@ -3167,13 +3167,13 @@ snapshots:
       - date-fns
       - react-dom
 
-  '@acongm-peng/chat-ui@0.3.0(@acongm-peng/auth-client@0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))':
+  '@acongm-peng/chat-ui@0.3.1(@acongm-peng/auth-client@0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))':
     dependencies:
-      '@acongm-peng/agent-session-sdk': 0.3.0
+      '@acongm-peng/agent-session-sdk': 0.3.1
       '@acongm-peng/assistant-ui-theme': 0.3.0
       '@acongm-peng/auth-client': 0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@acongm-peng/kb-catalog': 0.3.0
-      '@acongm-peng/kb-types': 0.3.0
+      '@acongm-peng/kb-catalog': 0.3.1
+      '@acongm-peng/kb-types': 0.3.1
       '@acongm-peng/ui-theme': 0.3.0
       '@assistant-ui/react': 0.15.40(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))
       '@assistant-ui/react-markdown': 0.14.27(@assistant-ui/react@0.15.40(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8)))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -3200,11 +3200,11 @@ snapshots:
     dependencies:
       yaml: 2.9.0
 
-  '@acongm-peng/kb-catalog@0.3.0':
+  '@acongm-peng/kb-catalog@0.3.1':
     dependencies:
-      '@acongm-peng/kb-types': 0.3.0
+      '@acongm-peng/kb-types': 0.3.1
 
-  '@acongm-peng/kb-types@0.3.0': {}
+  '@acongm-peng/kb-types@0.3.1': {}
 
   '@acongm-peng/ui-theme@0.3.0': {}
 
