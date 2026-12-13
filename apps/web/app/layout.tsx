@@ -34,6 +34,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <RootProvider
           theme={{
+            attribute: ['class', 'data-theme'],
             defaultTheme: 'system',
             enableSystem: true,
           }}

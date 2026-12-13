@@ -30,6 +30,21 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
       timeout: 30_000,
     });
     await expect(page.getByRole('button', { name: '登录' })).toBeVisible();
+
+    const root = page.locator('html');
+    const theme = page.locator('[data-theme-toggle]:visible');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await theme.getByRole('button', { name: 'Dark', exact: true }).click();
+    await expect(root).toHaveClass(/\bdark\b/);
+    await expect(root).toHaveAttribute('data-theme', 'dark');
+    await theme.getByRole('button', { name: 'System', exact: true }).click();
+    await expect(root).toHaveAttribute('data-theme', 'light');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(root).toHaveAttribute('data-theme', 'dark');
+    await expect.poll(async () => {
+      const cookies = await page.context().cookies();
+      return cookies.find((cookie) => cookie.name === 'acongm-theme')?.value;
+    }).toBe('system');
   });
 
   test('daily-news page mounts the docs assistant drawer', async ({ page }) => {
