@@ -4,40 +4,50 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@acongm-peng/config': git+https://github.com/Acongm/auth.git#a9f89dbdf1ff18f25a8aca50436566aad9a0b571&path:packages/config
+  '@acongm-peng/auth-client': git+https://github.com/Acongm/auth.git#a9f89dbdf1ff18f25a8aca50436566aad9a0b571&path:packages/auth-client
+  '@acongm-peng/kb-types': git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/kb-types
+  '@acongm-peng/ui-theme': git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/ui-theme
+  '@acongm-peng/assistant-ui-theme': git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/assistant-ui-theme
+  '@acongm-peng/kb-catalog': git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/kb-catalog
+  '@acongm-peng/agent-session-sdk': git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/agent-session-sdk
+  '@acongm-peng/chat-ui': git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/chat-ui
+
 importers:
 
   .:
     devDependencies:
+      '@acongm-peng/config':
+        specifier: git+https://github.com/Acongm/auth.git#a9f89dbdf1ff18f25a8aca50436566aad9a0b571&path:packages/config
+        version: https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/config
       '@playwright/test':
         specifier: ^1.55.0
         version: 1.62.1
 
   apps/web:
     dependencies:
-      '@acongm/agent-session-sdk':
-        specifier: workspace:*
-        version: link:../../packages/agent-session-sdk
-      '@acongm/assistant-ui-theme':
-        specifier: workspace:*
-        version: link:../../packages/assistant-ui-theme
-      '@acongm/auth-client':
-        specifier: workspace:*
-        version: link:../../packages/auth-client
-      '@acongm/chat-ui':
-        specifier: workspace:*
-        version: link:../../packages/chat-ui
-      '@acongm/config':
-        specifier: workspace:*
-        version: link:../../packages/config
-      '@acongm/kb-catalog':
-        specifier: workspace:*
-        version: link:../../packages/kb-catalog
-      '@acongm/kb-types':
-        specifier: workspace:*
-        version: link:../../packages/kb-types
-      '@acongm/ui-theme':
-        specifier: workspace:*
-        version: link:../../packages/ui-theme
+      '@acongm-peng/agent-session-sdk':
+        specifier: git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/agent-session-sdk
+        version: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/agent-session-sdk
+      '@acongm-peng/assistant-ui-theme':
+        specifier: git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/assistant-ui-theme
+        version: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/assistant-ui-theme
+      '@acongm-peng/auth-client':
+        specifier: git+https://github.com/Acongm/auth.git#a9f89dbdf1ff18f25a8aca50436566aad9a0b571&path:packages/auth-client
+        version: https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/auth-client(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@acongm-peng/chat-ui':
+        specifier: git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/chat-ui
+        version: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/chat-ui(@acongm-peng/auth-client@https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/auth-client(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))
+      '@acongm-peng/kb-catalog':
+        specifier: git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/kb-catalog
+        version: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/kb-catalog
+      '@acongm-peng/kb-types':
+        specifier: git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/kb-types
+        version: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/kb-types
+      '@acongm-peng/ui-theme':
+        specifier: git+https://github.com/Acongm/chat.git#73cf6792f7be361ddc5096fbc05174aa1d95481a&path:packages/ui-theme
+        version: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/ui-theme
       '@base-ui/react':
         specifier: 1.6.0
         version: 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -106,145 +116,47 @@ importers:
         specifier: ^5.9.2
         version: 5.9.3
 
-  packages/agent-session-sdk:
-    dependencies:
-      '@acongm/kb-types':
-        specifier: workspace:*
-        version: link:../kb-types
-    devDependencies:
-      typescript:
-        specifier: ^5.9.2
-        version: 5.9.3
-
-  packages/assistant-ui-theme:
-    dependencies:
-      '@acongm/ui-theme':
-        specifier: workspace:*
-        version: link:../ui-theme
-    devDependencies:
-      typescript:
-        specifier: ^5.9.2
-        version: 5.9.3
-
-  packages/auth-client:
-    dependencies:
-      '@supabase/ssr':
-        specifier: ^0.6.1
-        version: 0.6.1(@supabase/supabase-js@2.112.1)
-    devDependencies:
-      '@supabase/supabase-js':
-        specifier: ^2.49.1
-        version: 2.112.1
-      '@types/node':
-        specifier: ^22.17.0
-        version: 22.20.1
-      '@types/react':
-        specifier: ^19.1.9
-        version: 19.2.18
-      '@types/react-dom':
-        specifier: ^19.1.7
-        version: 19.2.4(@types/react@19.2.18)
-      react:
-        specifier: ^19.2.0
-        version: 19.2.8
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.8(react@19.2.8)
-      typescript:
-        specifier: ^5.9.2
-        version: 5.9.3
-
-  packages/chat-ui:
-    dependencies:
-      '@acongm/agent-session-sdk':
-        specifier: workspace:*
-        version: link:../agent-session-sdk
-      '@acongm/assistant-ui-theme':
-        specifier: workspace:*
-        version: link:../assistant-ui-theme
-      '@acongm/kb-catalog':
-        specifier: workspace:*
-        version: link:../kb-catalog
-      '@acongm/kb-types':
-        specifier: workspace:*
-        version: link:../kb-types
-      '@acongm/ui-theme':
-        specifier: workspace:*
-        version: link:../ui-theme
-      '@assistant-ui/react':
-        specifier: ^0.15.4
-        version: 0.15.4(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))
-      '@assistant-ui/react-markdown':
-        specifier: ^0.14.8
-        version: 0.14.8(@assistant-ui/react@0.15.4(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8)))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      lucide-react:
-        specifier: ^0.544.0
-        version: 0.544.0(react@19.2.8)
-      rc-drawer:
-        specifier: ^7.3.0
-        version: 7.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      remark-gfm:
-        specifier: ^4.0.1
-        version: 4.0.1
-    devDependencies:
-      '@acongm/auth-client':
-        specifier: workspace:*
-        version: link:../auth-client
-      '@types/node':
-        specifier: ^22.17.0
-        version: 22.20.1
-      '@types/react':
-        specifier: ^19.1.9
-        version: 19.2.18
-      '@types/react-dom':
-        specifier: ^19.1.7
-        version: 19.2.4(@types/react@19.2.18)
-      react:
-        specifier: ^19.2.0
-        version: 19.2.8
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.8(react@19.2.8)
-      typescript:
-        specifier: ^5.9.2
-        version: 5.9.3
-
-  packages/config:
-    dependencies:
-      yaml:
-        specifier: ^2.8.1
-        version: 2.9.0
-    devDependencies:
-      '@types/node':
-        specifier: ^22.17.0
-        version: 22.20.1
-      typescript:
-        specifier: ^5.9.2
-        version: 5.9.3
-
-  packages/kb-catalog:
-    dependencies:
-      '@acongm/kb-types':
-        specifier: workspace:*
-        version: link:../kb-types
-    devDependencies:
-      typescript:
-        specifier: ^5.9.2
-        version: 5.9.3
-
-  packages/kb-types:
-    devDependencies:
-      typescript:
-        specifier: ^5.9.2
-        version: 5.9.3
-
-  packages/ui-theme:
-    devDependencies:
-      typescript:
-        specifier: ^5.9.2
-        version: 5.9.3
-
 packages:
+
+  '@acongm-peng/agent-session-sdk@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/agent-session-sdk':
+    resolution: {path: packages/agent-session-sdk, tarball: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a}
+    version: 0.3.0
+
+  '@acongm-peng/assistant-ui-theme@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/assistant-ui-theme':
+    resolution: {path: packages/assistant-ui-theme, tarball: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a}
+    version: 0.3.0
+
+  '@acongm-peng/auth-client@https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/auth-client':
+    resolution: {path: packages/auth-client, tarball: https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571}
+    version: 0.3.0
+    peerDependencies:
+      '@supabase/supabase-js': ^2.49.1
+      react: ^19.0.0
+
+  '@acongm-peng/chat-ui@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/chat-ui':
+    resolution: {path: packages/chat-ui, tarball: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a}
+    version: 0.3.0
+    peerDependencies:
+      '@acongm-peng/auth-client': 0.3.0
+      react: ^19.0.0
+      react-dom: ^19.0.0
+
+  '@acongm-peng/config@https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/config':
+    resolution: {path: packages/config, tarball: https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571}
+    version: 0.3.0
+    hasBin: true
+
+  '@acongm-peng/kb-catalog@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/kb-catalog':
+    resolution: {path: packages/kb-catalog, tarball: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a}
+    version: 0.3.0
+
+  '@acongm-peng/kb-types@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/kb-types':
+    resolution: {path: packages/kb-types, tarball: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a}
+    version: 0.3.0
+
+  '@acongm-peng/ui-theme@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/ui-theme':
+    resolution: {path: packages/ui-theme, tarball: https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a}
+    version: 0.3.0
 
   '@alloc/quick-lru@5.2.0':
     resolution: {integrity: sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==}
@@ -1683,67 +1595,79 @@ packages:
     resolution: {integrity: sha512-t1H+d/ubotHLJPQ2gTPZ9C+XD5ZYsxasmxi8wBsUm9WONr0DEFtlxwIgvGZS1Kvlc+sZH9xErCtnKS+odKCabA==}
     cpu: [arm64]
     os: [android]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-darwin-arm64@0.8.3':
     resolution: {integrity: sha512-2SULWSl6ZJb9mSmlJTw+tzHtYu4PUV50TQDnB3x3VpxHNextIj4Cc2MPO+KYxnETpKliD9ufaxjViU0EPbaRKw==}
     cpu: [arm64]
     os: [darwin]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-darwin-x64@0.8.3':
     resolution: {integrity: sha512-CUnZOy4xKlEZyZddO14sodw7dxlJjm+ELTRRvIStf+Q3UVIwqH8gfvrQc1oFFWdYAQxMNVG+xtzAkcC1wL0IAA==}
     cpu: [x64]
     os: [darwin]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-freebsd-x64@0.8.3':
     resolution: {integrity: sha512-hmzVEB0hl1NwDw0WhTam9BL5MB+WQ23CCWeB0PN5o7+8x/k69v816VipV+67eFkagjWEFkF32c586qYUT0H5wQ==}
     cpu: [x64]
     os: [freebsd]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-linux-arm-gnu@0.8.3':
     resolution: {integrity: sha512-N7o78i1TGloyw9hNbFzD5qts4DQFz+pMBywPyPZ0P4asTjCIZFxQlJwQyvFIqI/ddPT6WSMbwyIdwnA4HNQP4w==}
     cpu: [arm]
     os: [linux]
     libc: [glibc]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-linux-arm-musl@0.8.3':
     resolution: {integrity: sha512-G/7tB72G7nkNHHd6kW0wUjfCCJHNAXHjWb5zFusLhR5JR/qG1mtPCHZKh8kcYuXVtdx10EQUBvDvwYR8qcg8Fw==}
     cpu: [arm]
     os: [linux]
     libc: [musl]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-linux-arm64-gnu@0.8.3':
     resolution: {integrity: sha512-RzZs4PTRMZkOKlxRz3TgQcwYURqsNDJQsCZiGDsMr6oujUenAA55g83G8R4qrp4AP8XzupuctiN2Mj94ix5C9w==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-linux-arm64-musl@0.8.3':
     resolution: {integrity: sha512-bhVhTXNkSmIY4XW7UBHjv/FcFzIKFlWAdYl7JgznwoN9f30Gm75hakEImFVNI1Cyapo1IgDzBttBEkcgtr3hjQ==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-linux-x64-gnu@0.8.3':
     resolution: {integrity: sha512-GchPBviJ2WobjhNwEUb7csnCTa900jwUy98OIhvJ0fktlMXSw4a49jztUobIaThvR1prfa280XcIwwUpFrTJtQ==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-linux-x64-musl@0.8.3':
     resolution: {integrity: sha512-FmKdZ8eJjP405zsjkfCq78L5+zLYMfh2jit5xVUkc5FHFkekILTP3/l4A5WbAg3vSlsHuU8IK8qTMP/I/DdjnQ==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-win32-arm64@0.8.3':
     resolution: {integrity: sha512-QkpBczJfr462MvOY7kWXfv0NkLmjiUNaPwwty2lwZv2Xk1NKuYPiAjcdyqC59nsoftp1xf8qjDKUtF5ykuhoRQ==}
     cpu: [arm64]
     os: [win32]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-analyzer/binding-win32-x64@0.8.3':
     resolution: {integrity: sha512-bgdgP+I/+lYIaG6xWv0L8VpwSVZ+FUsqTju+xFGhU2mkhgmU1e5PYle7Vl8ZsS7R4Udf28j66L1lXeLEyWvwhg==}
     cpu: [x64]
     os: [win32]
+    deprecated: yuku-analyzer runs on yuku-core since 0.14
 
   '@yuku-toolchain/types@0.8.3':
     resolution: {integrity: sha512-9LN3HYs3A9qSPVFunsxlbfwBcUgexti3TmhOzIxB/UH8zFuaHQJXTRDcN17DW6cp1GsyZtiZA7f18uIra36Jag==}
@@ -1915,6 +1839,10 @@ packages:
 
   estree-walker@3.0.3:
     resolution: {integrity: sha512-7RUKfXgSMMkzt6ZuXmqapOurLGPPfgj6l9uRZ7lRGolvk0y2yocc35LdcxKC5PQZdn2DMqioAQ2NoWcrTKmm6g==}
+
+  eventsource-parser@4.1.3:
+    resolution: {integrity: sha512-jZVIVilXZfAx6H20ZKKEj5dabbpD9ETmMj3uHsjMmgBzBHB6tsHrmdWB4mAiy3amtN6MOoVkfXRQu4wf1n88Rw==}
+    engines: {node: '>=22.12'}
 
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
@@ -2859,6 +2787,64 @@ onlyBuiltDependencies:
   - sharp
 
 snapshots:
+
+  '@acongm-peng/agent-session-sdk@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/agent-session-sdk':
+    dependencies:
+      '@acongm-peng/kb-types': https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/kb-types
+      eventsource-parser: 4.1.3
+
+  '@acongm-peng/assistant-ui-theme@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/assistant-ui-theme':
+    dependencies:
+      '@acongm-peng/ui-theme': https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/ui-theme
+
+  '@acongm-peng/auth-client@https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/auth-client(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@supabase/ssr': 0.6.1(@supabase/supabase-js@2.112.1)
+      '@supabase/supabase-js': 2.112.1
+      react: 19.2.8
+    transitivePeerDependencies:
+      - '@date-fns/tz'
+      - '@types/react'
+      - date-fns
+      - react-dom
+
+  '@acongm-peng/chat-ui@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/chat-ui(@acongm-peng/auth-client@https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/auth-client(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))':
+    dependencies:
+      '@acongm-peng/agent-session-sdk': https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/agent-session-sdk
+      '@acongm-peng/assistant-ui-theme': https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/assistant-ui-theme
+      '@acongm-peng/auth-client': https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/auth-client(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@acongm-peng/kb-catalog': https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/kb-catalog
+      '@acongm-peng/kb-types': https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/kb-types
+      '@acongm-peng/ui-theme': https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/ui-theme
+      '@assistant-ui/react': 0.15.4(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))
+      '@assistant-ui/react-markdown': 0.14.8(@assistant-ui/react@0.15.4(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8)))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@floating-ui/react-dom': 2.1.9(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      lucide-react: 0.544.0(react@19.2.8)
+      rc-drawer: 7.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+      remark-gfm: 4.0.1
+    transitivePeerDependencies:
+      - '@types/react'
+      - '@types/react-dom'
+      - immer
+      - ioredis
+      - redis
+      - supports-color
+      - use-sync-external-store
+
+  '@acongm-peng/config@https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/config':
+    dependencies:
+      yaml: 2.9.0
+
+  '@acongm-peng/kb-catalog@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/kb-catalog':
+    dependencies:
+      '@acongm-peng/kb-types': https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/kb-types
+
+  '@acongm-peng/kb-types@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/kb-types': {}
+
+  '@acongm-peng/ui-theme@https://codeload.github.com/Acongm/chat/tar.gz/73cf6792f7be361ddc5096fbc05174aa1d95481a#path:packages/ui-theme': {}
 
   '@alloc/quick-lru@5.2.0': {}
 
@@ -4417,6 +4403,8 @@ snapshots:
   estree-walker@3.0.3:
     dependencies:
       '@types/estree': 1.0.9
+
+  eventsource-parser@4.1.3: {}
 
   extend@3.0.2: {}
 

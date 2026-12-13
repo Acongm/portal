@@ -1,6 +1,7 @@
 /**
  * summaries-v1 构建期快照核心逻辑（从 VuePress tools/ai-summary-v1.mjs 迁移至 Fumadocs portal）
  */
+import { filePathToLegacyPagePath } from '../apps/web/lib/summary-path.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -87,21 +88,7 @@ export function computeSourceHash(normalizedContent) {
   return sha256Hex(normalizedContent);
 }
 
-function listKnownModuleFolders(registry) {
-  const folders = new Set();
-  for (const domain of registry.domains ?? []) {
-    if (domain.hidden) continue;
-    for (const category of domain.categories ?? []) {
-      for (const mod of category.modules ?? []) {
-        folders.add(mod.folder);
-      }
-    }
-    for (const mod of domain.nestedModules ?? []) {
-      folders.add(mod.folder);
-    }
-  }
-  return folders;
-}
+export { filePathToLegacyPagePath };
 
 function hiddenDomainIds(registry) {
   return new Set(
@@ -109,47 +96,6 @@ function hiddenDomainIds(registry) {
       .filter((domain) => domain.hidden)
       .map((domain) => domain.id),
   );
-}
-
-function domainIds(registry) {
-  return new Set((registry.domains ?? []).map((domain) => domain.id));
-}
-
-export function filePathToLegacyPagePath(relPath, registry) {
-  const parts = relPath.replace(/\.(mdx?)$/i, '').split('/');
-  const knownFolders = listKnownModuleFolders(registry);
-  const domains = domainIds(registry);
-
-  let folder = '';
-  let folderIndex = -1;
-  for (let i = 1; i < parts.length; i += 1) {
-    if (knownFolders.has(parts[i])) {
-      folder = parts[i];
-      folderIndex = i;
-    }
-  }
-
-  if (!folder) {
-    if (domains.has(parts[0]) || parts.length >= 2) {
-      folder = parts[0];
-      folderIndex = 0;
-    } else {
-      folder = parts[0];
-      folderIndex = 0;
-    }
-  }
-
-  const slugParts = parts.slice(folderIndex + 1);
-  if (slugParts.length === 0) {
-    return `/${folder}/README.md`;
-  }
-
-  const last = slugParts[slugParts.length - 1];
-  if (/^(index|readme)$/i.test(last)) {
-    return `/${folder}/README.md`;
-  }
-
-  return `/${folder}/${slugParts.join('/')}.md`.replace(/\/+/g, '/');
 }
 
 function classifyDocument({ relPath, normalizedContent, registry }) {
@@ -449,10 +395,12 @@ export async function callSummaryProvider({
   const identity = buildPortalCiIdentity();
 
   if (endpoint) {
+    const internal = new URL(endpoint).origin === 'https://api.acongm.com';
     const response = await fetch(endpoint, {
+      redirect: 'error',
       method: 'POST',
       headers: {
-        ...identity.headers,
+        ...(internal ? identity.headers : { 'content-type': 'application/json' }),
         ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}),
       },
       body: JSON.stringify({
@@ -462,11 +410,11 @@ export async function callSummaryProvider({
       }),
     });
     if (!response.ok) {
-      const text = await response.text();
+
       const requestId =
         response.headers.get('x-request-id')?.trim() || identity.requestId;
       throw new Error(
-        `Summary API failed (${response.status}) requestId=${requestId}: ${text}`,
+        `Summary API failed (${response.status}) requestId=${requestId}`,
       );
     }
     const json = await response.json();
@@ -493,9 +441,10 @@ export async function callSummaryProvider({
 
   const url = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
   const response = await fetch(url, {
+    redirect: 'error',
     method: 'POST',
     headers: {
-      ...identity.headers,
+      'content-type': 'application/json',
       authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
@@ -512,11 +461,11 @@ export async function callSummaryProvider({
   });
 
   if (!response.ok) {
-    const text = await response.text();
+
     const requestId =
       response.headers.get('x-request-id')?.trim() || identity.requestId;
     throw new Error(
-      `AI provider failed (${response.status}) requestId=${requestId}: ${text}`,
+      `AI provider failed (${response.status}) requestId=${requestId}`,
     );
   }
 
@@ -573,9 +522,8 @@ export async function generateSnapshot({
           ...(analysis ? { analysis } : {}),
           processedAt: new Date().toISOString(),
         };
-      } catch (error) {
+      } catch {
         plan.failedFiles += 1;
-        plan.aiCalls = Math.max(0, plan.aiCalls - 1);
         const doc = documents.find((item) => item.legacyPath === action.legacyPath);
         files[action.legacyPath] = {
           sourceHash: doc?.sourceHash,
@@ -584,7 +532,7 @@ export async function generateSnapshot({
             model,
           }),
           status: 'error',
-          error: error instanceof Error ? error.message : String(error),
+          error: 'SUMMARY_GENERATION_FAILED',
           processedAt: new Date().toISOString(),
         };
       }
@@ -601,7 +549,7 @@ export async function generateSnapshot({
     completedFiles,
     skippedFiles: plan.skippedFiles,
     failedFiles: plan.failedFiles,
-    aiCalls: dryRun ? plan.aiCalls : pending.length - plan.failedFiles,
+    aiCalls: canAnalyze ? pending.length : 0,
     hitRate:
       plan.totalFiles > 0
         ? Number((plan.reusedFiles / plan.totalFiles).toFixed(4))

@@ -7,7 +7,7 @@ import {
   AuthAccountButton,
   getAuthBaseUrl,
   useSession,
-} from '@acongm/auth-client';
+} from '@acongm-peng/auth-client';
 import { buttonVariants } from '@/components/ui/button';
 
 function splitAlignClass(className?: string): {

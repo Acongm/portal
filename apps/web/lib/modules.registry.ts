@@ -7,7 +7,7 @@ import {
   type DocModuleEntry,
   type DocModulesRegistry,
   type NestedDocModule,
-} from '@acongm/kb-catalog';
+} from '@acongm-peng/kb-catalog';
 
 export type {
   DocModuleEntry,

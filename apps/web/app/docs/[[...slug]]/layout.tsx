@@ -3,9 +3,8 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 import { docDomains, getDomainHref } from '@/lib/modules.registry';
 import { pickSidebarTree } from '@/lib/sidebar-tree';
-import { DocChatEmbed } from '@/components/doc-chat-embed';
-import '@acongm/assistant-ui-theme/assistant-ui.css';
-import '@acongm/chat-ui/styles.css';
+import '@acongm-peng/assistant-ui-theme/assistant-ui.css';
+import '@acongm-peng/chat-ui/styles.css';
 
 /**
  * 放在 [[...slug]] 以便按路由选取领域级 sidebar tree。
@@ -41,7 +40,6 @@ export default async function DocsSlugLayout({
       }}
     >
       {children}
-      <DocChatEmbed />
     </DocsLayout>
   );
 }

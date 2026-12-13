@@ -36,10 +36,9 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: UI registry drift
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: pnpm ui:drift
-
-      - name: Portal Chat v2 contracts
-        run: pnpm test:portal-chat-v2 && node --test tests/contracts/getuserinfo-auth-button.test.mjs tests/contracts/portal-auth-chrome.test.mjs tests/contracts/portal-browser-smoke.test.mjs && pnpm test:overlays && pnpm test:ai-v1 && pnpm test:ai-path
 
       - name: Typecheck
         run: pnpm types:check

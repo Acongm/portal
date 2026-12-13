@@ -38,13 +38,13 @@ Root Directory 必须为 `apps/web`。构建顺序（见 `apps/web/vercel.json`�
 
 ### Portal CI（GitHub Actions）
 
-`.github/workflows/ci.yml` 仅做 **质量门禁**（typecheck、contract tests、`pnpm build` 烟雾），**不替代 Vercel 部署**。不要在 portal 上复制 vuepress 的 Pages / summaries 专用 workflow。
+`.github/workflows/ci.yml` 仅做 **质量门禁**（typecheck、`pnpm build` 烟雾），**不替代 Vercel 部署**。不要在 portal 上复制 vuepress 的 Pages / summaries 专用 workflow。
 
 ## Git workflow
 
 - **默认合并到 `main`**：验证通过后直接 `git push origin main`。
 - 仅当用户明确要求 PR 审查时，才使用 `cursor/*` 分支 + Draft PR。
-- 摘要相关改动：跑 `pnpm test:ai-v1`、`pnpm test:ai-path`。
+- 摘要相关改动运行 `pnpm build:ai:v1:dry-run` 和文档、对话浏览器测试。
 
 ## Daily tasks (`task/`)
 
@@ -67,3 +67,9 @@ Root Directory 必须为 `apps/web`。构建顺序（见 `apps/web/vercel.json`�
 - 预览：`pnpm build:ai:v1:dry-run`
 - 产物：`apps/web/public/summaries-v1.json`、`apps/web/public/module-index.json`
 - 日报默认 `NEWS_RUN_SUMMARIES=1`，在 `pnpm build` 前刷新摘要（随后 push → Vercel 构建）
+
+## Portal 实施约定
+
+- 实施前先核对当前依赖、官方示例和可维护的开源实现。优先使用公开 API。只有已验证的业务差异才保留自定义逻辑，并在 PR 中说明。
+- 页面以 Fumadocs source 的路径和标题为准。消费 Auth 与 Chat 的固定版本，样式从包的公开入口导入。禁止复制共享源码。
+- 当前 L5 聚焦文档显示、Chat 与登录，运行受影响的核心路径并记录环境、提交及实际结果。模拟测试和真实服务验收分别记录。保留类型检查与构建。

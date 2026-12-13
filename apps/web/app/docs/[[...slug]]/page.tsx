@@ -1,3 +1,6 @@
+import { DocChatEmbed } from '@/components/doc-chat-embed';
+import { filePathToLegacyPagePath } from '@/lib/summary-path.mjs';
+import { getDocModulesRegistry } from '@/lib/modules.registry';
 import { getPageImageUrl, source } from '@/lib/source';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
@@ -12,6 +15,9 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   if (!page) notFound();
 
   const MDX = page.data.body;
+  const pagePath =
+    '/' + page.path.replace(/(^|\/)index\.mdx?$/i, '$1README.md').replace(/\.mdx$/i, '.md');
+  const summaryPath = filePathToLegacyPagePath(page.path, getDocModulesRegistry());
   const suppressH1 = shouldSuppressLeadingH1(params.slug);
   const mdxComponents = withSuppressLeadingH1(
     getMDXComponents({
@@ -21,15 +27,24 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   );
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
-      <DocsTitle>{page.data.title}</DocsTitle>
-      {page.data.description ? (
-        <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-      ) : null}
-      <DocsBody>
-        <MDX components={mdxComponents} />
-      </DocsBody>
-    </DocsPage>
+    <>
+      <DocsPage toc={page.data.toc} full={page.data.full}>
+        <DocsTitle>{page.data.title}</DocsTitle>
+        {page.data.description ? (
+          <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+        ) : null}
+        <DocsBody>
+          <MDX components={mdxComponents} />
+        </DocsBody>
+      </DocsPage>
+      <DocChatEmbed
+        key={pagePath}
+        pagePath={pagePath}
+        summaryPath={summaryPath}
+        pathname={page.url}
+        title={page.data.title}
+      />
+    </>
   );
 }
 
@@ -37,7 +52,9 @@ export async function generateStaticParams() {
   return source.generateParams();
 }
 
-export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): Promise<Metadata> {
+export async function generateMetadata(
+  props: PageProps<'/docs/[[...slug]]'>,
+): Promise<Metadata> {
   const params = await props.params;
   const page = source.getPage(params.slug);
   if (!page) notFound();

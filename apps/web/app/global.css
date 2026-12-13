@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/shadcn.css';
 @import 'fumadocs-ui/css/preset.css';
-@import '@acongm/ui-theme/tokens.css';
-@import '@acongm/ui-theme/auth.css';
+@import '@acongm-peng/ui-theme/tokens.css';
+@import '@acongm-peng/ui-theme/auth.css';
 
 /* Docs / Home 全宽布局：侧栏与顶栏贴边，内容区吃满宽度 */
 :root {
@@ -95,11 +95,9 @@ html > body[data-scroll-locked] {
   margin-inline-start: auto;
 }
 
-.portal-chat-auth-error {
-  position: fixed;
-  right: 1rem;
-  bottom: 5.5rem;
-  z-index: 1190;
+.portal-chat-auth-error,
+.portal-chat-restore-error {
+  margin: 0.5rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -111,14 +109,16 @@ html > body[data-scroll-locked] {
   box-shadow: 0 8px 24px color-mix(in oklab, var(--foreground) 12%, transparent);
 }
 
-.portal-chat-auth-error p {
+.portal-chat-auth-error p,
+.portal-chat-restore-error p {
   margin: 0;
   font-size: 0.8125rem;
   line-height: 1.4;
   color: var(--foreground);
 }
 
-.portal-chat-auth-error button {
+.portal-chat-auth-error button,
+.portal-chat-restore-error button {
   flex-shrink: 0;
   border: 1px solid var(--border);
   border-radius: 0.5rem;
