@@ -1,0 +1,193 @@
+---
+title: Go 文件读写入门：用 io 与 bufio 保存学员摘要
+date: 2026-12-16
+lesson: 17
+tags:
+  - 每日学习
+  - Golang
+  - 文件操作
+  - io
+  - bufio
+series: daily-golang
+---
+
+# Go 文件读写入门：用 io 与 bufio 保存学员摘要
+
+上一课学习用 context 传递取消与超时。这节课让程序留下真正的文件：把学员摘要写入磁盘，再逐行读取。前置课程是[第 16 课：context 取消与超时](/docs/golang/daily-golang/lesson-16)，示例继续沿用“小李，当前分数 63”。
+
+本课只处理本地文本文件，不展开 JSON、HTTP API 或并发写入。普通文件读写不会因为额外传入 context 就自动停止，本次也不包装一个看似支持取消的接口。
+
+## 学习目标
+
+- 理解 `io.Reader` 与 `io.Writer`，把数据来源、去向和处理逻辑分开。
+- 使用 `os.Create`、`os.Open` 创建或打开文件，认识覆盖写入的风险。
+- 用 `io.Copy`、`bufio.Writer` 和 `bufio.Scanner` 完成写入与逐行读取。
+- 检查写入、Flush、扫描和 Close 的错误，在资源获取成功后安排清理。
+
+## 核心概念
+
+### 1. Reader 和 Writer 是小接口，不是文件类型
+
+`io.Reader` 的关键方法是 `Read(p []byte) (n int, err error)`：调用方提供字节切片，读取方把数据放进去并返回数量。一次 Read 不保证填满切片；即使返回了错误，也可能同时读到有效数据，应先处理这部分数据，再判断错误。
+
+`io.Writer` 的关键方法是 `Write(p []byte) (n int, err error)`：接收字节并返回实际写入数量。写入不足时应返回非 nil 错误，不能仅凭调用过 Write 就认定所有数据都保存成功。
+
+`*os.File`、`strings.NewReader` 返回的读取器，都能作为 Reader 使用；文件、`os.Stdout` 和缓冲写入器，都能作为 Writer 使用。`io.Copy(dst, src)` 负责把数据从 Reader 复制到 Writer，返回复制的字节数和错误，避免初学时手写容易遗漏边界的读取循环。
+
+正常读完的 `io.EOF` 在不同层次表现不同：直接调用 Read 时需要识别它；`io.Copy` 正常读到结尾会返回 nil 错误。下面的 Scanner 也会把正常结束与读取失败分开。
+
+### 2. 打开文件前先确认写入意图
+
+- `os.Open(path)` 以只读方式打开已有文件；不存在时返回错误，不会替你创建文件。
+- `os.Create(path)` 创建文件；**如果目标已存在，会截断原内容**，不是追加。
+- 相对路径以程序运行时的当前工作目录为基准，不是以源代码文件位置为基准。父目录不存在时，Create 也不会自动创建整条目录。
+
+本课只在新建的练习目录写 `summaries.txt`。每次运行都会覆盖它，所以不要把路径替换成需要保留的真实文件。追加写入需要另外配置 `os.OpenFile`，不在本课展开。
+
+### 3. 缓冲写入要 Flush，逐行扫描要检查 Err
+
+`bufio.NewWriter(file)` 在底层文件前增加缓冲，适合合并多次小写入。Write 成功可能只表示内容进入缓冲；必须调用 `Flush()` 并检查错误，才能确认剩余缓冲已交给底层 Writer。
+
+关闭文件不会替另一个 `bufio.Writer` 自动 Flush。正确顺序是：完成写入，检查 Flush，再关闭文件。Flush 与 Close 都不等于断电后必然持久保存；本课不讨论文件同步与原子替换。
+
+`bufio.Scanner` 默认按行扫描。`Scan()` 返回 true 时可用 `Text()` 取当前行，文本不包含行尾换行符；返回 false 后，应调用 `Err()` 区分正常结束和扫描失败。Scanner 不是无限长度的行读取器，默认 token 上限约为 64 KiB，实际可接受行长还受换行等因素影响，长行可能失败。处理已知较长的行可以用 `Buffer` 设置合理上限，而不是无条件读取任意大输入。
+
+### 4. 文件由谁打开，就由谁安排关闭
+
+只有 Open/Create 成功后才写 `defer file.Close()`，避免对无效文件操作。函数返回时 defer 会运行；不要把很多文件的关闭都堆到一个长期运行的大循环末尾，可以把每个文件的处理抽成函数。
+
+下面用命名返回值 `err`，让延迟执行的 Close 在“前面的操作都成功”时仍能报告关闭失败。若复制、Flush 或扫描已经失败，就保留原错误，不让 Close 错误把主要原因覆盖掉。这是第 4 课 defer 与多返回值的一个具体用途，不需要引入新框架。
+
+## 代码示例
+
+在新的空目录执行：
+
+```bash
+mkdir lesson17
+cd lesson17
+go mod init example.com/lesson17
+```
+
+把下面完整程序保存为 `main.go`。写入函数接收 `io.Reader`，读取函数接收 `io.Writer`，因此处理逻辑不必绑定到某种输入来源或输出设备。
+
+```go
+package main
+
+import (
+    "bufio"
+    "fmt"
+    "io"
+    "os"
+    "strings"
+)
+
+func writeSummaries(path string, src io.Reader) (err error) {
+    file, err := os.Create(path)
+    if err != nil {
+        return fmt.Errorf("创建摘要文件: %w", err)
+    }
+    defer func() {
+        if closeErr := file.Close(); err == nil && closeErr != nil {
+            err = fmt.Errorf("关闭写入文件: %w", closeErr)
+        }
+    }()
+
+    writer := bufio.NewWriter(file)
+    if _, err := io.Copy(writer, src); err != nil {
+        return fmt.Errorf("写入摘要: %w", err)
+    }
+    if err := writer.Flush(); err != nil {
+        return fmt.Errorf("刷新摘要缓冲: %w", err)
+    }
+    return nil
+}
+
+func printSummaries(path string, dst io.Writer) (err error) {
+    file, err := os.Open(path)
+    if err != nil {
+        return fmt.Errorf("打开摘要文件: %w", err)
+    }
+    defer func() {
+        if closeErr := file.Close(); err == nil && closeErr != nil {
+            err = fmt.Errorf("关闭读取文件: %w", closeErr)
+        }
+    }()
+
+    scanner := bufio.NewScanner(file)
+    line := 0
+    for scanner.Scan() {
+        line++
+        if _, err := fmt.Fprintf(dst, "第 %d 行：%s\n", line, scanner.Text()); err != nil {
+            return fmt.Errorf("输出摘要: %w", err)
+        }
+    }
+    if err := scanner.Err(); err != nil {
+        return fmt.Errorf("扫描摘要: %w", err)
+    }
+    return nil
+}
+
+func run() error {
+    const path = "summaries.txt"
+    src := strings.NewReader("小李，当前分数 63\n小王，当前分数 82\n")
+    if err := writeSummaries(path, src); err != nil {
+        return err
+    }
+    return printSummaries(path, os.Stdout)
+}
+
+func main() {
+    if err := run(); err != nil {
+        fmt.Fprintln(os.Stderr, "处理失败：", err)
+        os.Exit(1)
+    }
+}
+```
+
+运行并检查：
+
+```bash
+go fmt ./...
+go vet ./...
+go run .
+```
+
+正常输出：
+
+```text
+第 1 行：小李，当前分数 63
+第 2 行：小王，当前分数 82
+```
+
+当前目录会生成 `summaries.txt`，内容如下，第二行末尾也有换行：
+
+```text
+小李，当前分数 63
+小王，当前分数 82
+```
+
+这里没有整文件读入内存：输入逐步复制给缓冲写入器，读取时逐行处理。不过 Scanner 仍然需要保存当前 token，这不意味着内存消耗与任意长行都无关。
+
+`io.Copy` 可能使用来源或去向提供的优化接口，不必认为它总是逐次调用同一套 Read/Write 循环；对于本课的短字符串，数据可能仍留在缓冲中，因此最后的 Flush 不能省略。
+
+另外，函数中内层 `if err := ...` 的 err 是局部变量，但 `return fmt.Errorf(...)` 会先把错误赋给命名返回值，再执行 defer。正常 `return nil` 时，defer 也有机会把 Close 的失败写入返回值。
+
+`os.Exit` 不会执行当前进程尚未运行的 defer。这里文件清理放在辅助函数中，等它们返回后 main 才调用 Exit，所以不会绕过本例的文件清理。读取失败时，已经输出的行不会撤回；写入失败时也可能留下部分文件，本例不承诺事务式保存。
+
+## 练习
+
+1. **增加一位学员**：在输入末尾加上 `小周，当前分数 75\n`，确认文件有三行，终端新增 `第 3 行：小周，当前分数 75`。连续运行两次，观察文件不会累积成六行，解释 Create 的作用。
+2. **检查打开失败**：把 run 的主体临时替换成 `return printSummaries("missing/summaries.txt", os.Stdout)`，并确保当前目录没有这个路径。程序应报告“打开摘要文件”并非零退出，而不是打印成功或触发空指针错误。错误中系统附带的路径描述可能因操作系统不同而变化。
+3. **把输出换成内存**：导入 `bytes`，在 run 中声明 `var out bytes.Buffer`，把第二个参数换成 `&out`。调用成功后用 `out.String()` 检查两行文本。业务函数不变，数据去向已从终端变成内存；可以沿用第 12 课的测试写法比较完整字符串。
+4. **验证长行边界**：在独立测试中把输入换为 `strings.Repeat("a", 70*1024) + "\n"`，观察 Scanner 错误确实被返回。再在第一次 Scan 前加入 `scanner.Buffer(make([]byte, 4096), 128*1024)`，确认该行可以读取。这个上限是本次练习的输入约定，不是让程序接受所有大小的数据。
+
+每次试验只改一个条件，完成后恢复正常示例。练习文件只保存在自己的目录中，不要对重要文件试验截断写入。
+
+## 小结
+
+- Reader 和 Writer 描述能力，文件只是它们的一种实现；`io.Copy` 负责把两端连接起来。
+- Create 会覆盖已有内容；Open 只读打开，相对路径依赖运行目录。
+- 缓冲写入必须检查 Flush；Scanner 循环结束必须检查 Err，并考虑单行长度上限。
+- 获取成功后安排 Close，清理错误不能无声丢失，也不应覆盖前面的主要错误。
+
+本节先保存普通文本。下一课再学习 JSON 编解码，把学员信息转换成有明确字段的结构化数据。
