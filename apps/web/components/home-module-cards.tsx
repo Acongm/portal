@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from 'fumadocs-core/framework';
 import type { LucideIcon } from 'lucide-react';
 import {
   AppWindow,

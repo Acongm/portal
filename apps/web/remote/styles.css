@@ -1,0 +1,35 @@
+@import '../app/global.css';
+@import '@acongm-peng/assistant-ui-theme/assistant-ui.css';
+@import '@acongm-peng/chat-ui/styles.css';
+@import '@acongm-peng/chat-ui/fumadocs.css';
+
+:scope {
+  --fd-nav-height: 0px;
+  min-height: calc(100dvh - var(--ac-header-height, 56px));
+  display: flex;
+  flex-direction: column;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--acongm-font-sans);
+}
+:scope > div:first-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+#nd-docs-layout {
+  --fd-docs-height: calc(100dvh - var(--ac-header-height, 56px));
+  min-height: var(--fd-docs-height);
+}
+
+/* 固定浮层需要显式从宿主顶栏下方开始。 */
+.acongm-chat-rd.rc-drawer,
+#nd-sidebar-mobile,
+#nd-docs-layout div.fixed:has(+ #nd-sidebar-mobile) {
+  top: var(--ac-header-height, 56px);
+}
+.acongm-chat-rd.is-mobile.rc-drawer-bottom .rc-drawer-content-wrapper,
+.acongm-chat-rd.is-mobile.rc-drawer-bottom .rc-drawer-content {
+  height: 100% !important;
+  max-height: 100% !important;
+}

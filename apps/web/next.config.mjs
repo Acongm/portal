@@ -30,6 +30,18 @@ const config = {
     '@acongm-peng/assistant-ui-theme',
     '@acongm-peng/auth-client',
   ],
+  async headers() {
+    return [{
+      source: '/summaries-v1.json',
+      headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }],
+    }, {
+      source: '/mf/:path*',
+      headers: [
+        { key: 'Access-Control-Allow-Origin', value: '*' },
+        { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+      ],
+    }];
+  },
   async redirects() {
     const byFolder = moduleMap.flatMap(({ domainId, folder }) => [
       {

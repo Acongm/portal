@@ -24,7 +24,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm --filter web dev --port 3310',
+    command: 'node scripts/generate-summaries-v1.mjs && pnpm --filter web build:remote && pnpm --filter web dev --port 3310',
     url: 'http://localhost:3310',
     reuseExistingServer: false,
     timeout: 180_000,

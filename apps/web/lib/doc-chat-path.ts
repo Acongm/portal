@@ -18,7 +18,7 @@ export function moduleFolderFromLegacyPath(pagePath: string): {
 
 const MAX_ARTICLE_CHARS = 8000;
 
-export function extractDocPageContent(): string {
+export function extractDocPageContent(container?: HTMLElement): string {
   if (typeof document === 'undefined') return '';
   const selectors = [
     '#nd-page article',
@@ -27,7 +27,7 @@ export function extractDocPageContent(): string {
     'article',
   ];
   for (const selector of selectors) {
-    const element = document.querySelector(selector);
+    const element = (container ?? document).querySelector(selector);
     if (element?.textContent) {
       const normalized = element.textContent.replace(/\s+/g, ' ').trim();
       if (normalized.length <= MAX_ARTICLE_CHARS) return normalized;

@@ -1,12 +1,7 @@
-import { buildSummaryCardContent, findSummaryV1ByPath } from '@acongm-peng/chat-sdk/summary';
+import { DocumentArticle } from '@/components/document-article';
 import manifest from '@/.cache/summary-documents.json';
-import summaries from '@/public/summaries-v1.json';
 import { DocumentHeader } from '@/components/platform-bar';
-import { DocChatEmbed } from '@/components/doc-chat-embed';
-import { filePathToLegacyPagePath } from '@/lib/summary-path.mjs';
-import { getDocModulesRegistry } from '@/lib/modules.registry';
 import { getPageImageUrl, source } from '@/lib/source';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import { createDocRelativeLink } from '@/components/doc-relative-link';
@@ -21,14 +16,6 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   if (!page) notFound();
 
   const MDX = page.data.body;
-  const pagePath =
-    '/' + page.path.replace(/(^|\/)index\.mdx?$/i, '$1README.md').replace(/\.mdx$/i, '.md');
-  const summaryPath = filePathToLegacyPagePath(page.path, getDocModulesRegistry());
-  const doc = documents.get(page.path);
-  const snapshot = findSummaryV1ByPath(summaries, summaryPath);
-  const card = doc?.reuse || (!doc && (snapshot.status === 'short' || snapshot.status === 'excluded'))
-    ? buildSummaryCardContent(snapshot)
-    : undefined;
   const suppressH1 = shouldSuppressLeadingH1(params.slug);
   const mdxComponents = withSuppressLeadingH1(
     getMDXComponents({
@@ -40,34 +27,17 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   return (
     <>
       <DocumentHeader title={page.data.title} />
-      <DocsPage
+      <DocumentArticle
+        path={page.path}
+        url={page.url}
+        title={page.data.title}
+        description={page.data.description}
         toc={page.data.toc}
         full={page.data.full}
-        // 没有右侧目录栏时，翻页链接为悬浮助手的图标或完整按钮留出空间。
-        footer={{ className: 'max-md:mr-14 md:max-xl:mr-30' }}
+        reuse={documents.get(page.path)?.reuse}
       >
-        <DocsTitle>{page.data.title}</DocsTitle>
-        {page.data.description ? (
-          <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
-        ) : null}
-        <DocsBody>
-          <MDX components={mdxComponents} />
-        </DocsBody>
-      </DocsPage>
-      <DocChatEmbed
-        key={page.path}
-        pagePath={pagePath}
-        summaryPath={summaryPath}
-        requestPath={doc && !card ? doc.path : undefined}
-        initialMessages={card ? [{
-          id: 'summary-' + summaryPath,
-          role: 'assistant',
-          content: card,
-          isSummary: true,
-        }] : []}
-        pathname={page.url}
-        title={page.data.title}
-      />
+        <MDX components={mdxComponents} />
+      </DocumentArticle>
     </>
   );
 }

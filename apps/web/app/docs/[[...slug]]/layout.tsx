@@ -1,7 +1,5 @@
 import { source } from '@/lib/source';
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { NoSidebarBrand } from '@/components/platform-bar';
-import { docDomains, getDomainHref } from '@/lib/modules.registry';
+import { DomainLayout } from '@/components/domain-layout';
 import { pickSidebarTree } from '@/lib/sidebar-tree';
 import '@acongm-peng/assistant-ui-theme/assistant-ui.css';
 import '@acongm-peng/chat-ui/styles.css';
@@ -22,26 +20,5 @@ export default async function DocsSlugLayout({
   const fullTree = source.getPageTree();
   const tree = pickSidebarTree(fullTree, slug);
 
-  return (
-    <DocsLayout
-      tree={tree}
-      nav={{ enabled: false }}
-      slots={{ navTitle: NoSidebarBrand }}
-      themeSwitch={{ enabled: false }}
-      searchToggle={{ enabled: false }}
-      links={[]}
-      tabs={docDomains.map((domain) => ({
-        title: domain.title,
-        description: domain.description,
-        url: getDomainHref(domain.id),
-      }))}
-      sidebar={{
-        collapsible: true,
-        // pickSidebarTree 已强制领域树展开；保留高 defaultOpenLevel 兜底
-        defaultOpenLevel: 99,
-      }}
-    >
-      {children}
-    </DocsLayout>
-  );
+  return <DomainLayout tree={tree}>{children}</DomainLayout>;
 }

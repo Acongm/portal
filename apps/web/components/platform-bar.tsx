@@ -10,8 +10,9 @@ import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { useTheme } from 'fumadocs-ui/provider/base';
 import { PanelLeft } from 'lucide-react';
 import { ProjectSwitcher } from '@acongm-peng/platform-header';
-import { useShellFrame, type FrameHeader } from '@acongm-peng/platform-header/bridge';
+import { useShellFrame, type FrameHeader } from '@acongm-peng/legacy-header/bridge';
 import '@acongm-peng/platform-header/style.css';
+import { getShortcuts } from '@/lib/header-shortcuts';
 import { HomeContainer } from './home-container';
 import { PortalThemeSwitchWithKnowledge } from './portal-theme-switch-with-knowledge';
 
@@ -25,21 +26,6 @@ const HeaderContext = createContext<{
   projectSwitcher: ReactNode;
   setDocument: (navigation: DocumentNavigation | undefined) => void;
 } | null>(null);
-
-// The mobile links duplicate the desktop menus. Only send the menus and their real links.
-const getShortcuts = (links: BaseLayoutProps['links'] = []): FrameHeader['shortcuts'] =>
-  links.flatMap((menu) => {
-    if (menu.type !== 'menu' || !menu.url || typeof menu.text !== 'string') return [];
-    const items = menu.items.flatMap((item) => {
-      if (item.type === 'custom' || typeof item.text !== 'string') return [];
-      return [{
-        label: item.text,
-        path: item.url,
-        description: typeof item.description === 'string' ? item.description : undefined,
-      }];
-    });
-    return [{ label: menu.text, path: menu.url, items }];
-  });
 
 // Subscribe after the handshake so standalone static pages remain prerenderable.
 const FrameLocation = ({ notify }: { notify: () => void }) => {
@@ -144,5 +130,3 @@ export const DocumentHeader = ({ title }: { title: string }) => {
     )
   );
 };
-
-export const NoSidebarBrand = () => null;

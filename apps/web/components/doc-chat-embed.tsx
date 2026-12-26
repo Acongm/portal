@@ -17,8 +17,6 @@ import { DEFAULT_SUMMARIES_URL } from '@acongm-peng/chat-sdk/summary';
 import { useDocumentSummary } from './use-document-summary';
 import type { ChatUiMessage } from '@acongm-peng/chat-sdk';
 
-const CHAT_BASE = '/api/chats';
-
 function pointerKey(userId: string, pagePath: string): string {
   return `acongm.portal.chat.v2:${userId}:${pagePath}`;
 }
@@ -29,6 +27,10 @@ function pointerKey(userId: string, pagePath: string): string {
  * shared chat module integration hook.
  */
 export function DocChatEmbed({
+  apiBase = '/api',
+  summariesUrl = process.env.NEXT_PUBLIC_SUMMARIES_URL || DEFAULT_SUMMARIES_URL,
+  portalContainer,
+  active,
   pagePath,
   summaryPath,
   initialMessages,
@@ -36,6 +38,10 @@ export function DocChatEmbed({
   pathname,
   title,
 }: {
+  apiBase?: string;
+  summariesUrl?: string;
+  portalContainer?: HTMLElement;
+  active?: boolean;
   pagePath: string;
   summaryPath: string;
   initialMessages: ChatUiMessage[];
@@ -78,7 +84,7 @@ export function DocChatEmbed({
     pagePath,
     moduleKey,
     pointerKey: pagePointerKey,
-    chatsBaseUrl: CHAT_BASE,
+    chatsBaseUrl: apiBase + '/chats',
     title,
     chips,
     metadata: {
@@ -90,10 +96,10 @@ export function DocChatEmbed({
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      setContent(extractDocPageContent());
+      setContent(extractDocPageContent(portalContainer));
     });
     return () => cancelAnimationFrame(frame);
-  }, [pathname]);
+  }, [pathname, portalContainer]);
 
   const context = useMemo<DocChatContext>(() => {
     const primary = resolveChatV1Context(chips);
@@ -101,7 +107,7 @@ export function DocChatEmbed({
       ...primary,
       defaultScope: primary.scope,
       content: primary.scope === 'article' && primary.pagePath === summaryPath ? content || undefined : undefined,
-      summariesUrl: process.env.NEXT_PUBLIC_SUMMARIES_URL || DEFAULT_SUMMARIES_URL,
+      summariesUrl,
       historyMode: 'long',
       callSourcePrefix: 'portal',
       defaultModel: 'deepseek-flash',
@@ -117,6 +123,7 @@ export function DocChatEmbed({
     chips,
     pagePath,
     summaryPath,
+    summariesUrl,
     content,
     binding,
     userId,
@@ -147,13 +154,15 @@ export function DocChatEmbed({
   // Provide just this page's card. The client downloads the full index on @/+ only.
   const [open, setOpen] = useState(false);
   const canLoad = open && !composerDisabled && !chatId && seedMessages === null;
-  const summary = useDocumentSummary(requestPath, canLoad);
+  const summary = useDocumentSummary(requestPath, canLoad, apiBase);
   const effectiveSeedMessages = blockedByRestore || !chatReady
     ? []
     : seedMessages ?? summary.messages ?? initialMessages;
 
   return (
     <DocsChatShell
+      portalContainer={portalContainer}
+      active={active}
       onOpenChange={setOpen}
       notice={
         <>
