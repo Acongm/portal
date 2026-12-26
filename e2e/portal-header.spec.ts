@@ -57,11 +57,20 @@ test('mobile docs retain the native drawer, shortcuts and search in one row', as
   await expect(page.locator('#nd-subnav')).toHaveCount(0);
   await expect(header).toHaveCSS('height', '56px');
   const sidebar = header.locator('[aria-controls="nd-sidebar-mobile"]');
+  const assistant = page.getByRole('button', { name: /AI 阅读助手|AI 助手/ });
+  await expect(assistant).toBeVisible();
+  const button = await assistant.boundingBox();
+  if (!button) throw new Error('找不到阅读助手按钮');
   await sidebar.click();
   await expect(page.locator('#nd-sidebar-mobile')).toBeVisible();
+  await expect.poll(() => page.evaluate(({ x, y, width, height }) =>
+    Boolean(document.elementFromPoint(x + width / 2, y + height / 2)?.closest('#nd-sidebar-mobile')),
+    button,
+  )).toBe(true);
   await page.keyboard.press('Escape');
   await expect(page.locator('#nd-sidebar-mobile')).not.toBeVisible();
   await expect(sidebar).toBeFocused();
+  await assistant.click({ trial: true });
   const menu = header.getByRole('button', { name: 'Toggle Menu' });
   const project = header.getByRole('combobox', { name: '切换项目，当前Portal' });
   await expect(project).toBeVisible();
