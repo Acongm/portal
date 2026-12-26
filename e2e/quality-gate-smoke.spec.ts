@@ -196,6 +196,16 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
       await page.goto('/docs/core');
       await openDocsDrawer(page);
       const composer = await readyComposer(page);
+      const drawer = page.locator('.acongm-chat-shell');
+      const thread = drawer.locator('.acongm-gpt-thread');
+      await expect(page.locator('html')).toHaveClass(new RegExp(`\\b${scheme}\\b`));
+      for (const property of ['background-color', 'color']) {
+        const expected = await drawer.evaluate(
+          (el, name) => getComputedStyle(el).getPropertyValue(name),
+          property,
+        );
+        await expect(thread).toHaveCSS(property, expected);
+      }
       const model = page.getByRole('combobox', { name: 'DeepSeek 模型' });
       await expect(model).toHaveText('DeepSeek Flash');
       await expect(model).toBeInViewport({ ratio: 1 });
