@@ -147,3 +147,10 @@ html > body[data-scroll-locked] {
   object-fit: cover;
   overflow: hidden;
 }
+
+#nd-docs-layout, #nd-home-layout {
+  --fd-banner-height: var(--ac-header-height);
+}
+.ac-platform {
+  --background: var(--color-fd-background);
+}

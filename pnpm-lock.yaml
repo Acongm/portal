@@ -35,6 +35,9 @@ importers:
       '@acongm-peng/kb-types':
         specifier: 0.3.1
         version: 0.3.1
+      '@acongm-peng/platform-header':
+        specifier: file:vendor/acongm-peng-platform-header-0.1.0.tgz
+        version: file:apps/web/vendor/acongm-peng-platform-header-0.1.0.tgz(react@19.2.8)
       '@acongm-peng/ui-theme':
         specifier: 0.3.0
         version: 0.3.0
@@ -136,6 +139,12 @@ packages:
 
   '@acongm-peng/kb-types@0.3.1':
     resolution: {integrity: sha512-Kj5DmNBUim7Jsrek7Hp8BJN3hS9b+A142L0gq2yfte8EQ7VzE0QoxpmViVDl3blR2COMi4KHHjmeL7YPftJmqw==}
+
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.1.0.tgz':
+    resolution: {integrity: sha512-li7ww2sgdE4MYVLZ2AKhQzuHZJgbLD2sgkySot3h7QsSrt0IQShC9/vqJKhebmlACQC4Aw0T7GjrLbmyU+dMCg==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.1.0.tgz}
+    version: 0.1.0
+    peerDependencies:
+      react: ^18.3.1 || ^19.0.0
 
   '@acongm-peng/ui-theme@0.3.0':
     resolution: {integrity: sha512-IkQqWw3kCAzDbvX6pJXdZOLTcWRVgNQcjlkB9Z3uAT7DDGMppKZAKffJDHdktaqTqH6gPf+bwQhVuvjDVI5eSA==}
@@ -3205,6 +3214,10 @@ snapshots:
       '@acongm-peng/kb-types': 0.3.1
 
   '@acongm-peng/kb-types@0.3.1': {}
+
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.1.0.tgz(react@19.2.8)':
+    dependencies:
+      react: 19.2.8
 
   '@acongm-peng/ui-theme@0.3.0': {}
 

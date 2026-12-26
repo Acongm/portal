@@ -18,6 +18,7 @@
     "@acongm-peng/chat-ui": "0.3.4",
     "@acongm-peng/kb-catalog": "0.3.1",
     "@acongm-peng/kb-types": "0.3.1",
+    "@acongm-peng/platform-header": "file:vendor/acongm-peng-platform-header-0.1.0.tgz",
     "@acongm-peng/ui-theme": "0.3.0",
     "@base-ui/react": "1.6.0",
     "@supabase/ssr": "^0.6.1",
