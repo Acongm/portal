@@ -1,5 +1,23 @@
 import { expect, test } from '@playwright/test';
 
+import { seedPortalSession, verifyPortalLogout } from './fixtures/portal-session';
+
+test('isolated Supabase logout returns the standalone portal to guest mode', async ({ page, baseURL, request }) => {
+  const auth = process.env.L5_SUPABASE_URL;
+  const key = process.env.L5_SUPABASE_KEY;
+  test.skip(!auth && !process.env.CI, 'Requires the isolated Supabase stack');
+  if (!auth || !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(auth) || !key) {
+    throw new Error('Expected a local Supabase service');
+  }
+  const signup = await request.post(auth + '/auth/v1/signup', {
+    headers: { apikey: key },
+    data: { email: 'portal-' + crypto.randomUUID() + '@example.com', password: 'Test-' + crypto.randomUUID() },
+  });
+  expect(signup.ok()).toBe(true);
+  await seedPortalSession(page, baseURL!, auth, await signup.json());
+  await verifyPortalLogout(page, auth);
+});
+
 test('guest starts a durable chat via Next, Nest and Supabase', async ({ page }) => {
   test.skip(
     !process.env.L5_SUPABASE_URL && !process.env.CI,

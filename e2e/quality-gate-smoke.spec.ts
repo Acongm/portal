@@ -3,9 +3,18 @@ import {
   CORE_PAGE_PATH,
   FIRST_ASSISTANT_REPLY,
   MOCK_CHAT_ID,
+  MOCK_SUPABASE_URL,
   MOCK_USER_ID,
   installQualityGateMocks,
 } from './fixtures/mock-quality-gate';
+
+import { installPortalUser, verifyPortalLogout } from './fixtures/portal-session';
+
+test('standalone portal clears the account menu after logout and refresh', async ({ page, baseURL }) => {
+  await installQualityGateMocks(page);
+  await installPortalUser(page, baseURL!);
+  await verifyPortalLogout(page, MOCK_SUPABASE_URL);
+});
 
 async function openDocsDrawer(page: Page) {
   const fab = page.getByRole('button', { name: /AI 阅读助手|AI 助手/ });
