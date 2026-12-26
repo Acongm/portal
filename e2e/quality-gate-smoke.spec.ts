@@ -375,8 +375,11 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await expect(composer).toBeDisabled({ timeout: 30_000 });
     await expect(page.getByText('seeded durable history')).toHaveCount(0);
 
+    const warning = page.locator('.portal-chat-restore-error');
+    await expect(warning).toHaveRole('alert');
+    await expect(warning.getByRole('paragraph')).toHaveText('history temporarily unavailable');
     store.allowHistoryRestore();
-    await page.locator('.portal-chat-restore-error button').click();
+    await warning.getByRole('button', { name: '重试', exact: true }).press('Enter');
     await expect(composer).toBeEnabled({ timeout: 30_000 });
     await expect(page.getByText('seeded durable history')).toBeVisible({
       timeout: 30_000,

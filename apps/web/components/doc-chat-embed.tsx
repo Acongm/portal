@@ -8,6 +8,7 @@ import {
   usePageBoundChat,
   type DocChatContext,
 } from '@acongm-peng/chat-ui/docs';
+import { ChatRetryNotice } from '@acongm-peng/chat-ui/retry';
 import {
   createArticleRef,
   resolveChatV1Context,
@@ -180,20 +181,18 @@ export function DocChatEmbed({
           {summary.pending && <progress aria-label="内容提炼" />}
           {canLoad && summary.failed && <p role="status">暂无摘要</p>}
           {status === 'error' ? (
-            <div className="portal-chat-auth-error" role="alert">
-              <p>{error || '无法准备访客会话'}</p>
-              <button type="button" onClick={retry}>
-                重试
-              </button>
-            </div>
+            <ChatRetryNotice
+              className="portal-chat-auth-error"
+              message={error || '无法准备访客会话'}
+              onRetry={retry}
+            />
           ) : null}
           {restoreError ? (
-            <div className="portal-chat-restore-error" role="alert">
-              <p>{restoreError}</p>
-              <button type="button" onClick={retryRestore}>
-                重试
-              </button>
-            </div>
+            <ChatRetryNotice
+              className="portal-chat-restore-error"
+              message={restoreError}
+              onRetry={retryRestore}
+            />
           ) : null}
         </>
       }
