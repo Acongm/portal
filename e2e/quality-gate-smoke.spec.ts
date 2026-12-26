@@ -364,3 +364,22 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await expect(page.locator('.portal-chat-restore-error')).toHaveCount(0);
   });
 });
+
+test('the account menu has an accessible name and returns keyboard focus', async ({ page, baseURL }) => {
+  if (!baseURL) throw new Error('缺少 Portal 测试地址');
+  await installQualityGateMocks(page);
+  await installPortalUser(page, baseURL);
+  await page.goto('/docs/core');
+  const account = page.getByRole('button', { name: /Portal User/ });
+  await account.press('Enter', { timeout: 10_000 });
+  const menu = page.getByRole('menu');
+  await expect(menu).toHaveAccessibleName('账号菜单');
+  const settings = menu.getByRole('menuitem', { name: '设置', exact: true });
+  await expect(settings).toHaveAttribute('href', 'https://auth.acongm.com/account#settings');
+  await page.keyboard.press('End');
+  await page.keyboard.press('ArrowUp');
+  await expect(settings).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(account).toBeFocused();
+});
