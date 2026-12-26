@@ -189,11 +189,6 @@ html > body[data-scroll-locked] {
   font-weight: 500;
 }
 
-/* The reading assistant renders under body, outside the docs layout. */
-body:has(#nd-home-layout[data-header-hosted]) {
-  --fd-nav-height: 0px;
-}
-
 #nd-docs-layout {
   --fd-banner-height: var(--fd-nav-height, 3.5rem);
   min-height: calc(100dvh - var(--fd-banner-height));

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { installPortalUser } from './fixtures/portal-session';
-import { installQualityGateMocks } from './fixtures/mock-quality-gate';
+import { installQualityGateMocks, MOCK_SUPABASE_URL } from './fixtures/mock-quality-gate';
 
 test('a single header persists from the home page into real docs', async ({ page }) => {
   await installQualityGateMocks(page);
@@ -103,64 +103,42 @@ test('mobile docs retain the native drawer, shortcuts and search in one row', as
   }
 });
 
-for (const action of ['login', 'logout'] as const) {
-  test(`embedded Portal opens ${action} at the top and returns to the original document`, async ({ page, baseURL }) => {
-    if (!baseURL) throw new Error('缺少 Portal 测试地址');
-    await installQualityGateMocks(page);
-    if (action === 'logout') await installPortalUser(page, baseURL);
-    const shell = 'http://localhost:8127/';
-    const doc = new URL('/docs/core', baseURL);
-    await page.context().grantPermissions(['local-network-access'], { origin: shell });
-    await page.route(shell, (route) => route.fulfill({
-      contentType: 'text/html',
-      body: `<iframe width="1200" height="720" src="${doc.href}"></iframe>`,
-    }));
-    await page.route('https://auth.acongm.com/**', (route) => route.fulfill({ body: 'Auth' }));
-    await page.goto(shell);
-    const portal = page.frameLocator('iframe');
-    if (action === 'login') {
-      await portal.getByRole('button', { name: '登录', exact: true }).click();
-    } else {
-      await portal.locator('.acongm-auth-menu button').click();
-      await expect(portal.getByRole('menuitem', { name: '设置' })).toHaveAttribute('target', '_top');
-      await portal.getByRole('menuitem', { name: '退出登录' }).click();
-    }
-    await page.waitForURL('https://auth.acongm.com/' + action + '?*');
-    expect(new URL(page.url()).searchParams.get('return_to')).toBe(doc.href);
-  });
-}
-
-test('a hosted document delegates the header while retaining Fumadocs theme and search', async ({ page, baseURL }) => {
+test('standalone Portal login returns to the original document', async ({ page, baseURL }) => {
   await installQualityGateMocks(page);
-  const shell = 'http://localhost:8127/';
   const doc = new URL('/docs/core', baseURL);
-  await page.context().grantPermissions(['local-network-access'], { origin: shell });
-  await page.route(shell, (route) => route.fulfill({
-    contentType: 'text/html',
-    body: `<body>
-      <script>
-        addEventListener('message', ({ origin, source, data }) => {
-          if (origin !== '${doc.origin}' || data.app !== 'portal') return;
-          if (data.type === 'acongm:hello') {
-            source.postMessage({ type: 'acongm:init', theme: 'dark', header: 'host' }, origin);
-          }
-          if (data.type === 'acongm:header') document.body.dataset.title = data.header.detail;
-        });
-      </script>
-      <iframe width="1200" height="720" src="${doc.href}"></iframe>
-    </body>`,
-  }));
-  await page.goto(shell);
-  const portal = page.frameLocator('iframe');
-  await expect(page.locator('body')).toHaveAttribute('data-title', '前端核心');
-  await expect(portal.locator('#nd-nav')).toHaveCount(0);
-  await expect(portal.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.evaluate((origin) => {
-    window.frames[0].postMessage({ type: 'acongm:theme', theme: 'light' }, origin);
-    window.frames[0].postMessage({ type: 'acongm:header-action', action: 'search' }, origin);
-  }, doc.origin);
-  await expect(portal.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(portal.getByRole('dialog')).toBeVisible();
+  await page.route('https://auth.acongm.com/**', (route) => route.fulfill({ body: 'Auth' }));
+  await page.goto(doc.href);
+  await page.getByRole('button', { name: '登录', exact: true }).click();
+  await page.waitForURL('https://auth.acongm.com/login?*');
+  expect(new URL(page.url()).searchParams.get('return_to')).toBe(doc.href);
+});
+
+test('standalone Portal logs out locally and keeps the open article', async ({ page, baseURL }) => {
+  if (!baseURL) throw new Error('缺少 Portal 测试地址');
+  await installQualityGateMocks(page);
+  await installPortalUser(page, baseURL);
+  await page.goto('/docs/core/css/scss');
+  await page.locator('.acongm-auth-menu button').click();
+  const menu = page.getByRole('menu', { name: '账号菜单' });
+  await expect(menu.getByRole('menuitem', { name: '设置' })).toHaveAttribute('target', '_top');
+  const signedOut = page.waitForResponse((response) =>
+    response.url().startsWith(MOCK_SUPABASE_URL + '/auth/v1/logout') && response.request().method() === 'POST',
+  );
+  await menu.getByRole('menuitem', { name: '退出登录' }).click();
+  expect((await signedOut).ok()).toBe(true);
+  await expect(page.getByRole('button', { name: '登录', exact: true })).toBeVisible();
+  await expect(page).toHaveURL('/docs/core/css/scss');
+  await expect(page.locator('#nd-page h1')).toHaveText('常用 SCSS 宏');
+});
+
+test('independent article switches to the Shell document entry', async ({ page }) => {
+  await installQualityGateMocks(page);
+  const target = 'http://localhost:8127/doc/core';
+  await page.route(target, (route) => route.fulfill({ body: 'Shell' }));
+  await page.goto('/docs/core');
+  await page.getByRole('combobox', { name: '切换项目，当前Portal' }).click();
+  await page.getByRole('option', { name: '文档' }).click();
+  await page.waitForURL(target);
 });
 
 test('project switching and the search shortcut do not race initial hydration', async ({ page }) => {
