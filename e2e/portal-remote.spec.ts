@@ -1,30 +1,11 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { installQualityGateMocks, MOCK_SUPABASE_URL, MOCK_ANON_KEY, MOCK_ACCESS_TOKEN } from './fixtures/mock-quality-gate';
 import { installPortalUser } from './fixtures/portal-session';
 
-test('真实联邦容器加载两个独立入口，保留阅读状态并委托搜索和侧栏', async ({ page, baseURL }) => {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  await installQualityGateMocks(page);
-  await page.route('**/api/auth/public-config', (route) => route.fulfill({
-    json: { supabaseUrl: MOCK_SUPABASE_URL, supabaseAnonKey: MOCK_ANON_KEY },
-  }));
-  let summaries = 0;
-  await page.route('**/api/portal/ai/summary', async (route) => {
-    expect(route.request().postDataJSON()).toEqual({ path: 'core/css/scss.mdx' });
-    summaries++;
-    await route.fulfill({ json: { summary: 'SCSS 按需摘要测试' } });
-  });
-  await page.route('**/api/portal/search*', (route) => route.fulfill({ json: [] }));
-  const host = 'http://localhost:8127/';
-  await installPortalUser(page, host);
-  const preferences: string[] = [];
-  let defaultModel = 'deepseek-v4-pro';
-  await page.route('**/api/portal/user/settings', (route) => {
-    expect(route.request().headers().authorization).toBe('Bearer ' + MOCK_ACCESS_TOKEN);
-    preferences.push(route.request().method());
-    return route.fulfill({ json: { effective: { chat: { defaultModel } } } });
-  });
+const host = 'http://localhost:8127/';
+
+const mountPortal = async (page: Page, baseURL?: string) => {
+  if (!baseURL) throw new Error('缺少 Portal 测试地址');
   await page.context().grantPermissions(['local-network-access'], { origin: host });
   await page.route(host, (route) => route.fulfill({
     contentType: 'text/html',
@@ -91,6 +72,31 @@ test('真实联邦容器加载两个独立入口，保留阅读状态并委托�
       </script>`,
   }));
   await page.goto(host);
+};
+
+test('真实联邦容器加载两个独立入口，保留阅读状态并委托搜索和侧栏', async ({ page, baseURL }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await installQualityGateMocks(page);
+  await page.route('**/api/auth/public-config', (route) => route.fulfill({
+    json: { supabaseUrl: MOCK_SUPABASE_URL, supabaseAnonKey: MOCK_ANON_KEY },
+  }));
+  let summaries = 0;
+  await page.route('**/api/portal/ai/summary', async (route) => {
+    expect(route.request().postDataJSON()).toEqual({ path: 'core/css/scss.mdx' });
+    summaries++;
+    await route.fulfill({ json: { summary: 'SCSS 按需摘要测试' } });
+  });
+  await page.route('**/api/portal/search*', (route) => route.fulfill({ json: [] }));
+  await installPortalUser(page, host);
+  const preferences: string[] = [];
+  let defaultModel = 'deepseek-v4-pro';
+  await page.route('**/api/portal/user/settings', (route) => {
+    expect(route.request().headers().authorization).toBe('Bearer ' + MOCK_ACCESS_TOKEN);
+    preferences.push(route.request().method());
+    return route.fulfill({ json: { effective: { chat: { defaultModel } } } });
+  });
+  await mountPortal(page, baseURL);
   const home = page.locator('#portalSlot');
   const docs = page.locator('#docsSlot');
   await expect(home.locator('h1')).toHaveText('acongm');
@@ -170,4 +176,40 @@ test('真实联邦容器加载两个独立入口，保留阅读状态并委托�
   await page.locator('#dispose').click();
   await expect(page.locator('.ac-portal-remote')).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test('联邦文档恢复会话失败时只显示一个警告，键盘重试恢复输入', async ({ page, baseURL }) => {
+  await installQualityGateMocks(page);
+  await page.setViewportSize({ width: 375, height: 812 });
+  let available = false;
+  let summaries = 0;
+  await page.route('**/api/auth/public-config', (route) => available
+    ? route.fulfill({ json: { supabaseUrl: MOCK_SUPABASE_URL, supabaseAnonKey: MOCK_ANON_KEY } })
+    : route.fulfill({ status: 503 }));
+  await page.route('**/api/auth/session', (route) => available
+    ? route.fallback()
+    : route.fulfill({ status: 503 }));
+  await page.route('**/api/portal/ai/summary', (route) => {
+    summaries++;
+    return route.fulfill({ json: { summary: 'SCSS 按需摘要测试' } });
+  });
+  await mountPortal(page, baseURL);
+  await expect(page.locator('#portalSlot h1')).toHaveText('acongm');
+  await page.locator('#swap').click();
+  const docs = page.locator('#docsSlot');
+  await docs.getByRole('button', { name: '打开 AI 阅读助手' }).press('Enter');
+  const warning = docs.locator('.portal-chat-auth-error');
+  await expect(warning).toHaveRole('alert');
+  await expect(docs.getByRole('alert')).toHaveCount(1);
+  await expect(warning.getByRole('paragraph')).toHaveText('Session request failed');
+  const composer = docs.locator('.acongm-gpt-composer__input');
+  await expect(composer).toBeDisabled();
+  expect(summaries).toBe(0);
+  await expect(docs.getByRole('button', { name: '重试', exact: true })).toHaveCount(1);
+  available = true;
+  await warning.getByRole('button', { name: '重试', exact: true }).press('Enter');
+  await expect(warning).toHaveCount(0);
+  await expect(composer).toBeEnabled();
+  await expect(docs.getByText('SCSS 按需摘要测试', { exact: false }).first()).toBeVisible();
+  expect(summaries).toBe(1);
 });
