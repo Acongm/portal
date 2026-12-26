@@ -29,12 +29,12 @@ const Page = ({ pathname, container, positions }: {
   );
 };
 
-const Content = ({ container }: { container: HTMLElement }) => {
+const Content = ({ container, onRetry }: { container: HTMLElement; onRetry?: () => void }) => {
   const { localPath } = useLocation();
   const [positions] = useState(() => new Map<string, number>());
   const pathname = localPath.split(/[?#]/, 1)[0];
   return (
-    <ReadingBoundary key={pathname} path={localPath}>
+    <ReadingBoundary key={pathname} path={localPath} onRetry={onRetry}>
       <Page pathname={pathname} container={container} positions={positions} />
     </ReadingBoundary>
   );
@@ -42,7 +42,10 @@ const Content = ({ container }: { container: HTMLElement }) => {
 
 // 两个入口共用联邦容器，各自持有 React 19 根与阅读状态。离开时摘下 DOM，避免同名
 // Fumadocs 目录、锚点和浮层互相命中；只在宿主主动释放时销毁组件。
-export const mount = (element: HTMLElement, { bridge }: RemoteProps) => {
+export const mount = (
+  element: HTMLElement,
+  { bridge, reloadModule }: RemoteProps & { reloadModule?: () => void },
+) => {
   if (instances.has(element)) return;
   const container = document.createElement('div');
   const view = document.createElement('div');
@@ -77,7 +80,7 @@ export const mount = (element: HTMLElement, { bridge }: RemoteProps) => {
           options: { api: bridge.apiBase + '/search' },
         }}
       >
-        <Content container={container} />
+        <Content container={container} onRetry={reloadModule} />
       </RootProvider>
     </PortalNavigation>,
   );

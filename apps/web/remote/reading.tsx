@@ -44,19 +44,23 @@ export const ReadingPosition = ({
 };
 
 // 独立 React 根内的异步分块失败无法由宿主的 ErrorBoundary 捕获。
-// 重试仅重新加载当前内容，顶栏、其他项目和同实例阅读记录均保留。
-export class ReadingBoundary extends Component<{ path: string; children: ReactNode }> {
+// 若宿主提供了跨版本刷新回调，则刷新远端清单并重新挂载当前实例；否则仅重试当前内容。
+export class ReadingBoundary extends Component<{ path: string; onRetry?: () => void; children: ReactNode }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
   render() {
     if (!this.state.failed) return this.props.children;
+    const retry = () => {
+      if (this.props.onRetry) this.props.onRetry();
+      else this.setState({ failed: false });
+    };
     return (
       <>
         <HeaderBindings />
         <section role="alert" className="flex items-center gap-4 p-6">
-          <button type="button" onClick={() => this.setState({ failed: false })}>重试</button>
+          <button type="button" onClick={retry}>重试</button>
           <a href={new URL(this.props.path, __webpack_public_path__).href}>打开原文</a>
         </section>
       </>

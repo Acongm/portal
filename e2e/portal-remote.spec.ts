@@ -213,3 +213,72 @@ test('联邦文档恢复会话失败时只显示一个警告，键盘重试恢�
   await expect(docs.getByText('SCSS 按需摘要测试', { exact: false }).first()).toBeVisible();
   expect(summaries).toBe(1);
 });
+
+test('文章分块返回 404 时点击重试调用宿主 reloadModule 刷新并恢复正文', async ({ page, baseURL }) => {
+  if (!baseURL) throw new Error('缺少 Portal 测试地址');
+  await installQualityGateMocks(page);
+  await page.context().grantPermissions(['local-network-access'], { origin: host });
+  await page.route(host, (route) => route.fulfill({
+    contentType: 'text/html',
+    body: `<!doctype html>
+      <header><span id="headerMarker">ok</span></header>
+      <div id="sibling">keep</div>
+      <div class="slot remote-slot" id="docsSlot"></div>
+      <script type="module">
+        window.reloadCalls = 0;
+        const base = '${baseURL}/mf/';
+        const { name, metaData } = await (await fetch(base + 'mf-manifest.json')).json();
+        const entry = document.createElement('script');
+        entry.src = base + metaData.remoteEntry.name;
+        await new Promise((resolve, reject) => {
+          entry.onload = resolve;
+          entry.onerror = reject;
+          document.head.append(entry);
+        });
+        await window[name].init({});
+        const { mount, unmount } = (await window[name].get('./Module'))();
+        const listeners = new Set();
+        let snapshot = { project: 'docs', path: '/docs/core/css/scss', localPath: '/docs/core/css/scss', active: true, theme: 'light' };
+        const update = (next) => {
+          snapshot = { ...snapshot, ...next };
+          for (const cb of listeners) cb();
+        };
+        const bridge = {
+          getSnapshot: () => snapshot,
+          subscribe(cb) { listeners.add(cb); return () => listeners.delete(cb); },
+          setHeader() { return () => {}; },
+          open(path) { update({ path, localPath: path }); },
+          href(path) { return path; },
+          apiBase: '/api/portal',
+        };
+        const launch = () => mount(docsSlot, {
+          bridge,
+          reloadModule: () => {
+            window.reloadCalls += 1;
+            unmount(docsSlot);
+            launch();
+          },
+        });
+        launch();
+      </script>`,
+  }));
+  await page.goto(host);
+  const docs = page.locator('#docsSlot');
+  await expect(docs.locator('#nd-page h1')).toHaveText('常用 SCSS 宏');
+  const chunk = /\/mf\/static\/js\/async\/[^/?]+\.js$/;
+  let failedOnce = false;
+  await page.route(chunk, async (route) => {
+    if (!failedOnce) {
+      failedOnce = true;
+      return route.fulfill({ status: 404, body: 'Not found' });
+    }
+    return route.continue();
+  });
+  await docs.locator('#nd-sidebar a[href$="/docs/core/JavaScript"]').first().click();
+  await expect(docs.getByRole('alert')).toBeVisible();
+  await docs.getByRole('button', { name: '重试' }).click();
+  await expect(docs.locator('#nd-page h1')).toHaveText('js 基础知识');
+  expect(await page.evaluate(() => (window as unknown as { reloadCalls: number }).reloadCalls)).toBe(1);
+  await expect(page.locator('#headerMarker')).toHaveText('ok');
+  await expect(page.locator('#sibling')).toHaveText('keep');
+});
