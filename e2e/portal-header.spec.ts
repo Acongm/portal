@@ -78,6 +78,8 @@ test('mobile docs retain the native drawer, shortcuts and search in one row', as
   const search = page.getByRole('dialog');
   await expect(search).toBeVisible();
   await expect(search.getByRole('textbox')).toBeFocused();
+  // 自动聚焦早于弹层入场结束，等控件可交互再验证一次 Escape 关闭。
+  await search.getByRole('textbox').click({ trial: true });
   await page.keyboard.press('Escape');
   await expect(search).toHaveCount(0);
   for (const width of [320, 390, 768, 896, 1024, 1152, 1280]) {
