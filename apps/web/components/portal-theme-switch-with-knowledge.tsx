@@ -54,6 +54,7 @@ function PortalAccountControl({
       menuFooter={
         <a
           href={settingsHref}
+          target="_top"
           className="block w-full rounded-md px-2 py-1.5 text-left text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground"
         >
           模型与 Prompt

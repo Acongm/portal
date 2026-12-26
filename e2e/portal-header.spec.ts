@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { installPortalUser } from './fixtures/portal-session';
 import { installQualityGateMocks } from './fixtures/mock-quality-gate';
 
 test('a single header persists from the home page into real docs', async ({ page }) => {
@@ -100,4 +101,81 @@ test('mobile docs retain the native drawer, shortcuts and search in one row', as
     await expect(project).toBeVisible();
     await expect(project).toHaveCount(1);
   }
+});
+
+for (const action of ['login', 'logout'] as const) {
+  test(`embedded Portal opens ${action} at the top and returns to the original document`, async ({ page, baseURL }) => {
+    if (!baseURL) throw new Error('缺少 Portal 测试地址');
+    await installQualityGateMocks(page);
+    if (action === 'logout') await installPortalUser(page, baseURL);
+    const shell = 'http://localhost:8127/';
+    const doc = new URL('/docs/core', baseURL);
+    await page.context().grantPermissions(['local-network-access'], { origin: shell });
+    await page.route(shell, (route) => route.fulfill({
+      contentType: 'text/html',
+      body: `<iframe width="1200" height="720" src="${doc.href}"></iframe>`,
+    }));
+    await page.route('https://auth.acongm.com/**', (route) => route.fulfill({ body: 'Auth' }));
+    await page.goto(shell);
+    const portal = page.frameLocator('iframe');
+    if (action === 'login') {
+      await portal.getByRole('button', { name: '登录', exact: true }).click();
+    } else {
+      await portal.locator('.acongm-auth-menu button').click();
+      await expect(portal.getByRole('menuitem', { name: '设置' })).toHaveAttribute('target', '_top');
+      await portal.getByRole('menuitem', { name: '退出登录' }).click();
+    }
+    await page.waitForURL('https://auth.acongm.com/' + action + '?*');
+    expect(new URL(page.url()).searchParams.get('return_to')).toBe(doc.href);
+  });
+}
+
+test('a hosted document delegates the header while retaining Fumadocs theme and search', async ({ page, baseURL }) => {
+  await installQualityGateMocks(page);
+  const shell = 'http://localhost:8127/';
+  const doc = new URL('/docs/core', baseURL);
+  await page.context().grantPermissions(['local-network-access'], { origin: shell });
+  await page.route(shell, (route) => route.fulfill({
+    contentType: 'text/html',
+    body: `<body>
+      <script>
+        addEventListener('message', ({ origin, source, data }) => {
+          if (origin !== '${doc.origin}' || data.app !== 'portal') return;
+          if (data.type === 'acongm:hello') {
+            source.postMessage({ type: 'acongm:init', theme: 'dark', header: 'host' }, origin);
+          }
+          if (data.type === 'acongm:header') document.body.dataset.title = data.header.detail;
+        });
+      </script>
+      <iframe width="1200" height="720" src="${doc.href}"></iframe>
+    </body>`,
+  }));
+  await page.goto(shell);
+  const portal = page.frameLocator('iframe');
+  await expect(page.locator('body')).toHaveAttribute('data-title', '前端核心');
+  await expect(portal.locator('#nd-nav')).toHaveCount(0);
+  await expect(portal.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.evaluate((origin) => {
+    window.frames[0].postMessage({ type: 'acongm:theme', theme: 'light' }, origin);
+    window.frames[0].postMessage({ type: 'acongm:header-action', action: 'search' }, origin);
+  }, doc.origin);
+  await expect(portal.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(portal.getByRole('dialog')).toBeVisible();
+});
+
+test('project switching and the search shortcut do not race initial hydration', async ({ page }) => {
+  await installQualityGateMocks(page);
+  const mismatches: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error' && /hydration-mismatch|tree hydrated/i.test(message.text())) {
+      mismatches.push(message.text());
+    }
+  });
+  await page.goto('/');
+  await page.getByRole('combobox', { name: '切换项目，当前Portal' }).click();
+  await expect(page.getByRole('option', { name: '文档' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('ControlOrMeta+k');
+  await expect(page.getByRole('dialog')).toBeVisible();
+  expect(mismatches).toEqual([]);
 });

@@ -5,7 +5,7 @@ import './global.css';
 import { Inter } from 'next/font/google';
 import type { Metadata } from 'next';
 import { ThemeCookieBridge } from '@/components/theme-cookie-bridge';
-import { ACONGM_THEME_BOOT_SCRIPT } from '@/lib/theme';
+import { ACONGM_THEME_BOOT_SCRIPT } from '@acongm-peng/platform-header/theme';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -34,7 +34,9 @@ export default function Layout({ children }: LayoutProps<'/'>) {
         <script dangerouslySetInnerHTML={{ __html: ACONGM_THEME_BOOT_SCRIPT }} />
       </head>
       <body className="flex min-h-screen flex-col bg-background text-foreground">
+        {/* 首次打开时再挂载搜索弹层，避免菜单先给尚未水合的搜索页脚添加 inert 标记。 */}
         <RootProvider
+          search={{ preload: false }}
           theme={{
             attribute: ['class', 'data-theme'],
             defaultTheme: 'system',

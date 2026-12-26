@@ -13,14 +13,6 @@
       "policy": "managed"
     },
     {
-      "name": "theme-runtime",
-      "source": "registry/acongm/lib/theme.ts",
-      "local": "apps/web/lib/theme.ts",
-      "sourceSha": "84b0d3843caf71cd22ac8f439bb7ef58c7a7c25e",
-      "localSha": "84b0d3843caf71cd22ac8f439bb7ef58c7a7c25e",
-      "policy": "managed"
-    },
-    {
       "name": "button",
       "source": "registry/acongm/ui/button.tsx",
       "local": "apps/web/components/ui/button.tsx",
