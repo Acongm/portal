@@ -40,7 +40,12 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   return (
     <>
       <DocumentHeader title={page.data.title} />
-      <DocsPage toc={page.data.toc} full={page.data.full}>
+      <DocsPage
+        toc={page.data.toc}
+        full={page.data.full}
+        // 没有右侧目录栏时，翻页链接为悬浮助手的图标或完整按钮留出空间。
+        footer={{ className: 'max-md:mr-14 md:max-xl:mr-30' }}
+      >
         <DocsTitle>{page.data.title}</DocsTitle>
         {page.data.description ? (
           <DocsDescription className="mb-0">{page.data.description}</DocsDescription>

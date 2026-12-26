@@ -29,6 +29,24 @@ test('a single header persists from the home page into real docs', async ({ page
   await expect(header).toHaveAttribute('data-persistent', 'true');
 });
 
+test('mobile footer links stay clear of the floating assistant', async ({ page }) => {
+  await installQualityGateMocks(page);
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto('/docs/core');
+  const next = page.locator('#nd-page').getByRole('link', { name: /js 基础知识/ });
+  const assistant = page.getByRole('button', { name: /AI 阅读助手|AI 助手/ });
+  await expect(assistant).toBeVisible({ timeout: 30_000 });
+  for (const width of [390, 320, 767, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 780 });
+    await expect(next).toBeInViewport();
+    await expect.poll(async () => {
+      const [link, button] = await Promise.all([next.boundingBox(), assistant.boundingBox()]);
+      if (!link || !button) return false;
+      return link.x + link.width <= button.x || link.y + link.height <= button.y;
+    }, { message: `文档翻页链接与助手按钮重叠，视口宽度 ${width}px` }).toBe(true);
+  }
+});
+
 test('mobile docs retain the native drawer, shortcuts and search in one row', async ({ page }) => {
   await installQualityGateMocks(page);
   await page.setViewportSize({ width: 360, height: 740 });
@@ -57,8 +75,11 @@ test('mobile docs retain the native drawer, shortcuts and search in one row', as
   await page.keyboard.press('Escape');
   await expect(project).toBeFocused();
   await header.locator('[data-search]').click();
-  await expect(page.getByRole('dialog')).toBeVisible();
+  const search = page.getByRole('dialog');
+  await expect(search).toBeVisible();
+  await expect(search.getByRole('textbox')).toBeFocused();
   await page.keyboard.press('Escape');
+  await expect(search).toHaveCount(0);
   for (const width of [320, 390, 768, 896, 1024, 1152, 1280]) {
     await page.setViewportSize({ width, height: 740 });
     await expect
