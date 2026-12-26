@@ -22,8 +22,8 @@ test('真实联邦容器加载两个独立入口，保留阅读状态并委托�
     body: `<!doctype html>
       <style>body{margin:0}header{height:56px}.slot{height:calc(100dvh - 56px);overflow:auto}</style>
       <header><button id="swap">切换</button><button id="search">搜索</button>
-      <button id="sidebar">目录</button><button id="dispose">卸载</button><span id="detail"></span></header>
-      <div class="slot" id="portalSlot"></div><div class="slot" id="docsSlot" hidden></div>
+      <button id="sidebar">目录</button><button id="dispose">卸载</button><button id="theme">主题</button><span id="detail"></span></header>
+      <div class="slot remote-slot" id="portalSlot"></div><div class="slot remote-slot" id="docsSlot" hidden></div>
       <script type="module">
         const base = '${baseURL}/mf/';
         const { name, metaData } = await (await fetch(base + 'mf-manifest.json')).json();
@@ -53,13 +53,26 @@ test('真实联邦容器加载两个独立入口，保留阅读状态并委托�
               detail.textContent = config.detail || '';
               return () => { if (current === action) current = undefined; };
             },
-            open(path) { update({localPath: path}); },
+            open(path) {
+              history.pushState({project, path}, '', bridge.href(path));
+              update({localPath: path});
+            },
             href(path) { return '/portal' + path; },
             apiBase: '/api/portal',
           };
           mount(element, { bridge });
-          return () => update({active: !snapshot.active});
+          theme.addEventListener('click', () => update({ theme: snapshot.theme === 'light' ? 'dark' : 'light' }));
+          window.addEventListener('popstate', ({ state }) => {
+            if (state?.project === project) update({ localPath: state.path });
+          });
+          return () => {
+            update({active: !snapshot.active});
+            if (snapshot.active) history.replaceState(
+              {project, path: snapshot.localPath}, '', bridge.href(snapshot.localPath),
+            );
+          };
         }
+        theme.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
         const togglePortal = start('portal', portalSlot, '/', true);
         const toggleDocs = start('docs', docsSlot, '/docs/core/css/scss', false);
         swap.onclick = () => { togglePortal(); toggleDocs(); };
@@ -74,21 +87,45 @@ test('真实联邦容器加载两个独立入口，保留阅读状态并委托�
   await expect(home.locator('h1')).toHaveText('acongm');
   await expect(home.locator('img').first()).toHaveAttribute('src', baseURL + '/logo.jpg');
   await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(home.locator('.ac-portal-remote')).toHaveCSS('background-color', 'rgb(247, 248, 250)');
+  await page.locator('#theme').click();
+  await expect(home.locator('.ac-portal-remote')).toHaveCSS('background-color', 'rgb(18, 20, 28)');
   await home.locator('section').first().getByRole('link', { name: '前端核心' }).click();
   await expect(home.locator('#nd-page h1')).toHaveText('前端核心');
   await page.locator('#swap').click();
   await expect(docs.locator('#nd-page h1')).toHaveText('常用 SCSS 宏');
   await expect(page.locator('#detail')).toHaveText('常用 SCSS 宏');
   await expect(docs.locator('#nd-docs-layout')).toHaveCSS('display', 'grid');
+  await expect(docs.locator('.ac-portal-remote')).toHaveCSS('background-color', 'rgb(18, 20, 28)');
+  expect(await docs.locator('#nd-page').evaluate((page) =>
+    getComputedStyle(page).getPropertyValue('--color-fd-background').trim(),
+  )).toBe('#12141c');
   await expect(docs.locator('#nd-page pre').first()).toBeVisible();
   await expect(docs.locator('#nd-sidebar')).toBeVisible();
   await expect(page.locator('#nd-page')).toHaveCount(1);
+  await docs.locator('#nd-sidebar button[aria-haspopup="dialog"]').first().click({ timeout: 3000 });
+  const menu = page.locator('[data-radix-popper-content-wrapper] .fd-scroll-container');
+  await expect(menu).toBeVisible();
+  expect(await menu.evaluate((node) => getComputedStyle(node).getPropertyValue('--background').trim())).toBe('#12141c');
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
   await docs.evaluate((slot) => { slot.scrollTop = 410; });
   await page.locator('#swap').click();
   await expect(page.locator('#detail')).toHaveText('前端核心');
   await page.locator('#swap').click();
   await expect(page.locator('#detail')).toHaveText('常用 SCSS 宏');
   expect(await docs.evaluate((slot) => slot.scrollTop)).toBe(410);
+  // 让下一篇正文的真实异步分块首次请求失败。重试后能读到正文，后退仍回到原先位置。
+  const chunk = /\/mf\/static\/js\/async\/[^/?]+\.js$/;
+  await page.route(chunk, (route) => route.abort('failed'), { times: 1 });
+  await docs.locator('#nd-sidebar a[href$="/docs/core/JavaScript"]').first().click();
+  await expect(docs.getByRole('alert')).toBeVisible();
+  await docs.getByRole('button', { name: '重试' }).click();
+  await expect(docs.locator('#nd-page h1')).toHaveText('js 基础知识');
+  expect(await docs.evaluate((slot) => slot.scrollTop)).toBe(0);
+  await page.goBack();
+  await expect(docs.locator('#nd-page h1')).toHaveText('常用 SCSS 宏');
+  await expect.poll(() => docs.evaluate((slot) => slot.scrollTop)).toBe(410);
   await page.locator('#search').click();
   const search = page.getByRole('dialog').getByRole('textbox');
   await expect(search).toBeVisible();
@@ -106,6 +143,8 @@ test('真实联邦容器加载两个独立入口，保留阅读状态并委托�
   await docs.getByRole('button', { name: /AI 阅读助手/ }).click();
   await expect(docs.getByText('SCSS 按需摘要测试', { exact: false }).first()).toBeVisible();
   expect(summaries).toBe(1);
+  expect(await docs.locator('.rc-drawer-content').evaluate((node) => node.getBoundingClientRect().top)).toBeGreaterThanOrEqual(56);
+  await expect(docs.locator('.rc-drawer-content')).toHaveCSS('background-color', 'rgb(18, 20, 28)');
   await page.locator('#dispose').click();
   await expect(page.locator('.ac-portal-remote')).toHaveCount(0);
   expect(errors).toEqual([]);

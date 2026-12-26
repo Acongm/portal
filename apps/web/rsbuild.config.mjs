@@ -14,7 +14,11 @@ const scopeStyles = {
   OnceExit(root) {
     const scope = postcss.atRule({ name: 'scope', params: '(.ac-portal-remote, [data-radix-popper-content-wrapper]:has(.fd-scroll-container))' });
     root.walkRules((rule) => {
-      rule.selector = rule.selector.replace(/:root\b|:host\b|\bhtml\b(?=[.\[\s,:]|$)/g, ':scope');
+      // @scope 中单独的 .dark 只匹配后代。主题在作用域根节点，领域弹层则继承 html 的主题。
+      rule.selectors = rule.selectors.map((selector) => selector
+        .replace(/:root\b|:host\b|^html\b/g, ':scope')
+        .replace(/^\.dark\b/, ':scope:is(.dark, html.dark [data-radix-popper-content-wrapper])')
+        .replace(/^\[data-theme=/, ':scope[data-theme='));
     });
     for (const node of [...root.nodes]) {
       if (node.type === 'atrule' && ['charset', 'property', 'keyframes', 'font-face'].includes(node.name)) continue;

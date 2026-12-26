@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RootProvider } from 'fumadocs-ui/provider/base';
 import type { RemoteProps } from '@acongm-peng/platform-header/remote';
@@ -6,17 +6,38 @@ import { resolveTheme } from '@acongm-peng/platform-header/theme';
 import HomePage from '@/components/home-page';
 import { HeaderBindings } from './header';
 import { PortalNavigation, useLocation } from './navigation';
+import { ReadingBoundary, ReadingPosition } from './reading';
 import './styles.css';
 
-const Documents = lazy(() => import('./documents'));
 const instances = new WeakMap<HTMLElement, () => void>();
+
+const Page = ({ pathname, container, positions }: {
+  pathname: string;
+  container: HTMLElement;
+  positions: Map<string, number>;
+}) => {
+  // 在 Suspense 的父级保存加载器，避免首次挂起时反复创建；重试和切文章才会创建新加载器。
+  const [Document] = useState(() => lazy(async () => {
+    const { loadDocument } = await import('./documents');
+    return loadDocument(pathname);
+  }));
+  return (
+    <Suspense fallback={<progress />}>
+      {pathname === '/' ? <><HeaderBindings /><HomePage /></> : <Document container={container} />}
+      <ReadingPosition container={container} positions={positions} />
+    </Suspense>
+  );
+};
 
 const Content = ({ container }: { container: HTMLElement }) => {
   const { localPath } = useLocation();
-  if (localPath.split(/[?#]/, 1)[0] === '/') {
-    return <><HeaderBindings /><HomePage /></>;
-  }
-  return <Documents container={container} />;
+  const [positions] = useState(() => new Map<string, number>());
+  const pathname = localPath.split(/[?#]/, 1)[0];
+  return (
+    <ReadingBoundary key={pathname} path={localPath}>
+      <Page pathname={pathname} container={container} positions={positions} />
+    </ReadingBoundary>
+  );
 };
 
 // 两个入口共用联邦容器，各自持有 React 19 根与阅读状态。离开时摘下 DOM，避免同名
@@ -56,9 +77,7 @@ export const mount = (element: HTMLElement, { bridge }: RemoteProps) => {
           options: { api: bridge.apiBase + '/search' },
         }}
       >
-        <Suspense fallback={<progress />}>
-          <Content container={container} />
-        </Suspense>
+        <Content container={container} />
       </RootProvider>
     </PortalNavigation>,
   );
