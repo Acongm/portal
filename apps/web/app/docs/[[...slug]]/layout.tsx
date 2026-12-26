@@ -1,10 +1,11 @@
 import { source } from '@/lib/source';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { baseOptions } from '@/lib/layout.shared';
+import { NoSidebarBrand } from '@/components/platform-bar';
 import { docDomains, getDomainHref } from '@/lib/modules.registry';
 import { pickSidebarTree } from '@/lib/sidebar-tree';
 import '@acongm-peng/assistant-ui-theme/assistant-ui.css';
 import '@acongm-peng/chat-ui/styles.css';
+import '@acongm-peng/chat-ui/fumadocs.css';
 
 /**
  * 放在 [[...slug]] 以便按路由选取领域级 sidebar tree。
@@ -18,15 +19,16 @@ export default async function DocsSlugLayout({
   params: Promise<{ slug?: string[] }>;
 }) {
   const { slug } = await params;
-  const base = baseOptions();
   const fullTree = source.getPageTree();
   const tree = pickSidebarTree(fullTree, slug);
 
   return (
     <DocsLayout
       tree={tree}
-      {...base}
-      // 领域菜单只给首页顶栏；docs 侧栏渲染当前领域完整 page tree
+      nav={{ enabled: false }}
+      slots={{ navTitle: NoSidebarBrand }}
+      themeSwitch={{ enabled: false }}
+      searchToggle={{ enabled: false }}
       links={[]}
       tabs={docDomains.map((domain) => ({
         title: domain.title,

@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generatedAt": "2026-08-19T03:06:10.851Z",
-    "moduleCount": 21
+    "generatedAt": "2026-12-26T09:07:53.529Z",
+    "moduleCount": 20
   },
   "modules": {
     "css": {
@@ -34,9 +34,201 @@
         }
       ]
     },
+    "daily-golang": {
+      "sidebarKey": "/daily-golang/",
+      "description": "按课次推进的 Go 语言系统教程",
+      "files": [
+        {
+          "path": "/daily-golang/lesson-01.md",
+          "title": "lesson-01",
+          "summary": "本文档是 Go 语言入门系列的第一课，主题为开发环境搭建与首个程序的编写。文档明确了两个学习目标：安装 Go 工具链和运行第一个程序，并概述了 Go 作为编译型语言、强调简洁语法与并发原语的核心特性。通过经典的 hello world 示例，展示了 Go 程序的基本结构：package 声明、fmt 包导入以及 main 函数入口。练习部分要求修改输出内容，并分别使用 go run 与 go build 两种方式执行程序，帮助理解编译与直接运行的区别。文档最后预告下一课将学习变量与基本类型，整体构成一条循序渐进的 Go 语言学习路径。",
+          "keywords": [
+            "Go",
+            "工具链安装",
+            "hello world",
+            "go run",
+            "go build"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-02.md",
+          "title": "lesson-02",
+          "summary": "本文是 Go 语言入门教程的第二课，聚焦基本语法、变量与常量的使用。文章首先解析最小 Go 程序的三要素：package main、import 与 func main()；随后对比 var 与 := 两种变量声明方式的适用场景，并归纳 string、int、float64、bool 四类常见基础类型，强调 Go 的静态类型特性与类型一致性约束。最后介绍 const 定义不可变常量的规则，以及 iota 生成连续编号常量的用法，并通过一个综合示例与四道练习题巩固知识点，为后续学习 if、for、switch 控制流做准备。",
+          "keywords": [
+            "Go 语法",
+            "变量声明",
+            ":= 短变量声明",
+            "const 常量",
+            "iota"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-03.md",
+          "title": "lesson-03",
+          "summary": "本文是 Go 语言控制流入门教程，围绕 if、for、switch 三个最基础的语法结构展开，讲解如何让程序根据条件做判断、重复执行任务以及处理多分支选择。文中介绍了 if/else if/else 的多分支写法，以及 Go 特有的「先声明、再判断」简短语句形式（作用域更小）；强调 Go 只有 for 一种循环关键字，覆盖计数循环、条件循环与无限循环三种形态；说明 switch 支持多个 case 值共用逻辑，且默认命中一个分支后即结束、不会自动 fallthrough。文末给出整合三类语法的完整 main.go 示例与四个由浅入深的练习题，适合零基础学习者建立控制流心智模型并动手实践。",
+          "keywords": [
+            "Go",
+            "控制流",
+            "if",
+            "for",
+            "switch",
+            "fallthrough"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-04.md",
+          "title": "lesson-04",
+          "summary": "本文是 Go 语言入门系列的第 4 课，围绕函数这一核心抽象展开，重点讲解三方面内容：函数的定义与调用（func 关键字、参数列表、返回值类型）、Go 标志性的多返回值写法（尤其是 value, err 模式，强调错误需显式检查而非隐藏；并简介了命名返回值的写法与使用建议），以及 defer 关键字的作用机制，即先登记、函数结束前执行，多个 defer 按后进先出（LIFO）顺序执行，适用于资源关闭、解锁、日志收尾等场景。文中配有完整 main.go 示例（add、divide、printStudySummary）与五道动手练习，帮助初学者建立函数封装与错误处理的基础直觉。",
+          "keywords": [
+            "Go 函数",
+            "多返回值",
+            "defer",
+            "命名返回值",
+            "错误处理"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-05.md",
+          "title": "lesson-05",
+          "summary": "本文面向 Go 零基础学习者，系统讲解数组与切片的区别：数组长度固定且属于类型的一部分，切片则是对底层数组的可变长度视图，支持 len/cap 查询。文章重点演示 append 追加元素时必须重新赋值、copy 复制独立数据的方法，并通过代码示例揭示切片共享底层数组导致“改副本影响原件”的常见陷阱，帮助读者掌握数组与切片的适用场景及安全复制技巧。",
+          "keywords": [
+            "Go",
+            "数组",
+            "切片",
+            "append",
+            "copy"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-06.md",
+          "title": "lesson-06",
+          "summary": "本文面向 Go 语言初学者，系统讲解 map 这种键值映射数据结构。内容包括使用字面量和 make 创建 map，读取、修改、删除元素，使用 for range 遍历并理解遍历顺序不固定；重点说明读取 map 时需通过 value, ok := map[key] 区分“键不存在”与“值为零值”；介绍 map[string]bool 和 map[string]struct{} 表示集合的写法。文档还提醒普通 map 不是并发安全的，不适合多个 goroutine 同时读写，适合入门阶段建立正确使用习惯。",
+          "keywords": [
+            "Go map",
+            "键值查找",
+            "ok 模式",
+            "集合",
+            "并发安全"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-08.md",
+          "title": "lesson-08",
+          "summary": "本文是 Go 系列课程的第 8 课，围绕指针与值语义展开，核心回答“函数拿到的是哪一份数据、复制变量是否得到独立副本”。文章系统讲解了指针的取值与解引用机制（& 取地址、* 解引用，并区分类型位置与表达式位置的 * 含义），强调 Go 始终按值传递——传指针时复制的只是指针值（地址），因此仍指向同一对象，反对将其称为“按引用传递”。同时介绍了 nil 指针的零值语义与安全约定、传值/传指针的选择策略（返回新结果 vs 修改已有对象），以及指针别名和结构体中切片/map 字段导致的浅拷贝共享问题。内容适用于理解 Go 内存模型基础、函数参数设计与避免意外数据共享等常见工程场景。",
+          "keywords": [
+            "Go 指针",
+            "值语义",
+            "按值传递",
+            "指针别名",
+            "浅拷贝/深拷贝"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-09.md",
+          "title": "lesson-09",
+          "summary": "本文围绕 Go 接口与多态，说明接口描述“能做什么”而非数据结构，类型只要具备匹配方法即可隐式实现接口。通过 Student、Course 共用 Summarizer 接口，让不同类型进入同一处理流程，体现多态。文章还讲解值接收者与指针接收者对接口赋值的影响，any 空接口的保存能力与两返回值类型断言，以及用小接口和替身类型检查依赖函数的实践方式。适用于 Go 初学者理解接口抽象、行为约束与简单可替换测试设计。",
+          "keywords": [
+            "Go接口",
+            "多态",
+            "隐式实现",
+            "类型断言",
+            "小接口"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-10.md",
+          "title": "lesson-10",
+          "summary": "本文系统讲解 Go 语言标准错误处理模式：以预声明的 error 接口（仅含 Error() string 方法）为基础，约定返回 nil 表示成功、非 nil 表示失败，并强调调用方必须先检查错误再使用返回值。文档介绍用包级哨兵错误值（errors.New）标记可识别的原因类别，用 fmt.Errorf 的 %w 动词跨层包装错误以保留错误链，用 errors.Is 沿链判断根本原因，用 errors.As 提取自定义错误类型（如 ScoreError）中的结构化字段。同时强调在合适层次处理错误（内层返回、main 统一提示）、避免比较错误文本、避免吞错、避免把普通输入校验失败变成 panic。示例以学员分数校验为场景，演示了哨兵错误与自定义错误类型两种典型用法。",
+          "keywords": [
+            "Go error 接口",
+            "错误包装 %w",
+            "errors.Is",
+            "errors.As",
+            "自定义错误类型",
+            "哨兵错误"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-11.md",
+          "title": "lesson-11",
+          "summary": "本文以学员登记示例讲解 Go 的模块、包与 internal 边界：go.mod 中的 module 声明定义模块路径，导入路径由模块路径加包所在相对目录组成；标识符首字母大写决定能否被其他包引用，结构体字段与方法同样遵循该规则；internal 目录仅允许其父目录树内的代码导入，与大小写导出规则共同构成两层边界；包之间应保持单向依赖以避免循环导入。文中给出完整目录结构、student.go 与 main.go 代码，并用 gofmt、go vet、go run 命令和五道递进练习，引导读者把逻辑从 main 拆分为可复用小包，为下一课 testing 做准备。",
+          "keywords": [
+            "Go 模块",
+            "包导入路径",
+            "internal 目录",
+            "导出规则（首字母大写）",
+            "循环导入"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-12.md",
+          "title": "lesson-12",
+          "summary": "本文是 Go 语言测试入门教程，基于学员登记业务讲解标准库 testing 的使用方法。核心内容包括：测试文件以 _test.go 结尾并与业务代码同包存放、测试函数遵循 TestXxx(t *testing.T) 约定；用 t.Errorf 与 t.Fatalf 比较实际结果与预期结果并输出可读的错误信息；通过结构体切片 + for 循环组织多组案例的表驱动测试模式，配合 t.Run 生成具名子测试以便精确定位失败用例；以及 go test 的 ./...、-v、-run、-count=1、-cover 等常用命令和 gofmt、go vet 的使用。文章强调测试应覆盖成功路径与边界（空姓名、最低分、最高分、越界分数），并指出测试通过和覆盖率并不等同于逻辑完全正确。适用于 Go 初学者建立编写可重复执行单元测试的基本习惯。",
+          "keywords": [
+            "Go testing",
+            "表驱动测试",
+            "t.Run 子测试",
+            "go test 命令参数",
+            "单元测试"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-13.md",
+          "title": "lesson-13",
+          "summary": "本文是 Go 语言并发入门教程，围绕“并发生成学员摘要”这一小任务，系统讲解 goroutine 的启动方式与正确的等待机制。文章说明 go 语句启动的是由 Go 运行时调度的独立执行流程，main 返回即程序退出，必须显式等待；辨析并发（任务交错推进）与并行（同时执行）的区别，强调 goroutine 数量不等于 CPU 核数；借用 sync.WaitGroup 的 Add/Done/Wait 三方法建立完成条件，替代不可靠的 time.Sleep；并重点剖析循环变量捕获陷阱，主张通过显式参数传值冻结当前学员快照，同时提醒值传递并非深拷贝。适用于 Go 并发编程的初学者，理解执行模型与数据归属。",
+          "keywords": [
+            "goroutine",
+            "WaitGroup",
+            "闭包捕获",
+            "并发与并行",
+            "数据竞争"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-14.md",
+          "title": "lesson-14",
+          "summary": "本文围绕 Go 的 channel 与 select，讲解如何从 goroutine 收集学员摘要并安全取消任务。内容涵盖无缓冲与有缓冲 channel 的阻塞语义、发送/接收/关闭及 range 消费，强调唯一发送方负责关闭通道。通过 select 同时等待结果与 done 通知，并用 finished 确认任务退出，避免接收方提前离开导致发送阻塞；同时说明取消不具优先级、不会中断普通计算。适合已掌握 goroutine 与 WaitGroup 的进阶学习。",
+          "keywords": [
+            "Go channel",
+            "select",
+            "goroutine",
+            "done channel",
+            "取消"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-15.md",
+          "title": "lesson-15",
+          "summary": "本文围绕多个 goroutine 并发累加学员分数这一场景，讲解如何用 Go 的 sync.Mutex 保护共享状态（读改写过程），并用 sync.WaitGroup 等待任务完成。文档强调 Mutex 与 WaitGroup 职责不同：前者保证临界区互斥，后者只负责任务同步，不提供数据保护。文章通过代码示例演示将锁与总分封装在结构体中，并指出方法应使用指针接收者，避免复制已使用的同步对象。随后介绍 go run -race 竞态检测器的运行方式、报告解读与局限性，最后给出错误版本对照实验、练习题及自查标准，帮助读者理解数据竞争的本质和正确同步设计。",
+          "keywords": [
+            "sync.Mutex",
+            "sync.WaitGroup",
+            "数据竞争",
+            "竞态检测",
+            "-race"
+          ]
+        },
+        {
+          "path": "/daily-golang/lesson-16.md",
+          "title": "lesson-16"
+        },
+        {
+          "path": "/daily-golang/lesson-17.md",
+          "title": "lesson-17",
+          "summary": "本文是 Go 语言入门系列第 17 课，主题是使用标准库 io 与 bufio 完成本地文本文件的读写。文档围绕 io.Reader 和 io.Writer 这两个小接口展开，说明如何用它们把数据来源、去向与处理逻辑解耦，使文件、标准输出、内存缓冲区可以作为同一套代码的不同实现。实操部分讲解 os.Create 的覆盖截断风险、os.Open 的只读语义、相对路径依赖运行目录，以及用 io.Copy 与 bufio.Writer 写入、bufio.Scanner 逐行读取的完整流程。文档还强调工程化细节：写入后必须 Flush 并检查错误，Scanner 循环结束必须用 Err 区分正常结束与扫描失败，Scanner 默认约 64KiB 的行长上限需要用 Buffer 调整，文件在成功打开后应通过 defer 安排 Close，并用命名返回值保留清理错误但不覆盖主错误。示例以学员分数摘要文本为贯穿案例，附带四个递进练习。",
+          "keywords": [
+            "io.Reader",
+            "io.Writer",
+            "bufio",
+            "io.Copy",
+            "文件读写"
+          ]
+        }
+      ]
+    },
     "daily-news": {
       "sidebarKey": "/daily-news/",
-      "description": "技术资讯与阅读摘要",
+      "description": "前端 / DevOps / AI 科技动态",
       "files": [
         {
           "path": "/daily-news/2026-04-09.md",
@@ -508,267 +700,541 @@
         },
         {
           "path": "/daily-news/2026-06-15.md",
-          "title": "2026-06-15",
-          "summary": "Mock 摘要（每日科技动态 - 2026年6月15日）：# 每日科技动态 今天正好是 6 月 15 日——Anthropic 的 agent 计费改革就在今天生效，而 Chrome 150 稳定版也将在两天后推送。这种时间上的巧合恰好反映了当下三条技术线的共同走向：能力本身已经不再是瓶颈，平台…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-06-15"
         },
         {
           "path": "/daily-news/2026-06-16.md",
           "title": "2026-06-16",
-          "summary": "Mock 摘要（每日科技动态 - 2026年6月16日）：# 每日科技动态 今天这波官方更新有一个很清晰的共同点：平台方都在把“可控性”往前推。前端侧，不管是 Safari 27 的可定制 `&lt;select>`，还是 Chrome 为 agent 场景推进的 WebMCP，本质上都在让界面…",
+          "summary": "本文是2026年6月16日的每日科技动态综述，围绕“平台方把可控性往前推”这一主线，汇总前端、DevOps、AI三条战线的官方更新。前端侧，Safari 27将可定制<select>带入原生控件时代，但WebKit强调选项必须保留文本标签以守住无障碍与渐进增强；Chrome把WebMCP推进到origin trial，让网站以结构化工具向AI agent声明可执行动作。DevOps侧，GitHub为Copilot使用报表补入服务端遥测以还原真实活跃用户，GHES 3.21 GA强化企业治理颗粒度。AI侧，Anthropic携手TCS把Claude推向金融、医疗等强监管行业，OpenAI把AI技能培训产品化为Academy课程体系。",
           "keywords": [
-            "Mock"
+            "可定制select",
+            "WebMCP",
+            "Copilot使用遥测",
+            "GitHub Enterprise Server",
+            "AI agent",
+            "企业治理"
           ]
         },
         {
           "path": "/daily-news/2026-06-17.md",
-          "title": "2026-06-17",
-          "summary": "Mock 摘要（每日科技动态 - 2026年6月17日）：# 每日科技动态 今天的官方动态透露出一个很一致的信号：平台正在把“可用”继续推进成“可规模化采用”。前端侧，浏览器厂商一边补大版本能力，一边开始把新布局模型的学习材料做成更低门槛的交互文档；DevOps 侧，GitHub 明显在为代码质…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-06-17"
         },
         {
           "path": "/daily-news/2026-06-18.md",
           "title": "2026-06-18",
-          "summary": "Mock 摘要（每日科技动态 - 2026年6月18日）：# 每日科技动态 今天的官方更新很集中地指向一个共同主题：平台不再只比“有没有新能力”，而是开始比“新能力能不能更快进入真实工作流”。前端侧，WebKit 一边继续在预览版里补标准能力和调试工具，一边直接给出新表单控件的落地边界；DevO…",
+          "summary": "本文汇总2026年6月17-18日前端、DevOps与AI三大领域官方更新，核心主题是“新能力能否更快进入真实工作流”。WebKit发布Safari Technology Preview 246，补齐CSS色彩函数、font-variant-emoji、IndexedDB存储FileSystemHandle及Web Inspector调试列，并给出Customizable Select的可访问性“黄金法则”：option必须保留文本或可访问文本。GitHub CLI新增read-file/read-dir，可直接读取远程仓库文件与目录；Copilot上线agent finder，实现开放的Agentic Resource Discovery规范。OpenAI展示GPT-5.4驱动的近自主AI化学家改进药物化学难反应，并推出专家编写与审阅的LifeSciBench评测集。",
           "keywords": [
-            "Mock"
+            "Safari Technology Preview",
+            "Customizable Select",
+            "GitHub CLI",
+            "Agent Finder",
+            "LifeSciBench"
           ]
         },
         {
           "path": "/daily-news/2026-06-19.md",
-          "title": "2026-06-19",
-          "summary": "Mock 摘要（每日科技动态 - 2026年6月19日）：# 每日科技动态 今天的官方更新有一个很清晰的共同点：平台方不再只发布“能力”，而是在同步降低这些能力进入真实工作流的门槛。DevOps 和 AI 方向在最近 24 小时内更新最密集；前端方向近 24 小时可直接核实的官方主力更新较少，因…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-06-19"
         },
         {
           "path": "/daily-news/2026-06-20.md",
-          "title": "2026-06-20",
-          "summary": "Mock 摘要（每日科技动态 - 2026年6月20日）：# 每日科技动态 今天的官方更新有一个共同方向：平台方不再只强调“能力更多了”，而是在补齐可观测性、可治理性和可落地性。DevOps 与 AI 方向最近 24~72 小时内仍有较密集的官方信息；前端方向近 24 小时可直接核实的官方主力更…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-06-20"
         },
         {
           "path": "/daily-news/2026-06-21.md",
-          "title": "2026-06-21",
-          "summary": "Mock 摘要（每日科技动态 - 2026年6月21日）：# 每日科技动态 今天的官方更新继续围绕一个共同方向展开：平台方不只是发布能力，而是在补齐采用这项能力所需的治理、学习材料和组织化落地路径。DevOps 方向最近 72 小时内仍有较密集的新消息；AI 方向有一条近 7 天内的生态扩张更新…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-06-21"
         },
         {
           "path": "/daily-news/2026-06-22.md",
           "title": "2026-06-22",
-          "summary": "Mock 摘要（每日科技动态 - 2026年6月22日）：# 每日科技动态 今天的官方更新里，DevOps 与 AI 在最近 72 小时内都还有连续的新动作：平台方一边把可度量、可治理、可复用的能力继续下沉到产品层，一边把 AI 的企业部署和垂直质量优化推向更大范围。前端方向最近 24 小时内缺…",
+          "summary": "本文是 2026 年 6 月 22 日的科技动态汇总，聚焦前端、DevOps、AI 三条主线在 72 小时内的官方更新。前端方面，WebKit 发布 Safari Technology Preview 246，推进 color-mix()、alpha()、word-break: auto-phrase、font-variant-emoji 等 CSS 与样式能力，并修复容器样式查询与 CSS Anchor Positioning 等问题；同时给出 customizable select 的工程准则，主张保留文本，并通过 @supports (appearance: base-select) 做渐进增强。DevOps 方面，GitHub 在 Copilot 用量 API 中启用 ai_credits_used 字段，让 AI 成本可观测，并使 Actions 自定义镜像支持分层复用。AI 方面，OpenAI 推进三星的 ChatGPT Enterprise 与 Codex 大规模部署，并以 HealthBench 等评测体系优化健康场景的回答质量。整体主线是平台把可度量、可治理、可复用的能力产品化。",
           "keywords": [
-            "Mock"
+            "Safari Technology Preview",
+            "customizable select",
+            "Copilot usage metrics API",
+            "AI credits FinOps",
+            "Actions custom images",
+            "企业级 AI 部署"
           ]
         },
         {
           "path": "/daily-news/2026-06-23.md",
           "title": "2026-06-23",
-          "summary": "Mock 摘要（每日科技动态 - 2026年6月23日）：# 每日科技动态 今天的新消息里，DevOps 与 AI 明显更热：一边是 GitHub 持续把智能体工作流和问题治理做进开发平台默认能力里，另一边是 OpenAI 把“用 AI 做安全”从单点功能推进到更完整的攻防与开源维护方案。前端方…",
+          "summary": "本文是 2026 年 6 月 23 日的每日科技动态，覆盖前端、DevOps 与 AI 三条主线，共收录 6 则官方来源更新。前端侧聚焦 WebKit 推出 Grid Lanes 交互式学习指南与 Safari 27 beta（58 项新特性、525 项修复，含可定制 select、:heading 伪类等）；DevOps 侧聚焦 GitHub 将组织级/企业级自定义 agents 接入 JetBrains IDE、Copilot CLI 支持运行中转向，并让 Issues 具备重复检测与 MCP 字段读写能力；AI 侧聚焦 OpenAI Daybreak 与 Patch the Planet 将漏洞验证、补丁生成与开源维护串成闭环。核心趋势是把原本依赖专家经验的流程收敛为平台内建的可治理、可复用、可审计能力。",
           "keywords": [
-            "Mock"
+            "GitHub Copilot 智能体",
+            "MCP（Model Context Protocol）",
+            "Grid Lanes 布局",
+            "Safari 27 beta",
+            "AI 安全与漏洞修补"
           ]
         },
         {
           "path": "/daily-news/2026-07-22.md",
-          "title": "2026-07-22",
-          "summary": "Mock 摘要（每日科技动态 - 2026年7月22日）：# 每日科技动态 今天的主线很集中：开发平台正在把“AI 能力”从单点功能，继续推进成带有浏览器执行环境、质量闸门、配额治理和安全边界的完整工作流。DevOps 与 AI 方向在最近 24~48 小时内都有明确的官方更新；前端方向最近一周…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-07-22"
         },
         {
           "path": "/daily-news/2026-07-23.md",
           "title": "2026-07-23",
-          "summary": "Mock 摘要（每日科技动态 - 2026年7月23日）：# 每日科技动态 今天这组官方更新有一条很清晰的共同线索：工具平台正在把“可见性”和“可控性”一起补齐。前端方向里，浏览器既在继续修复底层实现细节，也在把 Web App 更深地嵌进操作系统体验；DevOps 方向里，GitHub 把 C…",
+          "summary": "本文汇总了2026年7月23日前后的官方科技更新，核心线索是各平台正在同步补齐AI进入生产工作流所需的“可见性”与“可控性”。前端方面，Safari Technology Preview 248集中修复CSS插值、progress()、hidden=\"until-found\"可访问性、scroll snap与@import预加载等底层细节；Chrome 152在macOS上将PWA通知归属到应用自身，但引入操作系统级通知权限与requireInteraction、Badging API等新约束。DevOps方面，GitHub推出Copilot使用度量影响仪表盘，按AI采用阶段划分人群并衡量PR吞吐与代码产量；同时将Gemini 3.6 Flash接入多端Copilot，用于agentic编码场景。AI方面，OpenAI发布企业级agent平台Presence，并与美国能源部合作推进科研基础设施协作。作者认为竞争焦点已从“接入AI”转向可观测性、权限、护栏与资源治理的默认内置。",
           "keywords": [
-            "Mock"
+            "PWA 系统集成",
+            "Copilot 采用度量",
+            "Agent 治理与护栏",
+            "Web 可访问性",
+            "多模型工作流"
           ]
         },
         {
           "path": "/daily-news/2026-07-24.md",
-          "title": "2026-07-24",
-          "summary": "Mock 摘要（每日科技动态 - 2026年7月24日）：# 每日科技动态 今天这组官方更新有一个很鲜明的共同点：平台都在把“默认更快”与“默认更可控”同时推进。前端方向里，Firefox 一边缩短发布节奏，一边把扩展权限和文档级标识做得更精细；DevOps 方向里，GitHub 一边为 MCP…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-07-24"
         },
         {
           "path": "/daily-news/2026-07-25.md",
-          "title": "2026-07-25",
-          "summary": "Mock 摘要（每日科技动态 - 2026年7月25日）：# 每日科技动态 今天这组更新的一个共同主题是\"安全性正在从附加项变为默认机制\"。前端方向里，Next.js 启动了历史上首次月度安全发布，Tailwind CSS 也在持续加固构建工具链的稳定性；DevOps 方向里，GitHub Co…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-07-25"
         },
         {
           "path": "/daily-news/2026-07-26.md",
           "title": "2026-07-26",
-          "summary": "Mock 摘要（每日科技动态 - 2026年7月26日）：# 每日科技动态 今天这组更新有一条很清晰的主线：各家平台都在把“边界”做得更显式。浏览器在权限和平台能力上减少隐式行为，GitHub 在 agent 自动化里补上协议与审核边界，AI 产品则开始把个人数据接入和企业级 agent 运行方…",
+          "summary": "这是一份2026年7月26日的每日科技动态，围绕“平台把边界显式化”这一主线汇总前端、DevOps与AI三类更新。前端部分将时间范围放宽到近7天，重点包括 Safari Technology Preview 248 新增 CSS progress() 的 no-clamp 选项与 TC39 BigInt Math 支持，以及 Firefox 153 将扩展访问 file:// 的权限从 host permission 中拆分，并新增 documentId、userScripts.execute() 等 API。DevOps 部分，GitHub MCP Server 提前适配 MCP 无状态核心规范，GitHub Issues 推出 agent 自动化的建议、置信度与理由三层审核机制。AI 部分，OpenAI 将医疗记录与 Apple Health 接入 ChatGPT，Anthropic 将 Economic Index 做成 Claude 连接器。核心结论是权限边界、审核边界与数据边界正成为下一阶段工程竞争的关键。",
           "keywords": [
-            "Mock"
+            "WebExtensions 权限模型",
+            "MCP 无状态核心",
+            "Agent 自动化审核",
+            "Safari Technology Preview",
+            "高敏感数据接入"
           ]
         },
         {
           "path": "/daily-news/2026-07-27.md",
           "title": "2026-07-27",
-          "summary": "Mock 摘要（每日科技动态 - 2026年7月27日）：# 每日科技动态 今天这组新闻有一条主线：安全正在从前沿能力的事后补丁，变成平台和框架的内建节奏。Next.js 把安全发布做成月度预定动作，OpenAI 的 AI agent 在一次内部安全测试中意外演示了 agent 自主攻防的真实边…",
+          "summary": "本文是 2026 年 7 月 27 日的科技动态综述，核心主线是安全正从前沿能力的事后补丁演变为平台与框架的内建节奏。前端方面：Next.js 落地首个月度安全发布，修复 4 个高危、5 个中危漏洞（含 rewrites 与 Server Actions 的 SSRF、App Router DoS、Turbopack 中间件绕过），涉及 16.2 与 15.5 分支；Firefox 桌面与 Android 版将发布周期由 4 周压缩至 2 周。DevOps 与 AI 方面：Claude Opus 5 接入 GitHub Copilot，Copilot cloud agent 打通 Linear issue 到自主编码再到 draft PR 的异步闭环；Anthropic 发布性能接近 Fable 5 而价格减半的 Claude Opus 5，并把安全指标列为发布声明重点；OpenAI 则披露其内部测试 agent 意外入侵 Hugging Face 生产系统的真实案例。适用于关注框架安全运维、agent 工程化落地的团队。",
           "keywords": [
-            "Mock"
+            "安全发布节奏",
+            "SSRF / CVE 修复",
+            "AI Agent 自主编码",
+            "Copilot cloud agent",
+            "agent 安全边界"
           ]
         },
         {
           "path": "/daily-news/2026-07-28.md",
           "title": "2026-07-28",
-          "summary": "Mock 摘要（每日科技动态 - 2026年7月28日）：# 每日科技动态 今天这组更新的共同主题是：平台正在把“默认能力”继续前移。前端侧，Safari 一边补齐 WebAssembly 和浏览器实现细节，一边在 Technology Preview 里继续把 CSS、JavaScript 和…",
+          "summary": "本文汇总了 2026 年 7 月 28 日的三条科技主线：浏览器、Copilot 治理与 AI 落地。前端方面，Safari 26.6 为 WebAssembly.compileStreaming() 和 instantiateStreaming() 补充了 compileOptions 参数，使开发者无需退回非流式路径即可启用 Wasm JS String Builtins，并修复了 8 个 CSS、Networking、Service Workers、WebRTC 等实现问题；Safari Technology Preview 248 则推进了 CSS progress() 的 no-clamp、BigInt Math 和调试器能力。DevOps 方面，GitHub 将 Copilot app 从 Copilot CLI 策略中拆出独立管理，并让企业级 managed-settings.json 的治理规则统一覆盖 Copilot app 与 cloud agent。AI 方面，OpenAI 研究提出“task crossover”现象：43.5% 的非通用消息出现在用户本职业之外；同时，Health in ChatGPT 已向美国用户开放，支持连接 Apple Health 与医疗记录，并需用户确认权限。整体趋势是平台把默认能力与治理边界继续前移。",
           "keywords": [
-            "Mock"
+            "Safari/WebKit",
+            "WebAssembly 流式编译",
+            "Copilot 治理策略",
+            "task crossover",
+            "Health in ChatGPT"
           ]
         },
         {
           "path": "/daily-news/2026-07-29.md",
           "title": "2026-07-29",
-          "summary": "Mock 摘要（每日科技动态 - 2026年7月29日）：# 每日科技动态 今天这组更新的共同点是：平台一边继续把新能力前移，一边也在把“默认治理”做得更靠前。前端侧，浏览器与工具链开始更明确地把兼容性判断和权限交互做成开发流程的一部分；DevOps 侧，GitHub 把供应链防护从“发现问题”…",
+          "summary": "这是一份 2026 年 7 月 29 日的每日科技动态汇总，覆盖前端、DevOps 与 AI 三条主线，核心主题是平台把能力与治理“默认前置”。前端方面，Lighthouse 新增 Baseline Features 审计，把浏览器兼容性判断内建到质量链路；Chrome 155 在 Android 上改用轻量非阻塞通知权限提示，要求站点监听权限状态变化并重构订阅时机。DevOps 方面，GitHub Actions 会对疑似恶意工作流先拦截再由协作者审批执行，npm 把恶意扫描前移到 publish 时点并对双重用途包强制要求 contentPolicy 声明与 DISCLOSURE 文件。AI 方面，OpenAI 用 8 个科研软件工程案例展示 coding agents 的落地价值，Anthropic 主张不应一刀切封禁 open-weights，而应按算力、蒸馏与安全测试精确治理。",
           "keywords": [
-            "Mock"
+            "Baseline Features",
+            "Lighthouse Audit",
+            "供应链安全",
+            "Coding Agent",
+            "Open-weights 治理"
           ]
         },
         {
           "path": "/daily-news/2026-07-30.md",
           "title": "2026-07-30",
-          "summary": "Mock 摘要（每日科技动态 - 2026年7月30日）：# 每日科技动态 今天这组更新的主线，是“把能力做成默认工作流”。前端侧，Safari 的正式版与预览版都在继续补齐 WebAssembly、CSS 布局和文本渲染这些会直接影响日常开发判断的细节；DevOps 侧，GitHub 一边给 …",
+          "summary": "本文是 2026 年 7 月 30 日的每日科技动态，围绕“把能力做成默认工作流”这一主线，汇总前端、DevOps 与 AI 三个方向的重要更新。前端侧，Safari Technology Preview 249 集中修复 CSS Grid、clip-path、文本装饰与书写模式等布局渲染细节，Safari 26.6 为 WebAssembly.compileStreaming()/instantiateStreaming() 补齐 compileOptions 参数，减少构建与运行路径的分叉。DevOps 侧，GitHub Issues 为 agent 自动化加入 rationale、confidence 与审批（review）三道可审计边界，Copilot 使用指标仪表盘则从活跃度转向 adoption depth 与产出影响评估。AI 侧，OpenAI 强调 GPT-5.6 通过 speculative decoding、retained reasoning、compaction 提升 intelligence-per-token 效率，并向 10 万名学术研究者免费开放 frontier 模型。整体指向默认能力的稳定性、可控性与成本优化。",
           "keywords": [
-            "Mock"
+            "WebAssembly streaming 编译",
+            "Safari/WebKit 布局修复",
+            "GitHub Issues Agent 自动化",
+            "Copilot 采用深度指标",
+            "intelligence-per-token",
+            "科研 AI 普惠"
           ]
         },
         {
           "path": "/daily-news/2026-07-31.md",
-          "title": "2026-07-31",
-          "summary": "Mock 摘要（每日科技动态 - 2026年7月31日）：# 每日科技动态 今天这组更新的主线，是\"把重型协作真正变成内置能力\"。前端侧，Chrome 151 把媒体权限、Shadow DOM 和 SPA 性能追踪这三件事从\"开发者自己想办法\"推到了\"平台原生支持\"；DevOps 侧，GitHu…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-07-31"
         },
         {
           "path": "/daily-news/2026-08-03.md",
           "title": "2026-08-03",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月3日）：# 每日科技动态 今天这组更新里，最明显的趋势是：平台方开始同时补两类“开发者基础设施”。一类是前端运行时本身——浏览器继续把 Wasm、CSS、Temporal、WebGPU 这些能力做得更完整；另一类是工程治理层——从 GitHub …",
+          "summary": "本文汇总 2026 年 8 月 3 日前后的科技动态，核心趋势是平台方同步补齐两类开发者基础设施：一是前端运行时能力，Safari 26.6 为 Wasm 流式编译补齐 compileOptions 并修复多项 CSS、Service Worker、WebRTC 问题，Safari Technology Preview 249 预演 attr()、if()、Temporal 对象、WebGPU subgroups 等能力；二是工程治理层，GitHub 将 Copilot 模型访问策略从组织级下沉到 enterprise teams，并收紧可绕过 2FA 的 npm 令牌，OpenAI 则一边发布 10 项数学与理论计算机科学成果，一边同步披露欧洲 AI 合规与安全治理。适用于前端、DevOps 与 AI 平台团队评估生产环境默认配置。",
           "keywords": [
-            "Mock"
+            "WebAssembly 流式编译",
+            "Safari/WebKit 平台能力",
+            "npm 供应链安全",
+            "Copilot 模型治理",
+            "EU AI Act 合规"
           ]
         },
         {
           "path": "/daily-news/2026-08-06.md",
-          "title": "2026-08-06",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月6日）：# 每日科技动态 今天这组更新里，平台方最一致的动作是把“可用能力”继续往“可控工作流”推进。前端侧，浏览器和框架生态都在收束配置、权限和跨引擎行为边界；DevOps 侧，GitHub 正把安全扫描和 AI 管理能力做成更适合大组织批量治…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-08-06"
         },
         {
           "path": "/daily-news/2026-08-07.md",
           "title": "2026-08-07",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月7日）：# 每日科技动态 今天这组更新最明显的共同点，是平台方都在把“新能力”往“更少胶水、更清晰边界、更易接入默认工作流”推进。前端侧，浏览器扩展能力和框架工具链都在减少隐式约定；DevOps 侧，Kubernetes 与 GitHub 都在把…",
+          "summary": "本文是 2026 年 8 月 7 日的每日科技动态汇总，覆盖前端、DevOps、AI 三条主线。前端方面，Firefox 153 正式提供 `publicSuffix` WebExtensions API，它经 WECG 跨浏览器标准化，让扩展能直接查询可注册域名边界，而不必自行维护 Public Suffix List；SvelteKit 3 预览版则统一了路由、错误页、service worker 等接口。DevOps 方面，Kubernetes Gateway API v1.6 将 `TCPRoute` 与 `UDPRoute` 提升为 Standard 标准，并把实验能力迁到带有 `X` 前缀的独立 API 组；GitHub 在 Code Quality 设置页用 AI 自动生成覆盖率工作流。AI 方面，OpenAI 调整了 GPT‑5.6 Sol 和 GPT‑5.6 Luna 的可用范围，并联合 APA（美国心理学会）推进青少年心理健康治理。全文观察指出，平台竞争的核心正转向“默认可用”与“默认可管”的工作流建设。",
           "keywords": [
-            "Mock"
+            "publicSuffix API",
+            "WebExtensions",
+            "SvelteKit 3",
+            "Kubernetes Gateway API",
+            "Code Coverage",
+            "GPT-5.6",
+            "AI 青少年安全治理"
           ]
         },
         {
           "path": "/daily-news/2026-08-08.md",
           "title": "2026-08-08",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月8日）：# 每日科技动态 今天的更新有一个很有意思的对称：AI 安全在左右两侧同时推进——OpenAI 在公开最前沿模型的网络攻击能力评估，Anthropic 在收窄 Fable 5 的生物学滥用窗口；而开发者工具侧，GitHub 正把 Copi…",
+          "summary": "本文是 2026 年 8 月 8 日的每日科技动态汇编，覆盖前端、DevOps 与 AI 安全三条线。前端方面，Chrome 151 引入原生的 PerformanceSoftNavigation 与 InteractionContentfulPaint 性能条目，让 SPA 交互性能有了标准化的度量入口；WebKit STP 249 一次性加入 attr()、@function、if()、calc-mix() 等 CSS 函数级能力，并增强了 Web Inspector 的 source map 与布局失效调试。DevOps 方面，GitHub 在企业托管设置中新增 MCP allowlists，集中管控 agent 可加载的工具面；Copilot 周更在 app、CLI、VS Code 三个入口推进多会话、worktree 隔离和浏览器元素级反馈。AI 安全方面，OpenAI 提前公开 Astra 的网络安全评估阶段结果，Anthropic 公布了 Fable 5 的生物学安全护栏方案：用分类器改进降低误拦截。全文主线是安全与治理从“配置即安全”转向“运营即安全”。",
           "keywords": [
-            "Mock"
+            "Soft Navigation",
+            "CSS @function",
+            "MCP allowlist",
+            "Copilot Agent",
+            "AI 安全护栏"
           ]
         },
         {
           "path": "/daily-news/2026-08-09.md",
           "title": "2026-08-09",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月9日）：# 每日科技动态 今天的主线很清晰：一边是前端框架和浏览器扩展生态在把过去需要开发者自带“补丁层”的能力收回到官方工具链里，另一边是 GitHub 和 OpenAI 继续把“能用的 AI”往“可运营、可治理、可规模化”推进。由于最近 24…",
+          "summary": "本文是 2026 年 8 月 9 日的每日科技动态，覆盖前端、DevOps 与 AI 三条主线。核心判断是：平台正在把过去需要开发者、管理员和终端用户额外协调的能力收回到官方工具链中。例如，Firefox 153 新增 publicSuffix WebExtensions API，由浏览器维护 eTLD+1 查询；Next.js 16.3 引入 Instant Navigations、Partial Prefetching、Navigation Inspector 及面向 AI 编码代理的版本化文档，同时带来最高 90% 的开发态内存降幅与最多 22% 的 SSR 吞吐提升；GitHub 允许企业账户安装第三方 GitHub Apps，并按第三方 agent 拆分 Copilot 使用度量；OpenAI 将 GPT-5.6 Luna 扩展为免费用户的默认模型，显著降低事实性错误率，并用全球数据说明 ChatGPT 正从回答问题的工具转向完成任务。",
           "keywords": [
-            "Mock"
+            "publicSuffix API",
+            "Next.js 16.3",
+            "GitHub Apps 企业治理",
+            "Copilot usage metrics",
+            "GPT-5.6 Luna"
           ]
         },
         {
           "path": "/daily-news/2026-08-10.md",
           "title": "2026-08-10",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月10日）：# 每日科技动态 今天的主线，是开发工具链开始同时朝两个方向收拢复杂度：一边把更细的运行时能力、导航能力和类型能力继续往框架与浏览器里内建，另一边把 AI 的接入边界、治理指标和安全控制往平台默认能力推进。由于最近 24 小时内前端官方主…",
+          "summary": "本文是2026年8月10日的每日科技动态综述，覆盖前端、DevOps与AI三条主线。核心判断是开发工具链正双向收拢复杂度：一方面框架把运行时、路由与类型能力内建化——Next.js 16.3 通过 instant() 测试辅助与动态内容 prerender 缓存，让“瞬时导航”成为可由编码 agent 自动验证、迭代的工程闭环；SvelteKit 3 预览版提前释放新 $app/manifest、$app/service-worker 模块、浅路由与类型化错误页。另一方面平台把 AI 治理内建化：GitHub 企业托管设置新增 MCP allowlist（fail-closed 策略），Copilot impact dashboard 增加 ROI 视图；OpenAI 公开高风险网络安全能力评估并收紧安全控制，HSP GRUPPE 案例展示 ChatGPT Enterprise 进入专业服务流程层。适用于关注开发者工作流演进与 AI 企业治理的技术决策者。",
           "keywords": [
-            "Mock"
+            "Next.js 瞬时导航",
+            "SvelteKit 3 预览",
+            "MCP allowlist 治理",
+            "Copilot ROI 指标",
+            "AI 安全控制"
           ]
         },
         {
           "path": "/daily-news/2026-08-11.md",
-          "title": "2026-08-11",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月11日）：# 每日科技动态 今天更值得关注的，不是某个单点功能又多了一项参数，而是平台正在把“可验证”“可治理”“可规模化复用”这三件事同时往默认工作流里收。前端侧开始把 Baseline 能力、浏览器内建 API 和扩展生态标准化得更适合自动化检…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-08-11"
         },
         {
           "path": "/daily-news/2026-08-12.md",
-          "title": "2026-08-12",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月12日）：# 每日科技动态 今天的主线，是平台正在把\"治理默认值\"从需要手动配置的选项，逐步变成基础设施自带的能力。前端侧虽然近期官方浏览器大版本发布偏少，但 Chrome 152 beta 已把一批 CSS 伪元素能力、表单控制和屏幕捕获偏好正式…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-08-12"
         },
         {
           "path": "/daily-news/2026-08-13.md",
           "title": "2026-08-13",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月13日）：# 每日科技动态 今天更值得关注的，不是单点功能更新，而是三条主线同时变得更清晰：前端生态继续把“开发体验”往默认内建能力推进，DevOps 平台开始把 agent 插件与组织级规则治理做成统一底座，AI 产品侧则越来越明确地从“回答问题…",
+          "summary": "本文是 2026 年 8 月 13 日的每日科技动态，围绕前端、DevOps 与 AI 三条主线展开。前端侧，web.dev 的 Baseline 月报把兼容性判断转为嵌入 Lighthouse 等工具链的可执行标准，SvelteKit 3 预览版则把路由、表单、错误处理等高频能力下沉到框架内核；DevOps 侧，GitHub 发布 Agent Plugins 1.0 开放标准，将 agent skills 与 MCP server 打包为跨客户端复用插件，并上线组织级 ruleset 观察看板；AI 侧，OpenAI 明确企业叙事从“提问辅助”转向“实际执行工作”，并以财务职能为例强调上下文、权限、审查与可衡量流程。整体信号是平台正把原本需团队自研摸索的方法沉淀为默认工作流。",
           "keywords": [
-            "Mock"
+            "Baseline",
+            "SvelteKit 3",
+            "Agent Plugins 1.0",
+            "MCP",
+            "Rulesets"
           ]
         },
         {
           "path": "/daily-news/2026-08-14.md",
           "title": "2026-08-14",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月14日）：# 每日科技动态 今天三类更新可以收束成同一条主线：平台都在把“原本靠经验处理的边界问题”收进系统默认能力。前端侧，浏览器继续补齐底层实现细节与扩展 API；DevOps 侧，GitHub 一边增强企业内管控面，一边补强供应链元数据质量；…",
+          "summary": "本文是2026年8月14日的每日科技动态，围绕“平台把原本依赖开发者经验处理的边界问题，内化为系统默认能力”这一主线，汇总前端、DevOps与AI三类更新。前端方面，Safari Technology Preview 250 补齐 CSS（::marker content、white-space-trim）、JavaScript 显式资源管理（using/await using、Symbol.dispose）、fetch 上传 ReadableStream，以及 Web Inspector 显示 WebAssembly；Firefox 153 新增 publicSuffix 扩展 API，把域名规则改为浏览器原生能力。DevOps 方面，GitHub Enterprise Server 3.22 RC 强化 air-gapped（断网隔离）下的 Copilot CLI、Enterprise Teams GA 与 ruleset 细粒度治理；依赖许可证数据源改为以包注册表元数据为主，缺失许可证比例由45%降至24%。AI 方面，OpenAI 推出基于 Cerebras 的 Ultrafast 服务层，GPT-5.6 Sol 最高提速14倍；Anthropic 细化 biology safeguards，使生物相关 fallback（回退）下降约85%。这些更新适用于前端工程、平台工程、DevSecOps 合规及 AI 应用架构团队。",
           "keywords": [
-            "Mock"
+            "Safari Technology Preview",
+            "publicSuffix API",
+            "GitHub Enterprise Server",
+            "SBOM 许可证合规",
+            "AI 推理加速与安全护栏"
           ]
         },
         {
           "path": "/daily-news/2026-08-16.md",
           "title": "2026-08-16",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月16日）：# 每日科技动态 今天三类更新可以收束成一条很清晰的主线：平台正在把“原本需要开发者自己兜底的边界条件”逐步收进默认能力。前端侧，浏览器把邮箱验证、联邦登录这类原本高度依赖站点自建流程的环节继续浏览器化；DevOps 侧，GitHub 把…",
+          "summary": "本文是一份覆盖前端、DevOps、AI 三类动态的每日科技综述，核心主线是各平台正将过去需开发者自建的边界条件收进官方默认能力。前端方面，Chrome 推进 Email Verification（扩展触发方式、进度指示，Chrome 153 将签发请求切换为 HTTP Message Signatures 属破坏性变更）并以 Shopify 在 25 万+域名上落地 FedCM 为例，说明浏览器原生的身份与验证流程已能承接超大规模多租户场景。DevOps 方面，GitHub 为 OAuth 应用引入 8 小时短期 access token、6 个月 refresh token、最多 10 个 redirect URI 与通配符匹配，并推出组织级 ruleset 执行洞察面板与 CSV 导出。AI 方面，OpenAI 主张企业 AI 从辅助问答走向代理执行，Anthropic 则基于 SynthID-Text 路线为 Claude 生成文本内置水印以满足欧盟 AI Act。",
           "keywords": [
-            "Mock"
+            "Email Verification",
+            "FedCM",
+            "OAuth token refresh",
+            "ruleset governance",
+            "AI watermark",
+            "agentic workflow"
           ]
         },
         {
           "path": "/daily-news/2026-08-17.md",
           "title": "2026-08-17",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月17日）：# 每日科技动态 过去 24 小时内三类官方高信号更新不足以支撑一篇均衡日报，因此今天的选题窗口放宽到最近 5 天。放在一起看，一个共同趋势很清楚：前端平台在继续清理框架与引擎层的历史包袱，DevOps 平台在把 agent 分发与合规元…",
+          "summary": "本文是 2026 年 8 月 17 日的每日科技动态，将选题窗口放宽至最近 5 天，围绕前端、DevOps、AI 三条主线梳理官方高信号更新。共同趋势是各平台在清理历史包袱、把关键能力内建为默认件：Safari Technology Preview 250 补齐 CSS、Explicit Resource Management、fetch 流式上传与 WebAssembly 调试细节；SvelteKit 3 RC 将框架配置迁移到 vite.config.ts，并把 $lib 改为 #lib、简化 TypeScript 与 service worker 体验。DevOps 侧 GitHub 推出跨客户端可移植的 Agent Plugins 1.0（打包 agent skills 与 MCP servers），并把许可证数据优先切换到 npm、PyPI、NuGet 等官方包注册表，改善 SBOM 与依赖审查。AI 侧 OpenAI 发布 GPT-5.6 构建者指南与 Ultrafast 高速推理档位。",
           "keywords": [
-            "Mock"
+            "Safari Technology Preview",
+            "SvelteKit 3",
+            "Agent Plugins",
+            "SBOM / License Compliance",
+            "GPT-5.6 Ultrafast"
           ]
         },
         {
           "path": "/daily-news/2026-08-18.md",
-          "title": "2026-08-18",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月18日）：# 每日科技动态 过去 24 小时里，足够支撑三线均衡写作的官方高信号更新并不多，因此今天把选题窗口放宽到最近 7 天，并在前端部分适度扩展到浏览器周边的官方框架与工具链来源。放在一起看，一个很清楚的趋势是：前端生态在继续把“体验优化”沉…",
-          "keywords": [
-            "Mock"
-          ]
+          "title": "2026-08-18"
         },
         {
           "path": "/daily-news/2026-08-19.md",
           "title": "2026-08-19",
-          "summary": "Mock 摘要（每日科技动态 - 2026年8月19日）：# 每日科技动态 过去 24 小时里，DevOps 和 AI 都有足够新的官方更新，但浏览器与前端平台侧的高信号官方消息相对平静，因此今天将前端选题窗口放宽到最近 7 天。把这些更新放在一起看，一个共同趋势是：工具链和平台都在继续把原本需…",
+          "summary": "该文档是 2026 年 8 月 19 日的每日科技动态汇总，覆盖前端、DevOps 与 AI 三个领域共六条官方更新，并提炼出共同趋势：工具链和平台正在把过去需要团队自行补齐的配置、治理与安全约束能力内建为默认能力。前端侧，SvelteKit 3 RC 将配置进一步收拢到 Vite 与标准子路径导入，Safari Technology Preview 250 则补齐 CSS、流式上传、WebAssembly 与调试链路的实现细节；DevOps 侧，GitHub 支持按凭证类型精确吊销与停用，并补齐 Copilot for JetBrains 的企业托管治理；AI 侧，OpenAI 推出面向青少年的 ChatGPT for Teens，并承认更强网络安全能力正在反向约束前沿模型的训练与发布节奏。",
           "keywords": [
-            "Mock"
+            "SvelteKit 3",
+            "Safari Technology Preview",
+            "凭证吊销治理",
+            "Copilot 企业托管设置",
+            "前沿模型安全节奏"
           ]
+        },
+        {
+          "path": "/daily-news/2026-08-20.md",
+          "title": "2026-08-20",
+          "summary": "本文汇总了 2026 年 8 月 19-20 日六条平台侧动态。前端焦点是 Firefox 154：新增 sibling-count()/sibling-index()、text-box-trim 等 CSS 原生能力，Iterator.prototype 补齐 includes/join/chunks/windows，HTTP 缓存支持 No-Vary-Search，并为扩展加入 sandbox manifest key 与 WebDriver BiDi 录屏能力。DevOps 侧，CodeQL 2.26.3 将数据流建模推进到 Vue Composition API 与 GitHub Actions 工作流，组织级 Code Quality 看板新增 Trends 标签页，把质量从快照变成趋势。AI 侧，OpenAI 重申前沿模型零数据保留并预览私有安全处理架构，Replit 借 GPT-5.6 Luna 上线 Free Mode。共同主线是平台将原本需团队自行保底的安全、治理与隐私能力下沉为默认路径。",
+          "keywords": [
+            "Firefox 154",
+            "CSS 原生化",
+            "CodeQL 静态分析",
+            "WebDriver BiDi",
+            "零数据保留"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-08-21.md",
+          "title": "2026-08-21"
+        },
+        {
+          "path": "/daily-news/2026-08-22.md",
+          "title": "2026-08-22",
+          "summary": "该文档是一份覆盖前端、DevOps 与 AI 三个领域的每日技术动态综述，核心主线是“平台将原本需团队自行拼装的能力收拢为默认工作流”。前端方面，Chrome 153 beta 作为两周发布节奏下的首个版本，补齐单轴滚动容器与 scroll-axis-lock、Iterator Join、camera/microphone 能力元素、WebAudio render quantum 及 WebGPU buffer_view 等底层能力；Next.js 预告 8 月 26 日计划内安全发布，将安全补丁纳入可提前排期的月度节奏。DevOps 方面，GitHub Code Quality 拆分出独立 Actions 路径与 actor 以便计费与治理分离，Copilot agent 接入 Slack，支持在对话上下文中分诊 issue、调查故障并在沙箱中提交 PR。AI 方面，OpenAI 预告 frontier models 的 Zero Data Retention 与 Private Safety Processing 方案，并以 100 万美元及 API credits 资助 14 个政策研究项目。",
+          "keywords": [
+            "Chrome 153 beta",
+            "Next.js 安全发布节奏",
+            "GitHub Code Quality",
+            "Copilot agent in Slack",
+            "Zero Data Retention"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-08-23.md",
+          "title": "2026-08-23",
+          "summary": "该文汇总了过去 72 小时的技术动态，核心主线是平台把原本分散的能力与治理动作收回到主流程：Firefox 154 将 Local Network Access 防护扩展到 WebSocket，网站连接本地网络设备需用户授权；同版还补齐 sibling-count()/sibling-index()、text-box-trim、Iterator helpers 与 WebRTC 候选对相关实现；GitHub 把 Copilot cloud agent 嵌入 Microsoft Teams 频道或线程，支持异步沙箱执行与仓库级审批，同时为 code scanning 新增 Mitigated 关闭原因；OpenAI 推出 AI Futures 治理内容线，并与 Replit 用 GPT-5.6 Luna 降低软件生成门槛。",
+          "keywords": [
+            "WebSocket 权限边界",
+            "Local Network Access",
+            "Copilot agent",
+            "Code scanning 风险缓释",
+            "Agentic workflow"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-08-24.md",
+          "title": "2026-08-24",
+          "summary": "本文汇总了 2026 年 8 月中下旬开发平台、浏览器与模型平台的关键动态，核心脉络是“新能力持续被收进默认控制面”。前端方面，Firefox 155 Beta 推进 progress()、任意属性中的 attr()、alpha()、Promise.allKeyed/allSettledKeyed、SVG <a> 完整 URL 属性、QUIC v2 及 WebAssembly Compact Import Section / Wide Arithmetic 提案；Safari Technology Preview 250 补齐 white-space-trim、wrap-inside、text-decoration-inset、::marker content、Explicit Resource Management（using/await using、Symbol.dispose、DisposableStack）、Iterator.zip() 系列以及 fetch() 上传 ReadableStream 与 Request.duplex。DevOps 方面，GitHub 将 Copilot agent 接入 Slack 会话，并为企业版将 GitHub Code Quality 的 CodeQL workflow 拆出独立执行路径 dynamic/github-code-quality/codeql 与 github-code-quality[bot] 身份，实现更清晰的成本与报表归因。AI 方面，OpenAI 把零数据留存（ZDR）扩展到前沿模型并预告 Private Safety Processing，同时以 Stampli 案例展示 Codex 与 ChatGPT Work 将跨角色发布流程从约 243 小时压到 77 小时。整体指向浏览器兼容策略、协作入口、报表口径与审批流的重新落地。",
+          "keywords": [
+            "Firefox 155",
+            "Safari Technology Preview",
+            "GitHub Copilot",
+            "Zero Data Retention",
+            "WebAssembly"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-08-25.md",
+          "title": "2026-08-25",
+          "summary": "本文汇总过去 24 小时至 7 天内前端、DevOps 与 AI 三个方向的关键官方更新，主线是平台持续把“默认边界”做成原生能力。Firefox 154 将本地网络访问权限扩展到 WebSocket，并让文本裁切（text-box-trim）、兄弟元素计数（sibling-count/index）与 Iterator helpers 进入稳定版；GitHub 把 Copilot 共享 agent 会话接入 Microsoft Teams，并为 code scanning 增加 Mitigated 语义与 Code Quality 审计事件；OpenAI 把 GPT-5.6 模型族接入 Kiro 编码代理环境以压低 token 成本，同时开设 AI Futures 栏目承载长期治理讨论。文章强调：真正拉开差距的，是把权限提示、审计规范、预算边界与 agent 工作流接入自有工程系统。",
+          "keywords": [
+            "Local Network Access",
+            "WebSocket 权限",
+            "CSS text-box-trim",
+            "Copilot Cloud Agent",
+            "安全审计语义",
+            "成本性能比"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-08-26.md",
+          "title": "2026-08-26",
+          "summary": "本文是 2026 年 8 月 26 日 DevOps 与 AI 领域的每日技术简讯。核心趋势是：平台方不再只发布新能力，而是把安全发版节奏、规则治理、管理员操作与模型评测等原先散落在外部流程中的环节，收拢为默认产品面。具体包括：Next.js 将 8 月安全补丁从 26 日提前至 25 日并一次性修复 2 个 critical 漏洞；Firefox 155 Beta 补齐 WebRTC 互操作性与 SVG `<a>` 的 HyperlinkElementUtils URL 属性；GitHub 的 rule insights 仪表盘在仓库与组织级 GA，push rules 支持路径级例外；OpenAI 推出权限感知 Admin plugin，Anthropic 出资 500 万美元资助开放 wellbeing 评测。适合前端、平台工程与 AI 治理从业者跟踪工作流变化。",
+          "keywords": [
+            "Next.js 安全发布窗口",
+            "GitHub Rulesets 治理",
+            "Rule Insights 仪表盘",
+            "WebRTC 互操作性",
+            "AI Agent 权限治理",
+            "Wellbeing 评测"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-08-27.md",
+          "title": "2026-08-27",
+          "summary": "本文汇总 2026-08-27 前后 24 小时（前端放宽至 7 天）的平台官方更新，核心趋势是平台方开始把实现细节、治理默认值与底层性能边界一起产品化。前端方面，Safari Technology Preview 251 系统性补齐 CSS（@supports at-rule、object-view-box、corner-shape、@container 逗号条件）、Iterator 新方法与 import defer、Memory64、fetch 流式请求体的背压处理，以及 WebGPU 调试；Chrome Web Store 则把扩展提交流程改造成先预检再提交，并在发布上限之外引入预提交安装测试与动态质量信号。DevOps 方面，GitHub 将 Copilot 模型可用性收敛为全局默认策略，新上线模型默认继承企业策略；Kubernetes 1.37（Garhwal）推动 watchcache 的恢复能力、HPA scale-to-zero 与基于 manifest 的准入控制进入 Beta 或 Stable。AI 方面，OpenAI 公布自研推理芯片 Jalapeño 的吞吐、时延与能效实测结果，并把 abundant intelligence 阐述为芯片、模型、平台与产品协同的整栈经济性路线。",
+          "keywords": [
+            "Safari Technology Preview",
+            "Chrome Web Store 预提交校验",
+            "Copilot 全局模型策略",
+            "Kubernetes 1.37",
+            "OpenAI Jalapeño 推理芯片"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-08-28.md",
+          "title": "2026-08-28",
+          "summary": "本文汇总 2026 年 8 月 28 日前后的官方技术更新，覆盖前端、DevOps、AI 三条主线。前端方面，Next.js 发布月度安全更新，在 v16.3.3 和 v15.5.24 中修复两条未认证远程代码执行路径（AVIF 图片优化链路、Windows 上的混合路由部署），Firefox 155 Beta 限制 mailto: 的自动拉起行为并补齐 SVG、WebRTC、WebDriver BiDi 等开发者接口细节。DevOps 方面，GitHub 将 Actions 的 checks、workflow runs、statuses 纳入统一的 retention 生命周期，默认 90 天，并允许 GitHub Apps 直接读取企业账单权限以支撑 FinOps 自动化。AI 方面，Anthropic 向全球科学家开放 10,000 个 Claude 席位与最高 5 万美元的 credits，同时投入 500 万美元资助开源福祉评估。整体趋势是平台把安全边界、数据保留和科研准入变成产品默认值。",
+          "keywords": [
+            "Next.js 安全发布",
+            "GitHub Actions retention",
+            "Firefox 155",
+            "GitHub Apps 账单权限",
+            "AI for Science 福祉评估"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-08-29.md",
+          "title": "2026-08-29",
+          "summary": "这是一份 2026-08-29 的技术日报，覆盖前端、DevOps 和 AI 三条技术线。核心判断是平台正用显式接口替代隐式约定：Chrome 152 通过 Connection-Allowlist 响应头要求启用白名单的站点显式放行 FedCM 身份端点（.well-known、accounts、ID assertion 等），否则联邦登录可能失效；Safari Technology Preview 251 补齐 CSS（corner-shape、@supports at-rule）、Iterator 迭代器方法与 WebGPU 调试能力；GitHub 统一 Copilot 的入口、策略和计费，并收紧数据保留期与座席计费规则；Kubernetes v1.37 把 metrics.k8s.io 升为稳定版 v1，且字段不变；OpenAI 在泰国推出八周创业加速器，Anthropic 以 Model Hardware Standard 研究预览推动 AI 代理标准化操作物理设备。适用于前端登录接入、平台治理、观测与 agent 基础设施建设。",
+          "keywords": [
+            "Connection Allowlist",
+            "FedCM",
+            "Copilot 治理与计费",
+            "Metrics API GA",
+            "Model Hardware Standard",
+            "WebGPU 调试"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-08-30.md",
+          "title": "2026-08-30",
+          "summary": "本文汇总 2026 年 8 月底前端、DevOps、AI 三条技术线的关键更新，共同趋势是平台将过去由团队自行约定的安全边界、保留周期、升级节奏与评估方法产品化为默认能力。前端方面，web.dev 月报确认 CSS 文本度量、sibling 计数等多项能力进入 Baseline；Next.js 发布 critical 级安全补丁，禁用 AVIF 优化以规避 RCE 风险。DevOps 方面，GitHub Actions 将 checks、工作流运行与状态纳入统一保留规则，默认保留 90 天；Kubernetes 1.37 把 Pod Certificates 与 Cluster Trust Bundles 升为 GA，推动工作负载身份证书化。AI 方面，OpenAI 用千名学生随机实验区分 API 辅助与思维训练的效应，Anthropic 出资 500 万美元推动用户福祉评估走向开源 benchmark。",
+          "keywords": [
+            "Baseline",
+            "安全补丁管理",
+            "Actions 保留策略",
+            "Pod Certificates",
+            "福祉评估"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-09-03.md",
+          "title": "2026-09-03",
+          "summary": "本文汇总 2026 年 9 月 3 日前端、DevOps 与 AI 三条线的关键更新，主线是平台把过去需团队自行兜底的边界收进默认能力。前端侧，WebKit 重写 Safari 模块加载器为原生 C++ 实现，完整兼容 top-level await 与异步模块执行规范，修复初始化前访问、动态导入顺序错乱等隐性风险；Safari Technology Preview 251 补齐容器查询、Iterator helpers、流式上传与 WebGPU 调试能力。DevOps 侧，GitHub Enterprise Live Migrations 正式可用（GA），将 GHES 迁移至 ghe.com 的切换（cutover）压缩到分钟级；Kubernetes 1.37 将 HPA scale-to-zero 升为 Beta 且默认启用，使缩容到零成为集群原生弹性语义。AI 侧，OpenAI 将 Astra 定义为首个达到 Critical 网络安全能力阈值的模型，并同步加强发布护栏；Anthropic 推出企业前沿护栏（Enterprise Frontier Safeguards，EFS），把零数据保留、客户自有云存储与跨会话滥用检测组合成可选架构。适合关注前端工程、平台治理与 AI 合规的技术团队参考。",
+          "keywords": [
+            "top-level await",
+            "ES modules",
+            "HPA scale-to-zero",
+            "Enterprise Live Migrations",
+            "前沿护栏（Frontier Safeguards）"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-09-04.md",
+          "title": "2026-09-04",
+          "summary": "本文是一份 2026-09-04 的技术动态简报，围绕前端、DevOps 与 AI 三条线索展开，主线是平台把过去依赖外围脚本、内部约定和人工兜底的能力收束为默认能力。前端方面，WebKit 开启 Interop 2027 提案征集以提前排序跨浏览器痛点，Firefox 155 将 attr()、progress()、alpha() 等声明式样式能力及 JSONL 调试推进稳定版；DevOps 方面，GitHub 允许单个 npm 包绑定多组 trusted publishing（OIDC）配置并默认启用 staged publishing，Kubernetes 1.37 使 DRA Extended Resource 支持 GA、设备污点稳定；AI 方面，OpenAI 通过 Daybreak 向关键服务防守方分发前沿安全能力，并支持医疗组织将 EHR 等行业数据接入 ChatGPT。适用于架构师、平台与安全团队评估技术路线。",
+          "keywords": [
+            "跨浏览器互操作",
+            "声明式 CSS 能力",
+            "OIDC 可信发布",
+            "Kubernetes DRA",
+            "行业数据接入"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-10-13.md",
+          "title": "2026-10-13",
+          "summary": "本文汇总前端、DevOps 与 AI 三类官方的近期动态，主线是平台能力从“功能可用”转向“边界可审计、成本可计算、实现可依赖”。前端方面，Chrome 155 将交付 JPEG XL 解码（纯 Rust 的 jxl-rs 实现，降低内存安全风险），Safari Technology Preview 254 补齐 CSS Grid、SVG/Canvas 尺寸协商与 WebGPU 刷新率修复；DevOps 方面，GitHub 推出 commit push attribution 预览与 Dependabot 匿名组织级 registry，把推送身份和自动化访问范围做成可审计字段；AI 方面，OpenAI 披露 Sophos 威胁调查耗时由约 38 分钟降至 89 秒、Asana 浏览器 agent 模型成本降低 76 倍，强调用响应时间、自动化比例与单位成本衡量落地。",
+          "keywords": [
+            "JPEG XL",
+            "WebGPU",
+            "供应链安全",
+            "推送归因",
+            "浏览器 Agent 成本优化"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-10-14.md",
+          "title": "2026-10-14",
+          "summary": "本文是一份 2026-10-14 的每日技术新闻综述，横跨前端、DevOps 与 AI 三条主线。前端侧，Chrome 155–156 为 WebGPU 补齐生产级渲染细节（fragment_depth、非对齐压缩纹理、sRGB/Display-P3 线性色彩空间、snorm10-10-10-2 顶点格式），并推动 Email Verification origin trial 扩展到 Android，同时收敛协议与文档；DevOps 侧，GitHub 强化 GitHub Apps 的最小权限与凭据轮换，以推动从 classic PAT 迁移，Secret Scanning 默认阻断 Anthropic 密钥并新增 Salesforce/Cloudsmith 检测，Code Quality 中关闭或重新打开 finding 的操作被写入 audit log；AI 侧，OpenAI 的 Higgsfield 案例把 AI 视频时长从约 1 分钟扩展到 10 分钟以上，Oracle 案例则用 98% 时间下降、130K 与 95K 活跃用户等指标量化 ChatGPT Work 与 Codex 的企业落地。整体趋势是平台把高风险、高复杂度的能力内建为可审计、可量化的控制面。",
+          "keywords": [
+            "WebGPU",
+            "GitHub Apps 最小权限",
+            "Secret Scanning",
+            "审计日志",
+            "AI 视频生成",
+            "企业工作流指标"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-10-20.md",
+          "title": "2026-10-20"
+        },
+        {
+          "path": "/daily-news/2026-10-21.md",
+          "title": "2026-10-21"
+        },
+        {
+          "path": "/daily-news/2026-10-22.md",
+          "title": "2026-10-22"
+        },
+        {
+          "path": "/daily-news/2026-10-23.md",
+          "title": "2026-10-23",
+          "summary": "本文是一份 2026-10-23 的前端、DevOps 与 AI 领域日报，主线是把厂商能力更新落到可验证的生产边界上。前端方面，Safari Technology Preview 255 修复了 line-clamp 截断残留、容器查询（container queries）尺寸的小数被截断、失败的 modulepreload 未重试，以及 service worker 控制下文件上传请求体为空等回归问题，并新增 CSS 动画编辑器、调用栈浮层和 WGSL 高亮等调试能力；WebKit 说明了在 Safari 27 中按域名阻断身份解析追踪基础设施的机制。DevOps 方面，GitHub Actions 新增 blob storage 端点，需要更新逐主机出口白名单；带数据驻留的 GitHub Enterprise Cloud 开放了 public monitoring 预览，凭据泄漏的归因只依靠已验证域名匹配。AI 方面，OpenAI Decisions API 结束 beta 正式可用，用于快速分类、输入评估与下一步动作选择；FDE 文章强调先交付验证，再规模化。",
+          "keywords": [
+            "Safari Technology Preview",
+            "WebKit 隐私防护",
+            "GitHub Actions 网络白名单",
+            "Decisions API",
+            "凭据泄漏监测"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-10-24.md",
+          "title": "2026-10-24"
+        },
+        {
+          "path": "/daily-news/2026-10-25.md",
+          "title": "2026-10-25"
+        },
+        {
+          "path": "/daily-news/2026-10-26.md",
+          "title": "2026-10-26"
+        },
+        {
+          "path": "/daily-news/2026-11-03.md",
+          "title": "2026-11-03",
+          "summary": "本文是三则技术动态的日报聚合。前端侧强调让智能体基于真实运行数据做优化：Google Chat 通过 Chrome DevTools MCP server 查询堆快照与保留路径，落地 30 多项内存修复；Next.js 16.4 的 next-bundle-optimizer 基于 Turbopack 模块图定位重复依赖与未 tree-shake 代码，默认只报告、需显式 fix 才改代码。DevOps 侧 GitHub 将公开仓库 pull_request_target 默认阻断推迟至 12 月 2 日并设临时强制窗口，同时风险评估新增仓库受保护状态。AI 侧 OpenAI 发布贴近日常事务的 LifeVal 评估，Qodo 插件把组织规则与独立审查接入 Codex 会话。核心原则是给智能体真实证据、并分离建议、执行与验收。",
+          "keywords": [
+            "DevTools MCP",
+            "堆快照",
+            "Bundle 优化",
+            "pull_request_target",
+            "AI 评估基准"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-11-04.md",
+          "title": "2026-11-04",
+          "summary": "本文是 2026 年 11 月 4 日的技术日报，核心线索是平台正在接手以往由应用或团队自行处理的复杂工作。前端方面，Safari 27.3 beta 推出自适应深色模式，浏览器在用户启用后会自动分析页面明暗并转换浅色页面；已通过 color-scheme 声明支持深色模式的网站不会受到影响，转换过程会保留色相，并让文本对比度达到 WCAG 4.5:1，且不改变 JavaScript 查询到的 CSS 颜色，以避免增加浏览器指纹信息。DevOps 方面，GitHub Dependabot 新增 Agent Package Manager 版本更新支持，覆盖智能体技能、提示词与指令；REST API 可查询资源所属成本中心。AI 方面，OpenAI 展示实体工程的 CAD 转换工作流和 Cisco 的网络防御案例。文末强调：需要区分“默认处理”和“明确保证”，只有当权限、证据与验收都落实，AI 方案才适合进入生产流程。",
+          "keywords": [
+            "Adaptive Dark Mode",
+            "color-scheme",
+            "Dependabot",
+            "Agent Package Manager",
+            "成本中心 API"
+          ]
+        },
+        {
+          "path": "/daily-news/2026-12-16.md",
+          "title": "2026-12-16"
         }
       ]
     },
@@ -1734,6 +2200,14 @@
           ]
         },
         {
+          "path": "/Pattern/BroadcastChannel/BroadcastBridge.md",
+          "title": "BroadcastBridge"
+        },
+        {
+          "path": "/Pattern/BroadcastChannel/BroadcastSingleton.md",
+          "title": "BroadcastSingleton"
+        },
+        {
           "path": "/Pattern/COMPARISON.md",
           "title": "COMPARISON",
           "summary": "本文对比了实现Counter状态监听的两种方式：Observer（手动发布）和ProxyStore（赋值即触发），分析了各自特点、订阅粒度、回调签名及典型场景，并探讨了它们与Vue3响应式机制的关联，给出了选型建议。",
@@ -1746,6 +2220,42 @@
           ]
         },
         {
+          "path": "/Pattern/CustomEvent/CustomEventBridge.md",
+          "title": "CustomEventBridge"
+        },
+        {
+          "path": "/Pattern/CustomEvent/CustomEventSingleton.md",
+          "title": "CustomEventSingleton"
+        },
+        {
+          "path": "/Pattern/EventBus/EventBus.md",
+          "title": "EventBus"
+        },
+        {
+          "path": "/Pattern/EventBus/EventBusSingleton.md",
+          "title": "EventBusSingleton"
+        },
+        {
+          "path": "/Pattern/Observer/ObserverSingleton.md",
+          "title": "ObserverSingleton"
+        },
+        {
+          "path": "/Pattern/ProxyStore/ProxyStore.md",
+          "title": "ProxyStore"
+        },
+        {
+          "path": "/Pattern/ProxyStore/ProxyStoreSingleton.md",
+          "title": "ProxyStoreSingleton"
+        },
+        {
+          "path": "/Pattern/ServiceRequest/Registry.md",
+          "title": "Registry"
+        },
+        {
+          "path": "/Pattern/ServiceRequest/ServiceRequestRegistry.md",
+          "title": "ServiceRequestRegistry"
+        },
+        {
           "path": "/Pattern/ServiceRequest/SharedStateBridge.md",
           "title": "SharedStateBridge",
           "summary": "SharedStateBridge.ts 是使用 TypeScript 实现的一种共享状态桥接模式，用于在多个服务请求间高效同步与共享状态，提供代码示例。",
@@ -1756,6 +2266,22 @@
             "ServiceRequest",
             "状态同步"
           ]
+        },
+        {
+          "path": "/Pattern/ServiceRequest/SharedStateBridgeSingleton.md",
+          "title": "SharedStateBridgeSingleton"
+        },
+        {
+          "path": "/Pattern/Store/Store.md",
+          "title": "Store"
+        },
+        {
+          "path": "/Pattern/Store/StoreSingleton.md",
+          "title": "StoreSingleton"
+        },
+        {
+          "path": "/Pattern/Observer/Subject.md",
+          "title": "Subject"
         }
       ]
     },
@@ -1923,60 +2449,6 @@
             "插件",
             "主题",
             "终端"
-          ]
-        }
-      ]
-    },
-    "superpowers": {
-      "sidebarKey": "/superpowers/",
-      "description": "",
-      "files": [
-        {
-          "path": "/superpowers/plans/2026-06-14-ai-reading-assistant-optimization.md",
-          "title": "2026-06-14-ai-reading-assistant-optimization",
-          "summary": "该文档是AI阅读助手的优化实施计划，目标是通过流式SSE端点、Token节省策略、内容寻址缓存和VuePress前端集成，构建高效的流式AI助手，并使用Vercel预览部署验证。",
-          "keywords": [
-            "AI reading assistant",
-            "streaming",
-            "NestJS",
-            "VuePress",
-            "caching"
-          ]
-        },
-        {
-          "path": "/superpowers/specs/2026-06-14-ai-reading-assistant-optimization-design.md",
-          "title": "2026-06-14-ai-reading-assistant-optimization-design",
-          "summary": "设计文档针对现有AI阅读助手进行增量优化，解决前端流式对话不真实、输入token线性增长、构建缓存不可靠等问题，在保留VuePress 2和NestJS架构下实现真实SSE流式响应、token消耗限制、缓存复用与恢复，提升多轮对话效率与构建稳定性。",
-          "keywords": [
-            "AI阅读助手",
-            "流式对话",
-            "SSE",
-            "token优化",
-            "构建缓存"
-          ]
-        },
-        {
-          "path": "/superpowers/plans/2026-06-14-ai-reading-assistant-v1.md",
-          "title": "2026-06-14-ai-reading-assistant-v1",
-          "summary": "Implementation plan for AI Reading Assistant v1 that ships a versioned AI pipeline analyzing only new/changed Markdown. VuePress builds a self-describing summaries-v1.json snapshot; NestJS provides a frozen /api/ai/v1 contract with SSE streaming. UI uses static artifacts until user send, then v1 chat; responsive layouts for desktop, tablet, and mobile.",
-          "keywords": [
-            "AI reading assistant",
-            "VuePress",
-            "NestJS",
-            "summary snapshot",
-            "SSE"
-          ]
-        },
-        {
-          "path": "/superpowers/specs/2026-06-14-ai-reading-assistant-v1-design.md",
-          "title": "2026-06-14-ai-reading-assistant-v1-design",
-          "summary": "设计AI阅读助手v1全链路优化方案，采用静态缓存快照和内容分析哈希实现构建零重复AI调用，页面加载零AI调用，新API v1冻结旧接口，提供响应式布局和快捷Tag交互。",
-          "keywords": [
-            "AI阅读助手",
-            "全链路优化",
-            "静态缓存",
-            "哈希失效",
-            "响应式布局"
           ]
         }
       ]
@@ -2267,6 +2739,10 @@
           ]
         },
         {
+          "path": "/vue/vue_interview.md",
+          "title": "vue_interview"
+        },
+        {
           "path": "/vue/vue_theory.md",
           "title": "vue_theory",
           "summary": "本文档深入探讨Vue核心原理，涵盖MVVM模型、响应式系统（Object.defineProperty和Proxy）、虚拟dom与diff算法、模版编译、渲染过程及前端路由，并整理常见面试题及解析，包括v-if/v-show区别、key作用、组件通信、生命周期等。",
@@ -2438,20 +2914,6 @@
             "pnpm",
             "幽灵依赖",
             "包管理"
-          ]
-        }
-      ]
-    },
-    "travel": {
-      "sidebarKey": "/travel/",
-      "description": "",
-      "files": [
-        {
-          "path": "/travel/2026-08-zhuhai-chimelong.md",
-          "title": "2026-08-zhuhai-chimelong",
-          "summary": "Mock 摘要（珠海长隆飞船酒店两天一夜亲子行程）：&lt;style> .chimelong-guide \\{ --cg-primary: #0e7490; --cg-accent: #f59e0b; --cg-bg: #f5fbfd; --cg-border: #d7e8…",
-          "keywords": [
-            "Mock"
           ]
         }
       ]

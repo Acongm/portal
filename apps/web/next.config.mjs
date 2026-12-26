@@ -21,6 +21,8 @@ const config = {
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
   transpilePackages: [
     '@acongm-peng/chat-ui',
+    '@acongm-peng/chat-sdk',
+    '@acongm-peng/platform-header',
     '@acongm-peng/ui-theme',
     '@acongm-peng/kb-types',
     '@acongm-peng/kb-catalog',

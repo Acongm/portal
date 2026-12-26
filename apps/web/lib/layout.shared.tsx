@@ -1,16 +1,19 @@
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import type { BaseLayoutProps, LinkItemType } from 'fumadocs-ui/layouts/shared';
 import { getDomainNavLinks } from '@/lib/domain-nav-links';
+import { PortalNavBrand } from '@/components/portal-nav-brand';
+
 export function baseOptions(): BaseLayoutProps {
+  const links = getDomainNavLinks().flatMap<LinkItemType>((item) => {
+    if (item.type !== 'menu' || !item.url) return [item];
+    return [
+      item,
+      { type: 'main', on: 'menu', text: item.text, url: item.url, icon: item.icon },
+    ];
+  });
   return {
-    nav: {
-      title: null,
-      url: '/',
-    },
-    // 领域二级菜单：Fumadocs 原生 card 网格（icon / 标题 / 描述）
-    links: [...getDomainNavLinks()],
-    searchToggle: {
-      enabled: true,
-    },
-    themeSwitch: { enabled: false },
+    nav: { title: <PortalNavBrand />, url: '/' },
+    links,
+    searchToggle: { enabled: true },
+    themeSwitch: { mode: 'light-dark-system' },
   };
 }

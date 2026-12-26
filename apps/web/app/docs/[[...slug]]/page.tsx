@@ -1,5 +1,7 @@
-import { buildSummaryCardContent, findSummaryV1ByPath } from '@acongm-peng/agent-session-sdk';
+import { buildSummaryCardContent, findSummaryV1ByPath } from '@acongm-peng/chat-sdk/summary';
+import manifest from '@/.cache/summary-documents.json';
 import summaries from '@/public/summaries-v1.json';
+import { DocumentHeader } from '@/components/platform-bar';
 import { DocChatEmbed } from '@/components/doc-chat-embed';
 import { filePathToLegacyPagePath } from '@/lib/summary-path.mjs';
 import { getDocModulesRegistry } from '@/lib/modules.registry';
@@ -11,6 +13,8 @@ import { createDocRelativeLink } from '@/components/doc-relative-link';
 import { shouldSuppressLeadingH1, withSuppressLeadingH1 } from '@/lib/mdx-page';
 import type { Metadata } from 'next';
 
+const documents = new Map(manifest.documents.map((doc) => [doc.path, doc]));
+
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
   const page = source.getPage(params.slug);
@@ -20,6 +24,11 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const pagePath =
     '/' + page.path.replace(/(^|\/)index\.mdx?$/i, '$1README.md').replace(/\.mdx$/i, '.md');
   const summaryPath = filePathToLegacyPagePath(page.path, getDocModulesRegistry());
+  const doc = documents.get(page.path);
+  const snapshot = findSummaryV1ByPath(summaries, summaryPath);
+  const card = doc?.reuse || (!doc && (snapshot.status === 'short' || snapshot.status === 'excluded'))
+    ? buildSummaryCardContent(snapshot)
+    : undefined;
   const suppressH1 = shouldSuppressLeadingH1(params.slug);
   const mdxComponents = withSuppressLeadingH1(
     getMDXComponents({
@@ -30,6 +39,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   return (
     <>
+      <DocumentHeader title={page.data.title} />
       <DocsPage toc={page.data.toc} full={page.data.full}>
         <DocsTitle>{page.data.title}</DocsTitle>
         {page.data.description ? (
@@ -40,15 +50,16 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
         </DocsBody>
       </DocsPage>
       <DocChatEmbed
-        key={pagePath}
+        key={page.path}
         pagePath={pagePath}
         summaryPath={summaryPath}
-        initialMessages={[{
+        requestPath={doc && !card ? doc.path : undefined}
+        initialMessages={card ? [{
           id: 'summary-' + summaryPath,
           role: 'assistant',
-          content: buildSummaryCardContent(findSummaryV1ByPath(summaries, summaryPath)),
+          content: card,
           isSummary: true,
-        }]}
+        }] : []}
         pathname={page.url}
         title={page.data.title}
       />

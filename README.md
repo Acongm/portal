@@ -65,10 +65,12 @@ node scripts/extract-sidebar.mjs /path/to/vuepress/docs
 |------|-------------|
 | Root Directory | `apps/web`（必填） |
 | 安装 | `cd ../.. && pnpm install` |
-| 构建 | `pnpm build:ai:v1 && pnpm build`（见 `apps/web/vercel.json`） |
+| 构建 | `cd ../.. && pnpm build`（见 `apps/web/vercel.json`） |
 | 推送 `main` | 自动触发 Production 部署 |
 
-推荐在 Vercel 环境变量中设置 `AI_API_KEY`，部署时增量更新 AI 阅读摘要；未设置则使用仓库内已提交的 `summaries-v1.json`。
+构建和类型检查离线生成允许读取的文档清单，构建同时刷新目录与历史快照索引。已有摘要需与正文、模型和提示版本一致才会复用。仅在打开无历史对话的文档助手时，缺失的摘要才会通过 `POST /api/ai/summary` 按需生成。客户端仅提交文档相对路径。成功结果保存在 Next.js 数据缓存，同一实例合并并发请求，失败后等待 60 秒再试。
+
+可在 Vercel 服务端配置 `AI_SUMMARY_ENDPOINT=https://api.acongm.com/api/ai/summary`、`PORTAL_SERVICE_ID` 和 `PORTAL_SERVICE_KEY` 使用现有服务。未配置该地址时，沿用 `AI_API_KEY`、`AI_BASE_URL` 和 `AI_MODEL` 的兼容接口。两种方式均不在 CI 调用模型。运行 `pnpm test:summary` 检查离线构建、失败重试与响应校验。
 
 ### 旧仓库（vuepress）→ GitHub Pages
 

@@ -1,5 +1,5 @@
 import { PlatformBar } from '@/components/platform-bar';
-import { PortalThemeSwitchWithKnowledge } from '@/components/portal-theme-switch-with-knowledge';
+import { baseOptions } from '@/lib/layout.shared';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import './global.css';
 import { Inter } from 'next/font/google';
@@ -42,8 +42,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
           }}
         >
           <ThemeCookieBridge />
-          <PlatformBar current="portal" actions={<PortalThemeSwitchWithKnowledge mode="light-dark-system" />} />
-          {children}
+          <PlatformBar {...baseOptions()}>{children}</PlatformBar>
         </RootProvider>
       </body>
     </html>

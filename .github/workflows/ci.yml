@@ -38,6 +38,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: pnpm ui:drift
 
+      - name: Offline summary checks
+        run: pnpm test:summary
+
       - name: Typecheck
         run: pnpm types:check
 

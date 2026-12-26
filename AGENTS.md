@@ -11,30 +11,9 @@
 
 ### Portal 生产构建（Vercel）
 
-Root Directory 必须为 `apps/web`。构建顺序（见 `apps/web/vercel.json`）：
+Root Directory 为 `apps/web`。`apps/web/vercel.json` 从仓库根执行 `pnpm build`，依次离线更新文档清单、摘要索引和模块索引，然后执行 Next.js 生产构建。构建日志 `[summary-manifest]` 应显示 `aiCalls: 0`。CI、日报和部署构建均不调用模型。
 
-1. `pnpm build:ai:v1` — 增量刷新 `summaries-v1.json` / `module-index.json`（从线上 fallback + 本地 cache 恢复，有 `AI_API_KEY` 时只分析新/变更文档）
-2. `pnpm build` — Next.js 生产构建
-
-在 Vercel 项目环境变量中配置（你已配置的三项即可）：
-
-- `AI_API_KEY` — 部署时调用 OpenAI 兼容接口生成摘要
-- `AI_MODEL` — 写入快照 `analysis.model`（未设时默认 `deepseek-v4-pro`）
-- `AI_BASE_URL` — 兼容 API 根地址（脚本会请求 `{AI_BASE_URL}/chat/completions`）
-- `PORTAL_SERVICE_ID` — 默认 `portal-ci`，CI 调 AI 时写入 `x-service-id`
-- `PORTAL_SERVICE_KEY` — 与 API 的 `SERVICE_CALLERS=portal-ci:<secret>` 配对；没有 key 时请求只能当 guest 被跟踪，无法作为 service 放行
-- `SUMMARIES_FALLBACK_URL`（已在 vercel.json 默认为 `https://www.acongm.com`）
-
-构建日志中应看到：
-
-```text
-[generate-summaries-v1] env model=... baseUrl=... apiKey=set restore=local|remote
-[ai-v1-stats] {"pendingFiles":34,...}
-```
-
-有 Key 时只会对 **Mock 占位摘要** 和 **全新文档** 调用 AI，已有真实摘要会保留（`preserved-until-reanalysis`），避免 Vercel 首次部署重跑 200+ 篇。
-
-未配置 `AI_API_KEY` 时，构建会保留仓库内已提交的 `apps/web/public/summaries-v1.json`，不会清空。
+文档抽屉按需请求 `POST /api/ai/summary`。服务端仅接收清单内的原始文档路径，缓存键由文档、正文哈希、模型、服务地址以及提示和提取版本决定。环境变量和调用方式见 README 的构建与部署章节。请使用 `pnpm test:summary` 验证缓存和错误路径。
 
 ### Portal CI（GitHub Actions）
 
@@ -66,7 +45,7 @@ Root Directory 必须为 `apps/web`。构建顺序（见 `apps/web/vercel.json`�
 - 生成：`pnpm build:ai:v1`
 - 预览：`pnpm build:ai:v1:dry-run`
 - 产物：`apps/web/public/summaries-v1.json`、`apps/web/public/module-index.json`
-- 日报默认 `NEWS_RUN_SUMMARIES=1`，在 `pnpm build` 前刷新摘要（随后 push → Vercel 构建）
+- 日报默认 `NEWS_RUN_SUMMARIES=1`，仅离线刷新清单和索引
 
 ## Portal 实施约定
 

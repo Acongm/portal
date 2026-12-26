@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSession } from '@acongm-peng/auth-client';
-import { DocsChatShell, type DocChatContext } from '@acongm-peng/chat-ui';
-import { usePageBoundChat } from '@acongm-peng/chat-ui/integration';
+import { DocsChatShell, usePageBoundChat, type DocChatContext } from '@acongm-peng/chat-ui/react';
 import {
   createArticleRef,
+  resolveChatV1Context,
   searchKnowledgeCatalog,
   type KnowledgeRef,
   type ArticleIndexEntry,
@@ -13,8 +13,9 @@ import {
 } from '@acongm-peng/kb-catalog';
 import { extractDocPageContent, moduleKeyFromLegacyPath } from '@/lib/doc-chat-path';
 import { getDocModulesRegistry } from '@/lib/modules.registry';
-import { DEFAULT_SUMMARIES_URL } from '@acongm-peng/agent-session-sdk';
-import type { ChatUiMessage } from '@acongm-peng/kb-types';
+import { DEFAULT_SUMMARIES_URL } from '@acongm-peng/chat-sdk/summary';
+import { useDocumentSummary } from './use-document-summary';
+import type { ChatUiMessage } from '@acongm-peng/chat-sdk';
 
 const CHAT_BASE = '/api/chats';
 
@@ -31,12 +32,14 @@ export function DocChatEmbed({
   pagePath,
   summaryPath,
   initialMessages,
+  requestPath,
   pathname,
   title,
 }: {
   pagePath: string;
   summaryPath: string;
   initialMessages: ChatUiMessage[];
+  requestPath?: string;
   pathname: string;
   title: string;
 }) {
@@ -68,7 +71,7 @@ export function DocChatEmbed({
     hasOlderMessages,
     loadingOlder,
     loadOlderMessages,
-    ensureChat,
+    binding,
   } = usePageBoundChat({
     userId,
     accessToken,
@@ -93,21 +96,16 @@ export function DocChatEmbed({
   }, [pathname]);
 
   const context = useMemo<DocChatContext>(() => {
-    const primary = chips[0];
+    const primary = resolveChatV1Context(chips);
     return {
-      pagePath: primary?.pagePath || summaryPath,
-      moduleKey: primary?.moduleKey || moduleKey,
-      title: primary?.title || title,
-      content: primary?.pagePath === summaryPath ? content || undefined : undefined,
-      tags: [],
+      ...primary,
+      defaultScope: primary.scope,
+      content: primary.scope === 'article' && primary.pagePath === summaryPath ? content || undefined : undefined,
       summariesUrl: process.env.NEXT_PUBLIC_SUMMARIES_URL || DEFAULT_SUMMARIES_URL,
       historyMode: 'long',
       callSourcePrefix: 'portal',
       defaultModel: 'deepseek-flash',
-      chatId: chatId ?? undefined,
-      chatsBaseUrl: CHAT_BASE,
-      accessToken,
-      ensureChat,
+      ...binding,
       runtimeKey: resolvePortalRuntimeKey({
         pagePath,
         userId,
@@ -119,12 +117,8 @@ export function DocChatEmbed({
     chips,
     pagePath,
     summaryPath,
-    moduleKey,
-    title,
     content,
-    chatId,
-    accessToken,
-    ensureChat,
+    binding,
     userId,
     clientId,
     isAnonymous,
@@ -151,12 +145,20 @@ export function DocChatEmbed({
     restoreError,
   });
   // Provide just this page's card. The client downloads the full index on @/+ only.
-  const effectiveSeedMessages = blockedByRestore || !chatReady ? [] : seedMessages ?? initialMessages;
+  const [open, setOpen] = useState(false);
+  const canLoad = open && !composerDisabled && !chatId && seedMessages === null;
+  const summary = useDocumentSummary(requestPath, canLoad);
+  const effectiveSeedMessages = blockedByRestore || !chatReady
+    ? []
+    : seedMessages ?? summary.messages ?? initialMessages;
 
   return (
     <DocsChatShell
+      onOpenChange={setOpen}
       notice={
         <>
+          {summary.pending && <progress aria-label="内容提炼" />}
+          {canLoad && summary.failed && <p role="status">暂无摘要</p>}
           {status === 'error' ? (
             <div className="portal-chat-auth-error" role="alert">
               <p>{error || '无法准备访客会话'}</p>

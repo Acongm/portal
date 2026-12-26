@@ -72,7 +72,7 @@ export function getDomainNavLinks(): LinkItemType[] {
 
     return {
       type: 'menu' as const,
-      // 仅首页顶栏展示；避免泄漏到 Docs 侧栏变成「全站模块列表」
+      // 顶栏展示二级卡片，手机菜单仅展示领域直达链接。
       on: 'nav' as const,
       text: domain.title,
       url: getDomainHref(domain.id),

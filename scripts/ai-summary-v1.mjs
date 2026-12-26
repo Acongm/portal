@@ -2,7 +2,7 @@
  * summaries-v1 构建期快照核心逻辑（从 VuePress tools/ai-summary-v1.mjs 迁移至 Fumadocs portal）
  */
 import { filePathToLegacyPagePath } from '../apps/web/lib/summary-path.mjs';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -11,27 +11,6 @@ export const PROMPT_VERSION = 'summary-v1';
 export const EXTRACT_VERSION = 'markdown-v1';
 export const MIN_ANALYZABLE_CHARS = 120;
 export const MAX_SUMMARY_CONTENT_CHARS = 12000;
-
-export const SUMMARY_SYSTEM_PROMPT = `你是一个技术文档分析专家。请对技术文档进行全面的内容提炼和分析。
-
-输出要求：
-1. 返回 JSON 格式
-2. summary: 详细摘要（150-200字），包含核心概念、关键特性和应用场景
-3. keyPoints: 3-5个核心要点，每个要点简洁明了
-4. keywords: 3-5个关键技术词
-5. techStack: 相关技术栈（如：React、TypeScript、Node.js等）
-6. difficulty: 难度等级（入门/进阶/高级）
-7. contentType: 内容类型（概念/实践/原理/工具）
-
-返回格式示例：
-{
-  "summary": "React 16 引入了革命性的 Fiber 架构...",
-  "keyPoints": ["要点1", "要点2", "要点3"],
-  "keywords": ["React", "Fiber", "Hooks"],
-  "techStack": ["React", "JavaScript"],
-  "difficulty": "进阶",
-  "contentType": "原理 + 实践"
-}`;
 
 export const DEFAULT_PATHS = {
   cacheFile: '.cache/ai-summaries-v1.json',
@@ -123,7 +102,6 @@ export function discoverDocuments({
   registry,
 }) {
   const documents = [];
-  const seen = new Set();
 
   function walk(dir) {
     for (const name of readdirSync(dir)) {
@@ -136,10 +114,10 @@ export function discoverDocuments({
 
       const relPath = relative(docsDir, fullPath).split(/[/\\]/).join('/');
       const legacyPath = filePathToLegacyPagePath(relPath, registry);
-      if (seen.has(legacyPath)) continue;
-      seen.add(legacyPath);
 
       const raw = readFileSync(fullPath, 'utf8');
+      const frontmatter = raw.match(/^---[\r\n]+([\s\S]*?)\n---/)?.[1];
+      if (frontmatter && /^draft:\s*true\s*$/mi.test(frontmatter)) continue;
       const normalizedContent = normalizeMarkdown(raw);
       const title = extractFrontmatterTitle(raw) || legacyPath;
       const classification = classifyDocument({
@@ -171,409 +149,6 @@ export function isMockSummary(summary) {
   return typeof text === 'string' && text.startsWith('Mock 摘要');
 }
 
-export function buildAnalysisPlan({
-  documents,
-  snapshot,
-  model,
-  promptVersion = PROMPT_VERSION,
-  extractVersion = EXTRACT_VERSION,
-}) {
-  const files = { ...(snapshot?.files ?? {}) };
-  const plan = {
-    totalFiles: documents.length,
-    reusedFiles: 0,
-    pendingFiles: 0,
-    skippedFiles: 0,
-    failedFiles: 0,
-    aiCalls: 0,
-    actions: [],
-  };
-
-  const activePaths = new Set(documents.map((doc) => doc.legacyPath));
-  for (const legacyPath of Object.keys(files)) {
-    if (!activePaths.has(legacyPath)) {
-      delete files[legacyPath];
-      plan.actions.push({ type: 'delete', legacyPath });
-    }
-  }
-
-  for (const doc of documents) {
-    const analysisHash = createAnalysisHash({
-      sourceHash: doc.sourceHash,
-      model,
-      promptVersion,
-      extractVersion,
-    });
-    const existing = files[doc.legacyPath];
-
-    if (doc.classification.status !== 'pending') {
-      files[doc.legacyPath] = {
-        sourceHash: doc.sourceHash,
-        analysisHash,
-        status: doc.classification.status,
-        reason: doc.classification.reason,
-        processedAt: new Date().toISOString(),
-      };
-      plan.skippedFiles += 1;
-      plan.actions.push({
-        type: 'skip',
-        legacyPath: doc.legacyPath,
-        status: doc.classification.status,
-      });
-      continue;
-    }
-
-    if (
-      existing?.status === 'success' &&
-      existing.summary &&
-      existing.analysisHash === analysisHash &&
-      !isMockSummary(existing.summary)
-    ) {
-      files[doc.legacyPath] = existing;
-      plan.reusedFiles += 1;
-      plan.actions.push({ type: 'reuse', legacyPath: doc.legacyPath });
-      continue;
-    }
-
-    if (
-      existing?.status === 'success' &&
-      existing.summary &&
-      !isMockSummary(existing.summary)
-    ) {
-      files[doc.legacyPath] = {
-        ...existing,
-        sourceHash: doc.sourceHash,
-        reason:
-          existing.analysisHash === analysisHash
-            ? existing.reason
-            : 'preserved-until-reanalysis',
-      };
-      plan.reusedFiles += 1;
-      plan.actions.push({
-        type:
-          existing.analysisHash === analysisHash ? 'reuse' : 'preserve',
-        legacyPath: doc.legacyPath,
-      });
-      continue;
-    }
-
-    plan.pendingFiles += 1;
-    plan.aiCalls += 1;
-    plan.actions.push({
-      type: 'analyze',
-      legacyPath: doc.legacyPath,
-      title: doc.title,
-      content: doc.normalizedContent,
-    });
-  }
-
-  return { files, plan };
-}
-
-function extractJsonString(raw) {
-  const trimmed = raw.trim();
-  const fenced = trimmed.match(/```(?:json)?\s*\n?([\s\S]*?)\n?```/);
-  if (fenced) return fenced[1].trim();
-  const objectMatch = trimmed.match(/\{[\s\S]*\}/);
-  if (objectMatch) return objectMatch[0];
-  return trimmed;
-}
-
-export function parseSummaryResponse(raw) {
-  if (!raw?.trim()) {
-    throw new Error('Empty AI summary response.');
-  }
-
-  const parsed = JSON.parse(extractJsonString(raw));
-  if (!parsed.summary || typeof parsed.summary !== 'string') {
-    throw new Error('Missing summary field in AI response.');
-  }
-
-  const toArray = (value) =>
-    Array.isArray(value)
-      ? value.map((item) => String(item).trim()).filter(Boolean)
-      : [];
-
-  return {
-    summary: parsed.summary.trim(),
-    keyPoints: toArray(parsed.keyPoints),
-    keywords: toArray(parsed.keywords),
-    techStack: toArray(parsed.techStack),
-    difficulty: parsed.difficulty || '未分级',
-    contentType: parsed.contentType || '综合',
-  };
-}
-
-export function buildPortalCiIdentity(env = process.env) {
-  const serviceId = (env.PORTAL_SERVICE_ID || 'portal-ci').trim() || 'portal-ci';
-  const serviceKey = (env.PORTAL_SERVICE_KEY || '').trim();
-  const requestId = randomUUID();
-  const callSource = 'portal:ci:summaries';
-  const headers = {
-    'content-type': 'application/json',
-    'x-call-source': callSource,
-    'x-request-id': requestId,
-    'x-client-id': `svc:${serviceId}`,
-    'user-agent': 'portal-ci/summaries',
-  };
-  if (serviceKey) {
-    headers['x-service-id'] = serviceId;
-    headers['x-service-key'] = serviceKey;
-  }
-  return {
-    headers,
-    requestId,
-    serviceId,
-    callSource,
-    caller: `svc:${serviceId}`,
-  };
-}
-
-function storedSummaryFromProvider(result) {
-  return {
-    summary: result.summary,
-    keyPoints: result.keyPoints,
-    keywords: result.keywords,
-    techStack: result.techStack,
-    difficulty: result.difficulty,
-    contentType: result.contentType,
-  };
-}
-
-function analysisFromProvider(result) {
-  if (!result?.caller && !result?.requestId) return undefined;
-  return {
-    caller: result.caller,
-    callSource: result.callSource,
-    requestId: result.requestId,
-  };
-}
-
-function attachProviderTrace(result, identity, response) {
-  const requestId =
-    response.headers.get('x-request-id')?.trim() || identity.requestId;
-  return {
-    ...result,
-    requestId,
-    caller: identity.caller,
-    callSource: identity.callSource,
-  };
-}
-
-export function createMockSummary(content, title) {
-  const preview = content.slice(0, 120).replace(/\s+/g, ' ');
-  const label = title || '当前文档';
-  return {
-    summary: `Mock 摘要（${label}）：${preview}${content.length > 120 ? '…' : ''}`,
-    keyPoints: ['Mock 要点 1', 'Mock 要点 2'],
-    keywords: ['Mock'],
-    techStack: [],
-    difficulty: '未分级',
-    contentType: '综合',
-  };
-}
-
-export async function callSummaryProvider({
-  title,
-  content,
-  path,
-  model,
-  apiKey,
-  baseUrl,
-  endpoint,
-  provider = 'openai',
-}) {
-  const clipped = content.slice(0, MAX_SUMMARY_CONTENT_CHARS);
-  if (provider === 'mock') {
-    return createMockSummary(clipped, title);
-  }
-
-  if (!apiKey) {
-    throw new Error('AI_API_KEY is required for summary generation.');
-  }
-
-  const identity = buildPortalCiIdentity();
-
-  if (endpoint) {
-    const internal = new URL(endpoint).origin === 'https://api.acongm.com';
-    const response = await fetch(endpoint, {
-      redirect: 'error',
-      method: 'POST',
-      headers: {
-        ...(internal ? identity.headers : { 'content-type': 'application/json' }),
-        ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}),
-      },
-      body: JSON.stringify({
-        title,
-        path,
-        content: clipped,
-      }),
-    });
-    if (!response.ok) {
-
-      const requestId =
-        response.headers.get('x-request-id')?.trim() || identity.requestId;
-      throw new Error(
-        `Summary API failed (${response.status}) requestId=${requestId}`,
-      );
-    }
-    const json = await response.json();
-    if (json.summary && typeof json.summary === 'string') {
-      return attachProviderTrace(
-        {
-          summary: json.summary,
-          keyPoints: json.keyPoints ?? [],
-          keywords: json.keywords ?? [],
-          techStack: json.techStack ?? [],
-          difficulty: json.difficulty ?? '未分级',
-          contentType: json.contentType ?? '综合',
-        },
-        identity,
-        response,
-      );
-    }
-    return attachProviderTrace(
-      parseSummaryResponse(JSON.stringify(json)),
-      identity,
-      response,
-    );
-  }
-
-  const url = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
-  const response = await fetch(url, {
-    redirect: 'error',
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model,
-      messages: [
-        { role: 'system', content: SUMMARY_SYSTEM_PROMPT },
-        {
-          role: 'user',
-          content: `文档标题：${title}\n文档路径：${path}\n\n请分析以下技术文档并提炼关键信息，以 JSON 格式返回：\n\n${clipped}`,
-        },
-      ],
-      max_tokens: 1024,
-    }),
-  });
-
-  if (!response.ok) {
-
-    const requestId =
-      response.headers.get('x-request-id')?.trim() || identity.requestId;
-    throw new Error(
-      `AI provider failed (${response.status}) requestId=${requestId}`,
-    );
-  }
-
-  const json = await response.json();
-  const message = json.choices?.[0]?.message?.content;
-  if (!message) {
-    throw new Error('AI provider returned empty message.');
-  }
-  return attachProviderTrace(parseSummaryResponse(message), identity, response);
-}
-
-export async function generateSnapshot({
-  docsDir = DEFAULT_PATHS.docsDir,
-  registry,
-  snapshot = { version: SNAPSHOT_VERSION, files: {} },
-  model,
-  dryRun = false,
-  provider,
-  apiKey,
-  baseUrl,
-  endpoint,
-}) {
-  const started = Date.now();
-  const documents = discoverDocuments({ docsDir, registry });
-  const { files, plan } = buildAnalysisPlan({
-    documents,
-    snapshot,
-    model,
-  });
-
-  const pending = plan.actions.filter((action) => action.type === 'analyze');
-  const canAnalyze = !dryRun && (provider === 'mock' || Boolean(apiKey));
-  if (canAnalyze) {
-    for (const action of pending) {
-      try {
-        const summary = await callSummaryProvider({
-          title: action.title,
-          content: action.content,
-          path: action.legacyPath,
-          model,
-          apiKey,
-          baseUrl,
-          endpoint,
-          provider,
-        });
-        const doc = documents.find((item) => item.legacyPath === action.legacyPath);
-        const sourceHash = doc?.sourceHash ?? '';
-        const analysis = analysisFromProvider(summary);
-        files[action.legacyPath] = {
-          sourceHash,
-          analysisHash: createAnalysisHash({ sourceHash, model }),
-          status: 'success',
-          summary: storedSummaryFromProvider(summary),
-          ...(analysis ? { analysis } : {}),
-          processedAt: new Date().toISOString(),
-        };
-      } catch {
-        plan.failedFiles += 1;
-        const doc = documents.find((item) => item.legacyPath === action.legacyPath);
-        files[action.legacyPath] = {
-          sourceHash: doc?.sourceHash,
-          analysisHash: createAnalysisHash({
-            sourceHash: doc?.sourceHash ?? '',
-            model,
-          }),
-          status: 'error',
-          error: 'SUMMARY_GENERATION_FAILED',
-          processedAt: new Date().toISOString(),
-        };
-      }
-    }
-  }
-
-  const completedFiles = Object.values(files).filter(
-    (entry) => entry.status === 'success',
-  ).length;
-  const stats = {
-    totalFiles: plan.totalFiles,
-    reusedFiles: plan.reusedFiles,
-    pendingFiles: plan.pendingFiles,
-    completedFiles,
-    skippedFiles: plan.skippedFiles,
-    failedFiles: plan.failedFiles,
-    aiCalls: canAnalyze ? pending.length : 0,
-    hitRate:
-      plan.totalFiles > 0
-        ? Number((plan.reusedFiles / plan.totalFiles).toFixed(4))
-        : 1,
-    durationMs: Date.now() - started,
-  };
-
-  return {
-    snapshot: {
-      version: SNAPSHOT_VERSION,
-      generatedAt: new Date().toISOString(),
-      analysis: {
-        model,
-        promptVersion: PROMPT_VERSION,
-        extractVersion: EXTRACT_VERSION,
-      },
-      files,
-      stats,
-    },
-    plan,
-    stats,
-  };
-}
-
 export function buildModuleIndex(snapshot, registry) {
   const modules = {};
   const moduleDescriptions = new Map();
@@ -591,10 +166,10 @@ export function buildModuleIndex(snapshot, registry) {
   }
 
   for (const [pagePath, entry] of Object.entries(snapshot.files ?? {})) {
-    if (entry.status !== 'success' || !entry.summary) continue;
+    if (!['success', 'short', 'missing', 'error'].includes(entry.status)) continue;
     const segments = pagePath.replace(/^\//, '').split('/');
     const moduleKey = segments[0];
-    if (!moduleKey) continue;
+    if (!moduleKey || !moduleDescriptions.has(moduleKey)) continue;
     const slug = segments.slice(1).join('/');
     if (!slug || /^readme$/i.test(slug.replace(/\.md$/i, ''))) continue;
 
@@ -611,7 +186,7 @@ export function buildModuleIndex(snapshot, registry) {
     const summaryData =
       typeof entry.summary === 'object' && entry.summary
         ? entry.summary
-        : { summary: String(entry.summary) };
+        : { summary: entry.summary };
 
     modules[moduleKey].files.push({
       path: pagePath,
@@ -627,7 +202,7 @@ export function buildModuleIndex(snapshot, registry) {
 
   return {
     _meta: {
-      generatedAt: new Date().toISOString(),
+      generatedAt: snapshot.generatedAt,
       moduleCount: Object.keys(modules).length,
     },
     modules,

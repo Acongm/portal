@@ -22,13 +22,20 @@ async function readyComposer(page: Page) {
 }
 
 test.describe('Platform v2 quality gate browser smoke (#37)', () => {
-  test('home chrome keeps Chat and login controls visible', async ({ page }) => {
+  test('home keeps the project switcher, login and theme controls', async ({ page }) => {
     await installQualityGateMocks(page);
     await page.goto('/');
 
-    await expect(page.getByRole('link', { name: '打开 Chat' })).toBeVisible({
-      timeout: 30_000,
-    });
+    const projects = page.getByRole('combobox', { name: '切换项目，当前Portal' });
+    await expect(projects).toBeVisible({ timeout: 30_000 });
+    await projects.click();
+    const options = page.getByRole('option');
+    await expect(options).toHaveCount(3);
+    await expect(options.nth(0)).toHaveAccessibleName('Portal');
+    await expect(options.nth(1)).toHaveAccessibleName('文档');
+    await expect(options.nth(2)).toHaveAccessibleName('Chat');
+    await page.keyboard.press('Escape');
+    await expect(projects).toBeFocused();
     await expect(page.getByRole('button', { name: '登录' })).toBeVisible();
 
     const root = page.locator('html');
@@ -160,10 +167,11 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
       await openDocsDrawer(page);
       const composer = await readyComposer(page);
       const model = page.getByRole('combobox', { name: 'DeepSeek 模型' });
-      await expect(model).toHaveValue('deepseek-flash');
+      await expect(model).toHaveText('DeepSeek Flash');
       await expect(model).toBeInViewport({ ratio: 1 });
-      await model.selectOption('deepseek-v4-pro');
-      await expect(model).toHaveValue('deepseek-v4-pro');
+      await model.click();
+      await page.getByRole('option', { name: 'DeepSeek Pro · 思考' }).click();
+      await expect(model).toHaveText('DeepSeek Pro · 思考');
       await composer.fill('mobile ' + scheme);
       const send = page.getByTitle('发送');
       await expect(send).toBeInViewport({ ratio: 1 });

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-08-19T03:06:10.807Z",
+  "generatedAt": "2026-12-26T09:07:53.529Z",
   "analysis": {
-    "model": "deepseek-v4-pro",
+    "model": "deepseek-v4-flash",
     "promptVersion": "summary-v1",
     "extractVersion": "markdown-v1"
   },
@@ -38,6 +38,16 @@
       },
       "processedAt": "2026-06-14T14:37:48.959Z",
       "reason": "preserved-until-reanalysis"
+    },
+    "/career/README.md": {
+      "sourceHash": "sha256:ec99968239d2347e4d6229d61c05177ee2e9d6ab6e0bbcc2cc1f784791e28579",
+      "status": "excluded",
+      "reason": "section-index"
+    },
+    "/core/README.md": {
+      "sourceHash": "sha256:4a4c9e0b6e334778cf93c90f5db0c50457df52b019e8eda30edf337c29227336",
+      "status": "excluded",
+      "reason": "section-index"
     },
     "/css/README.md": {
       "sourceHash": "sha256:3014597668660a2caac21c15b789834e87b58a0b4ca67f49ac4a81e834e442e8",
@@ -122,6 +132,497 @@
       },
       "processedAt": "2026-06-14T14:37:48.920Z",
       "reason": "preserved-until-reanalysis"
+    },
+    "/daily-golang/lesson-01.md": {
+      "sourceHash": "sha256:e3b1b08c4fe5f201ef9b958c00269e89b5b3f150b40761ed0584ad8b9483102c",
+      "analysisHash": "sha256:6b991ae66f0464066198e3792d4a9f38f507ac640d15a2d5546476eced60821d",
+      "status": "success",
+      "summary": {
+        "summary": "本文档是 Go 语言入门系列的第一课，主题为开发环境搭建与首个程序的编写。文档明确了两个学习目标：安装 Go 工具链和运行第一个程序，并概述了 Go 作为编译型语言、强调简洁语法与并发原语的核心特性。通过经典的 hello world 示例，展示了 Go 程序的基本结构：package 声明、fmt 包导入以及 main 函数入口。练习部分要求修改输出内容，并分别使用 go run 与 go build 两种方式执行程序，帮助理解编译与直接运行的区别。文档最后预告下一课将学习变量与基本类型，整体构成一条循序渐进的 Go 语言学习路径。",
+        "keyPoints": [
+          "学习目标为安装 Go 工具链并运行第一个程序",
+          "Go 是编译型语言，设计上强调简洁与并发原语",
+          "Go 程序由 package 声明、import 导入和 main 函数入口构成",
+          "掌握 go run（直接运行）与 go build（编译成二进制）两种方式的差异",
+          "课程按难度递进，下一课将讲解变量与基本类型"
+        ],
+        "keywords": [
+          "Go",
+          "工具链安装",
+          "hello world",
+          "go run",
+          "go build"
+        ],
+        "techStack": [
+          "Go",
+          "Go 工具链 (go run / go build)",
+          "fmt 标准库"
+        ],
+        "difficulty": "入门",
+        "contentType": "实践"
+      },
+      "processedAt": "2026-12-26T09:01:35.200Z"
+    },
+    "/daily-golang/lesson-02.md": {
+      "sourceHash": "sha256:a8decb8e4ca674971ade51c45f1f30d0363964dc37411d36e5f10cfe12795000",
+      "analysisHash": "sha256:243d9a91053ce356f901fb7e86ac7caa5292113d6b8f636e328ad214ac8356e9",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 Go 语言入门教程的第二课，聚焦基本语法、变量与常量的使用。文章首先解析最小 Go 程序的三要素：package main、import 与 func main()；随后对比 var 与 := 两种变量声明方式的适用场景，并归纳 string、int、float64、bool 四类常见基础类型，强调 Go 的静态类型特性与类型一致性约束。最后介绍 const 定义不可变常量的规则，以及 iota 生成连续编号常量的用法，并通过一个综合示例与四道练习题巩固知识点，为后续学习 if、for、switch 控制流做准备。",
+        "keyPoints": [
+          "Go 可运行程序由 package main、import 和 func main() 组成，main() 是程序入口",
+          "var 可用于函数内外并支持类型推断，:= 只能在函数内部使用，同时完成声明与赋值",
+          "Go 是静态类型语言，变量赋值必须类型一致，编译器可提前暴露类型错误",
+          "const 定义的值不可再次赋值，否则编译报错；iota 适合生成一组连续递增的常量",
+          "通过综合示例演示变量可修改、常量不可变的对比，并配套 4 道练习题巩固"
+        ],
+        "keywords": [
+          "Go 语法",
+          "变量声明",
+          ":= 短变量声明",
+          "const 常量",
+          "iota"
+        ],
+        "techStack": [
+          "Go",
+          "fmt 标准库",
+          "go mod"
+        ],
+        "difficulty": "入门",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:01:36.770Z"
+    },
+    "/daily-golang/lesson-03.md": {
+      "sourceHash": "sha256:5affe072fdcc354439a83be99f18f01fc80897a97cfdedd4d5f29b2e9ca853a6",
+      "analysisHash": "sha256:7377c9776f80918e7e12c649724b3f77c9e2852a347b700e4fcc70b4e9a03e32",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 Go 语言控制流入门教程，围绕 if、for、switch 三个最基础的语法结构展开，讲解如何让程序根据条件做判断、重复执行任务以及处理多分支选择。文中介绍了 if/else if/else 的多分支写法，以及 Go 特有的「先声明、再判断」简短语句形式（作用域更小）；强调 Go 只有 for 一种循环关键字，覆盖计数循环、条件循环与无限循环三种形态；说明 switch 支持多个 case 值共用逻辑，且默认命中一个分支后即结束、不会自动 fallthrough。文末给出整合三类语法的完整 main.go 示例与四个由浅入深的练习题，适合零基础学习者建立控制流心智模型并动手实践。",
+        "keyPoints": [
+          "if 支持 if/else if/else 多分支判断，并推荐使用「if 声明变量; 条件」简短语句缩小变量作用域",
+          "Go 中唯一的循环关键字是 for，通过省略不同部分即可实现计数循环、类 while 条件循环与无限循环",
+          "switch 支持 case 6, 7 这类多值匹配，默认执行完命中分支后自动结束，不会像 C/Java 那样 fallthrough",
+          "通过一个整合 if、for、switch 与简短语句的 main.go 示例，演示从变量声明到分支输出的完整入门流程",
+          "配有难度递进的练习题（修改分数、倒计时、命令分发、姓名长度判断）以巩固语法理解"
+        ],
+        "keywords": [
+          "Go",
+          "控制流",
+          "if",
+          "for",
+          "switch",
+          "fallthrough"
+        ],
+        "techStack": [
+          "Go",
+          "fmt 标准库",
+          "go mod",
+          "go run"
+        ],
+        "difficulty": "入门",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:01:38.832Z"
+    },
+    "/daily-golang/lesson-04.md": {
+      "sourceHash": "sha256:c171a11f8d92f8931311bcd8a362ac2b1b04011d7c84640d7f4ced6f15017ca4",
+      "analysisHash": "sha256:897de215a963da1048ba2c051dad4c733751edcb803dca4c865ecfff7a55c641",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 Go 语言入门系列的第 4 课，围绕函数这一核心抽象展开，重点讲解三方面内容：函数的定义与调用（func 关键字、参数列表、返回值类型）、Go 标志性的多返回值写法（尤其是 value, err 模式，强调错误需显式检查而非隐藏；并简介了命名返回值的写法与使用建议），以及 defer 关键字的作用机制，即先登记、函数结束前执行，多个 defer 按后进先出（LIFO）顺序执行，适用于资源关闭、解锁、日志收尾等场景。文中配有完整 main.go 示例（add、divide、printStudySummary）与五道动手练习，帮助初学者建立函数封装与错误处理的基础直觉。",
+        "keyPoints": [
+          "函数由 func、函数名、参数列表和返回值类型组成，用于封装可复用的逻辑，把输入交给它并取回结果",
+          "Go 支持多返回值，惯用 (value, err) 模式明确返回执行状态，也可用下划线 _ 忽略不需要的返回值",
+          "命名返回值可直接在函数体内赋值并配裸 return，初学者以读懂为主，优先写清晰显式的 return",
+          "defer 语句在登记时不立即执行，而是推迟到函数返回前执行，函数提前 return 或 panic 时同样会触发",
+          "多个 defer 按后进先出（LIFO）顺序执行，可用“叠盘子”记忆，常用于资源释放与收尾日志"
+        ],
+        "keywords": [
+          "Go 函数",
+          "多返回值",
+          "defer",
+          "命名返回值",
+          "错误处理"
+        ],
+        "techStack": [
+          "Go",
+          "fmt 标准库",
+          "errors 标准库",
+          "Go Modules (go mod init)"
+        ],
+        "difficulty": "入门",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:01:40.756Z"
+    },
+    "/daily-golang/lesson-05.md": {
+      "sourceHash": "sha256:b562ed34438168380af5181b9f088e8cd38414eff07d8384d606b38a8c2f957f",
+      "analysisHash": "sha256:21c249439618001d6f13efefafffa85765401bef2238c4433e3524c968b2aa7f",
+      "status": "success",
+      "summary": {
+        "summary": "本文面向 Go 零基础学习者，系统讲解数组与切片的区别：数组长度固定且属于类型的一部分，切片则是对底层数组的可变长度视图，支持 len/cap 查询。文章重点演示 append 追加元素时必须重新赋值、copy 复制独立数据的方法，并通过代码示例揭示切片共享底层数组导致“改副本影响原件”的常见陷阱，帮助读者掌握数组与切片的适用场景及安全复制技巧。",
+        "keyPoints": [
+          "数组长度固定且长度是类型的一部分，适合长度明确的场景；切片是可变长度视图，日常开发中更常用。",
+          "len 表示当前元素数量，cap 表示从切片起点到底层数组末尾的容量；append 时可能复用原底层数组，也可能分配新数组。",
+          "append 返回追加后的新切片，通常要写成 slice = append(slice, value)，并支持一次追加多个元素。",
+          "通过 base[1:3] 等方式生成的子切片通常共享底层数组，修改子切片可能影响原切片。",
+          "需要独立副本时应使用 make 配合 copy 复制数据，避免修改副本时影响原始数据。"
+        ],
+        "keywords": [
+          "Go",
+          "数组",
+          "切片",
+          "append",
+          "copy"
+        ],
+        "techStack": [
+          "Go"
+        ],
+        "difficulty": "入门",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:01:46.401Z"
+    },
+    "/daily-golang/lesson-06.md": {
+      "sourceHash": "sha256:db365e5a6b9dda6f8572d2d2e8a70cceab7a5cca567ca8edb854299ae85746f7",
+      "analysisHash": "sha256:ee7e9d99cedf0b8de57e7056f674cda6b707e176f92ff9039c445ea08a5ac65e",
+      "status": "success",
+      "summary": {
+        "summary": "本文面向 Go 语言初学者，系统讲解 map 这种键值映射数据结构。内容包括使用字面量和 make 创建 map，读取、修改、删除元素，使用 for range 遍历并理解遍历顺序不固定；重点说明读取 map 时需通过 value, ok := map[key] 区分“键不存在”与“值为零值”；介绍 map[string]bool 和 map[string]struct{} 表示集合的写法。文档还提醒普通 map 不是并发安全的，不适合多个 goroutine 同时读写，适合入门阶段建立正确使用习惯。",
+        "keyPoints": [
+          "map 通过键快速查找值，不是按切片下标访问，可用字面量或 make 创建",
+          "读取不存在的键会返回零值，需使用 value, ok := map[key] 判断键是否存在",
+          "使用 for range 遍历 map，遍历顺序默认不固定，不能依赖固定输出顺序",
+          "map[string]bool 或 map[string]struct{} 常用于表示集合及判断元素是否存在",
+          "普通 map 不是并发安全的，多个 goroutine 同时读写时需要额外同步保护"
+        ],
+        "keywords": [
+          "Go map",
+          "键值查找",
+          "ok 模式",
+          "集合",
+          "并发安全"
+        ],
+        "techStack": [
+          "Go"
+        ],
+        "difficulty": "入门",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:01:49.522Z"
+    },
+    "/daily-golang/lesson-08.md": {
+      "sourceHash": "sha256:171b30be5323bfe47fab92caf10c8302845f1b1d7ee329839af4af8bfa0f1632",
+      "analysisHash": "sha256:e8361f05d6653ecd9105a9848b2994567f50ca099dddf49dd702633e3a13742a",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 Go 系列课程的第 8 课，围绕指针与值语义展开，核心回答“函数拿到的是哪一份数据、复制变量是否得到独立副本”。文章系统讲解了指针的取值与解引用机制（& 取地址、* 解引用，并区分类型位置与表达式位置的 * 含义），强调 Go 始终按值传递——传指针时复制的只是指针值（地址），因此仍指向同一对象，反对将其称为“按引用传递”。同时介绍了 nil 指针的零值语义与安全约定、传值/传指针的选择策略（返回新结果 vs 修改已有对象），以及指针别名和结构体中切片/map 字段导致的浅拷贝共享问题。内容适用于理解 Go 内存模型基础、函数参数设计与避免意外数据共享等常见工程场景。",
+        "keyPoints": [
+          "Go 一切按值传递，传指针时复制的是指针值本身，函数内对指针变量重新赋值不会影响调用者",
+          "& 取地址、表达式中的 * 解引用，类型中的 * 是类型标记，三者角色不同需区分",
+          "选择策略：修改已有对象时传指针，计算新版本时传值并返回新值，避免无谓的指针别名共享",
+          "nil 指针零值不会自动创建对象，需明确约定空值处理逻辑以防运行时 panic",
+          "结构体赋值不是深拷贝，切片/map/指针字段仍共享底层数据，需用 make+copy 等方式手动隔离"
+        ],
+        "keywords": [
+          "Go 指针",
+          "值语义",
+          "按值传递",
+          "指针别名",
+          "浅拷贝/深拷贝"
+        ],
+        "techStack": [
+          "Go",
+          "标准库 fmt"
+        ],
+        "difficulty": "入门",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:01:54.495Z"
+    },
+    "/daily-golang/lesson-09.md": {
+      "sourceHash": "sha256:8fcd2cd994dffd6748448aaa588ad7c3dd6b4c32cc52c7c644ebe5ba6caf6b12",
+      "analysisHash": "sha256:554866c281d52857c90ce4ddf8721cf7502e89cc77142be0e623b95b58ebf5d9",
+      "status": "success",
+      "summary": {
+        "summary": "本文围绕 Go 接口与多态，说明接口描述“能做什么”而非数据结构，类型只要具备匹配方法即可隐式实现接口。通过 Student、Course 共用 Summarizer 接口，让不同类型进入同一处理流程，体现多态。文章还讲解值接收者与指针接收者对接口赋值的影响，any 空接口的保存能力与两返回值类型断言，以及用小接口和替身类型检查依赖函数的实践方式。适用于 Go 初学者理解接口抽象、行为约束与简单可替换测试设计。",
+        "keyPoints": [
+          "接口描述行为而非字段，类型通过匹配方法签名隐式实现接口。",
+          "不同类型可实现同一小接口，并在同一调用入口下表现多态。",
+          "值接收者方法可被值和指针类型满足，指针接收者方法通常仅指针类型满足。",
+          "any 可保存任意类型，但需用 value, ok 形式进行安全类型断言，断言不是类型转换。",
+          "围绕调用者真实需求设计小接口，便于用替身类型检查函数逻辑。"
+        ],
+        "keywords": [
+          "Go接口",
+          "多态",
+          "隐式实现",
+          "类型断言",
+          "小接口"
+        ],
+        "techStack": [
+          "Go",
+          "Go 标准库"
+        ],
+        "difficulty": "入门",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:01:58.819Z"
+    },
+    "/daily-golang/lesson-10.md": {
+      "sourceHash": "sha256:09199e31c0e04510dbddfb0ab8eb810b1f16916a6ab257c1db5c4ea580664b29",
+      "analysisHash": "sha256:9bc710af4ca2614249eb471124b7efceb37d924a9d6a55d3c7aba724bc5c9d72",
+      "status": "success",
+      "summary": {
+        "summary": "本文系统讲解 Go 语言标准错误处理模式：以预声明的 error 接口（仅含 Error() string 方法）为基础，约定返回 nil 表示成功、非 nil 表示失败，并强调调用方必须先检查错误再使用返回值。文档介绍用包级哨兵错误值（errors.New）标记可识别的原因类别，用 fmt.Errorf 的 %w 动词跨层包装错误以保留错误链，用 errors.Is 沿链判断根本原因，用 errors.As 提取自定义错误类型（如 ScoreError）中的结构化字段。同时强调在合适层次处理错误（内层返回、main 统一提示）、避免比较错误文本、避免吞错、避免把普通输入校验失败变成 panic。示例以学员分数校验为场景，演示了哨兵错误与自定义错误类型两种典型用法。",
+        "keyPoints": [
+          "error 是仅含 Error() string 方法的普通接口，nil 表示成功；拿到结果后先判 err != nil，失败时不使用同时返回的零值结果，成功分支直接 return x, nil 避免非 nil 接口包装空指针",
+          "用包级稳定错误值（如 var ErrNameRequired = errors.New(...)）表达无需附带数据的失败类别，不要每次重新创建同文本错误，也不要依赖 err.Error() 文本比较",
+          "fmt.Errorf 使用 %w 在补充操作上下文的同时保留可解包的错误链；%v 只生成文本、不建立解包关系；nil 不应被包装",
+          "errors.Is 判断错误链中是否存在指定原因，errors.As 沿链查找并提取自定义错误类型的字段；包装后最外层类型已改变，直接类型断言会失败",
+          "错误分层处理：底层返回错误、中层补充上下文、入口统一打印或决定重试/终止；不用 _ 吞掉错误，不为可预期的输入失败使用 panic"
+        ],
+        "keywords": [
+          "Go error 接口",
+          "错误包装 %w",
+          "errors.Is",
+          "errors.As",
+          "自定义错误类型",
+          "哨兵错误"
+        ],
+        "techStack": [
+          "Go",
+          "Go 标准库 errors",
+          "Go 标准库 fmt",
+          "Go Modules"
+        ],
+        "difficulty": "进阶",
+        "contentType": "原理 + 实践"
+      },
+      "processedAt": "2026-12-26T09:02:03.837Z"
+    },
+    "/daily-golang/lesson-11.md": {
+      "sourceHash": "sha256:8c3cd03dfd5199d5f12bc146ede1893cf5b4abdb1bed3c547d0f0de5a037d222",
+      "analysisHash": "sha256:4e5e0d3adf414732f82be0da723370b830c978cda6c17dd0186795dc4d2c0354",
+      "status": "success",
+      "summary": {
+        "summary": "本文以学员登记示例讲解 Go 的模块、包与 internal 边界：go.mod 中的 module 声明定义模块路径，导入路径由模块路径加包所在相对目录组成；标识符首字母大写决定能否被其他包引用，结构体字段与方法同样遵循该规则；internal 目录仅允许其父目录树内的代码导入，与大小写导出规则共同构成两层边界；包之间应保持单向依赖以避免循环导入。文中给出完整目录结构、student.go 与 main.go 代码，并用 gofmt、go vet、go run 命令和五道递进练习，引导读者把逻辑从 main 拆分为可复用小包，为下一课 testing 做准备。",
+        "keyPoints": [
+          "模块（go.mod）是依赖管理边界，包（目录 + package 声明）是代码组织单位，文件名不影响导入路径",
+          "导入路径 = 模块路径 + 包所在相对目录，如 example.com/lesson11/internal/student，不可使用相对路径或绝对目录",
+          "首字母大写才导出：Student/Register/Summary 可跨包调用，name/score 字段与 validateScore 仅包内可见",
+          "internal 控制谁能导入（仅其父目录树内的代码），大小写控制导入后能访问什么，两者互不替代",
+          "包依赖应保持单向（main → student → 标准库），Go 禁止循环导入，拆分时勿把互调函数分入两个互导的包"
+        ],
+        "keywords": [
+          "Go 模块",
+          "包导入路径",
+          "internal 目录",
+          "导出规则（首字母大写）",
+          "循环导入"
+        ],
+        "techStack": [
+          "Go",
+          "go.mod / Go Modules",
+          "gofmt",
+          "go vet",
+          "go run"
+        ],
+        "difficulty": "入门",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:02:08.628Z"
+    },
+    "/daily-golang/lesson-12.md": {
+      "sourceHash": "sha256:a20d80ca5324fb1c8e0df962e21b697c286f60f1902040864fcfcd32ebc97de8",
+      "analysisHash": "sha256:0cabd3125129d80a974a10f4ad3296efb9b358682a4308cb0308baff83421665",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 Go 语言测试入门教程，基于学员登记业务讲解标准库 testing 的使用方法。核心内容包括：测试文件以 _test.go 结尾并与业务代码同包存放、测试函数遵循 TestXxx(t *testing.T) 约定；用 t.Errorf 与 t.Fatalf 比较实际结果与预期结果并输出可读的错误信息；通过结构体切片 + for 循环组织多组案例的表驱动测试模式，配合 t.Run 生成具名子测试以便精确定位失败用例；以及 go test 的 ./...、-v、-run、-count=1、-cover 等常用命令和 gofmt、go vet 的使用。文章强调测试应覆盖成功路径与边界（空姓名、最低分、最高分、越界分数），并指出测试通过和覆盖率并不等同于逻辑完全正确。适用于 Go 初学者建立编写可重复执行单元测试的基本习惯。",
+        "keyPoints": [
+          "测试文件命名遵循 *_test.go，测试函数签名固定为 TestXxx(t *testing.T)，测试文件中不参与普通构建，测试运行时会自动生成入口，无需手动编写 main()。",
+          "用 t.Errorf 记录错误并继续当前测试，用 t.Fatalf 立即终止当前测试；当成功用例意外返回错误时，应先用 t.Fatalf 提前结束，避免继续检查无效结果，错误信息中应包含实际值和预期值。",
+          "表驱动测试不是语言语法，而是一种组织习惯：用结构体切片保存多组输入、预期摘要与是否期望错误，通过循环复用检查逻辑，并借助 t.Run 创建具名子测试，从而定位到具体失败案例。",
+          "常用测试命令：测试命令中的 ./... 会递归测试当前目录树下的包，-v 显示详细子测试名，-run 支持用正则筛选（斜杠分隔父测试与子测试），-count=1 禁用缓存强制重新运行，-cover 显示语句覆盖率。",
+          "测试应覆盖成功、失败与边界场景；覆盖率只表示语句被执行过，不代表结果被正确断言，也不能保证所有输入组合都正确；检查错误时优先用 wantErr 布尔值而非匹配错误文本，必要时再用 errors.Is/As。"
+        ],
+        "keywords": [
+          "Go testing",
+          "表驱动测试",
+          "t.Run 子测试",
+          "go test 命令参数",
+          "单元测试"
+        ],
+        "techStack": [
+          "Go",
+          "标准库 testing",
+          "gofmt",
+          "go vet",
+          "go mod"
+        ],
+        "difficulty": "入门",
+        "contentType": "实践 + 工具"
+      },
+      "processedAt": "2026-12-26T09:02:12.987Z"
+    },
+    "/daily-golang/lesson-13.md": {
+      "sourceHash": "sha256:6757c24b829056e40ba10557955c56b8c598d45b91079d9f2b4b0a6137927668",
+      "analysisHash": "sha256:f3e122b41f9fc19b7e2383ba20fc3af34687d6ebd2a5201733172568bb17ad6e",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 Go 语言并发入门教程，围绕“并发生成学员摘要”这一小任务，系统讲解 goroutine 的启动方式与正确的等待机制。文章说明 go 语句启动的是由 Go 运行时调度的独立执行流程，main 返回即程序退出，必须显式等待；辨析并发（任务交错推进）与并行（同时执行）的区别，强调 goroutine 数量不等于 CPU 核数；借用 sync.WaitGroup 的 Add/Done/Wait 三方法建立完成条件，替代不可靠的 time.Sleep；并重点剖析循环变量捕获陷阱，主张通过显式参数传值冻结当前学员快照，同时提醒值传递并非深拷贝。适用于 Go 并发编程的初学者，理解执行模型与数据归属。",
+        "keyPoints": [
+          "go f(...) 启动 goroutine 后调用方不等待，main 返回会终止整个程序，必须显式等待所有任务完成，不能靠 time.Sleep 猜测耗时。",
+          "并发是任务组织方式（交错推进），并行是同时执行；GOMAXPROCS 限制的是同时执行 Go 代码的操作系统线程数，不限制 goroutine 总数。",
+          "sync.WaitGroup 可理解为未完成任务计数器：go 语句前 Add(1)、任务内 defer Done()、主流程 Wait()；Add 必须放在启动前，且不复制 WaitGroup。",
+          "循环变量捕获务必谨慎：Go 1.22 虽对 range 迭代变量逐轮新建，但循环外声明再赋值的变量仍被共享，闭包读到的是变量而非冻结快照，可能引发数据竞争。",
+          "推荐写法 go func(current Student){...}(learner)，利用“实参在启动前求值”明确数据归属；但结构体中的指针、切片、map 复制后仍共享底层数据。"
+        ],
+        "keywords": [
+          "goroutine",
+          "WaitGroup",
+          "闭包捕获",
+          "并发与并行",
+          "数据竞争"
+        ],
+        "techStack": [
+          "Go",
+          "sync.WaitGroup",
+          "gofmt",
+          "go vet",
+          "GOMAXPROCS"
+        ],
+        "difficulty": "入门",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:02:16.782Z"
+    },
+    "/daily-golang/lesson-14.md": {
+      "sourceHash": "sha256:d4f8395a58d65a66dd99c893c02a481c04badabf42254a81ac00c8ce2074e80d",
+      "analysisHash": "sha256:3973d6955d77ba0647a306f5b49c328cc0d5b7c8d06b20be406e2404680e9eab",
+      "status": "success",
+      "summary": {
+        "summary": "本文围绕 Go 的 channel 与 select，讲解如何从 goroutine 收集学员摘要并安全取消任务。内容涵盖无缓冲与有缓冲 channel 的阻塞语义、发送/接收/关闭及 range 消费，强调唯一发送方负责关闭通道。通过 select 同时等待结果与 done 通知，并用 finished 确认任务退出，避免接收方提前离开导致发送阻塞；同时说明取消不具优先级、不会中断普通计算。适合已掌握 goroutine 与 WaitGroup 的进阶学习。",
+        "keyPoints": [
+          "无缓冲 channel 发送需接收配对；有缓冲 channel 仅提供有限暂存，不能替代退出协议。",
+          "关闭通道表示不再发送而非丢弃已有数据；发送方唯一负责关闭，接收方用 range 或 ok 判断结束。",
+          "select 可同时等待发送/接收与取消通知；无 default 时阻塞等待，多分支就绪时伪随机选择。",
+          "done channel 用于广播取消，finished channel 用于确认任务已退出，二者职责不同。",
+          "任务需在可能阻塞的发送处监听 done；取消不保证优先且不会自动打断 Summary 等普通计算。"
+        ],
+        "keywords": [
+          "Go channel",
+          "select",
+          "goroutine",
+          "done channel",
+          "取消"
+        ],
+        "techStack": [
+          "Go"
+        ],
+        "difficulty": "进阶",
+        "contentType": "原理 + 实践"
+      },
+      "processedAt": "2026-12-26T09:02:21.723Z"
+    },
+    "/daily-golang/lesson-15.md": {
+      "sourceHash": "sha256:f3646cb91ba14171fdf43b70299e4cbcf82b75d29ccd29193efdf0cb507f01a9",
+      "analysisHash": "sha256:25990b503ffd40ce10f4e94696d4e34e9d21a507d50c27ad3dc77d2df97679f0",
+      "status": "success",
+      "summary": {
+        "summary": "本文围绕多个 goroutine 并发累加学员分数这一场景，讲解如何用 Go 的 sync.Mutex 保护共享状态（读改写过程），并用 sync.WaitGroup 等待任务完成。文档强调 Mutex 与 WaitGroup 职责不同：前者保证临界区互斥，后者只负责任务同步，不提供数据保护。文章通过代码示例演示将锁与总分封装在结构体中，并指出方法应使用指针接收者，避免复制已使用的同步对象。随后介绍 go run -race 竞态检测器的运行方式、报告解读与局限性，最后给出错误版本对照实验、练习题及自查标准，帮助读者理解数据竞争的本质和正确同步设计。",
+        "keyPoints": [
+          "total += score 不是原子操作，包含读取旧值、计算新值、写回结果；数据竞争关注访问间缺少同步关系，而非输出是否恰好正确。",
+          "Mutex 必须覆盖完整的读改写过程，所有并发访问路径必须遵守同一把锁；锁应尽量短小，并避免复制已使用的同步对象。",
+          "WaitGroup 负责等待任务完成，不负责阻止 goroutine 同时修改变量；应在启动 goroutine 前调用 Add，并在任务内 defer Done。",
+          "go run -race 可检测实际执行路径中的数据竞争，报告冲突源码位置与 goroutine 创建位置；不报告不等于绝对没有竞争，也不能替代同步设计。",
+          "通过正确版本与错误版本对照实验，观察竞态报告并恢复正确代码，掌握定位冲突访问与验证修复的方法。"
+        ],
+        "keywords": [
+          "sync.Mutex",
+          "sync.WaitGroup",
+          "数据竞争",
+          "竞态检测",
+          "-race"
+        ],
+        "techStack": [
+          "Go",
+          "sync",
+          "go run -race",
+          "go vet"
+        ],
+        "difficulty": "进阶",
+        "contentType": "原理 + 实践"
+      },
+      "processedAt": "2026-12-26T09:02:25.559Z"
+    },
+    "/daily-golang/lesson-16.md": {
+      "sourceHash": "sha256:b107773935394796df010131c9872a365519ee0d7002b8f17772ee3f4c975cba",
+      "status": "missing"
+    },
+    "/daily-golang/lesson-17.md": {
+      "sourceHash": "sha256:f1753db1e20beb4def1e28bd686d59416940bfa17ac2421fa3dbceb05b0440d6",
+      "analysisHash": "sha256:1be3ad894dade938be1094ce4a3396ad749b7ff4ef3bf3cfc2872962a58f8978",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 Go 语言入门系列第 17 课，主题是使用标准库 io 与 bufio 完成本地文本文件的读写。文档围绕 io.Reader 和 io.Writer 这两个小接口展开，说明如何用它们把数据来源、去向与处理逻辑解耦，使文件、标准输出、内存缓冲区可以作为同一套代码的不同实现。实操部分讲解 os.Create 的覆盖截断风险、os.Open 的只读语义、相对路径依赖运行目录，以及用 io.Copy 与 bufio.Writer 写入、bufio.Scanner 逐行读取的完整流程。文档还强调工程化细节：写入后必须 Flush 并检查错误，Scanner 循环结束必须用 Err 区分正常结束与扫描失败，Scanner 默认约 64KiB 的行长上限需要用 Buffer 调整，文件在成功打开后应通过 defer 安排 Close，并用命名返回值保留清理错误但不覆盖主错误。示例以学员分数摘要文本为贯穿案例，附带四个递进练习。",
+        "keyPoints": [
+          "io.Reader 与 io.Writer 是描述能力的小接口，*os.File、strings.Reader、bytes.Buffer、os.Stdout 都可互换接入，io.Copy 负责连接读写两端并避免手写读取循环的边界遗漏。",
+          "os.Create 会截断已有文件内容，不是追加；os.Open 只读且不自动创建文件；相对路径基于程序运行目录而非源码位置，追加写入需另用 os.OpenFile。",
+          "缓冲写入必须显式调用 Flush 并检查错误，关闭文件不会自动 Flush 另一个 bufio.Writer；Scanner 正常返回 false 后必须检查 Err()，且单行默认 token 上限约 64KiB，长行需用 Buffer 调整。",
+          "资源清理应在 Open/Create 成功后再 defer Close，并用命名返回值 err 让 Close 失败只在前面无错时上报，避免覆盖主要原因；os.Exit 不会执行未运行的 defer，因此清理应放在辅助函数中。",
+          "读写函数分别接收 io.Reader 和 io.Writer，业务逻辑不绑定具体来源与目的地，只需更换参数即可把输出从终端切到内存缓冲区便于测试。"
+        ],
+        "keywords": [
+          "io.Reader",
+          "io.Writer",
+          "bufio",
+          "io.Copy",
+          "文件读写"
+        ],
+        "techStack": [
+          "Go",
+          "io",
+          "bufio",
+          "os",
+          "strings",
+          "bytes"
+        ],
+        "difficulty": "入门",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:02:35.536Z"
+    },
+    "/daily-golang/README.md": {
+      "sourceHash": "sha256:6a12e59ad492ff6bf581b6b2fea0e3f059f22776a03e7fc9170fb32b8fadeb3d",
+      "analysisHash": "sha256:4b3255dc222984a8a34ac5c198fa5cfaa8c2b34fff0349ff288e741f225ab63c",
+      "status": "success",
+      "summary": {
+        "summary": "该文档是「Go 从零学习」系列教程的总览说明文档。它以课次（lesson-01、lesson-02…）为索引，规划了一条从零基础系统学习 Go 语言的完整路径，学习路线集中定义在 syllabus.json 中，共 20 课。系列内容由每天运行的定时任务自动生成，每篇文章设计为可独立阅读；文章标题采用精简主题（如「Go 环境安装与 hello world」），而课次编号则记录在 frontmatter 的 lesson 字段里，便于归档和排序。文档还给出了通过 Shell 脚本手动触发生成任务的命令，并指向更详细的说明文档，适合希望按部就班掌握 Go 语言的学习者作为学习地图，也适合维护者了解内容自动化生产机制。",
+        "keyPoints": [
+          "以课次编号（lesson-01、lesson-02…）组织内容，20 课完整学习路线定义在 syllabus.json 中",
+          "每日定时任务自动生成单篇可独立阅读的文章，实现学习内容的持续产出",
+          "标题使用精简主题，课次信息通过 frontmatter 的 lesson 字段携带",
+          "通过 bash 脚本一键执行内容生成任务，详细说明见 task/daily-golang/README.md"
+        ],
+        "keywords": [
+          "Go 语言",
+          "学习路线",
+          "定时任务",
+          "frontmatter",
+          "syllabus"
+        ],
+        "techStack": [
+          "Go",
+          "Bash/Shell",
+          "Markdown",
+          "JSON"
+        ],
+        "difficulty": "入门",
+        "contentType": "工具 + 概念"
+      },
+      "processedAt": "2026-12-26T09:02:39.742Z"
     },
     "/daily-news/2026-04-09.md": {
       "sourceHash": "sha256:05f1013d512c1d35ea2ac2969e84525920b3e2c009ed675f9d067268d177ce6e",
@@ -1463,6 +1964,1423 @@
       "processedAt": "2026-06-14T14:40:02.095Z",
       "reason": "preserved-until-reanalysis"
     },
+    "/daily-news/2026-06-15.md": {
+      "sourceHash": "sha256:214a177024d71acead4973f51f98b48f6876372c00f605fdba2a619e6eb05a65",
+      "status": "missing"
+    },
+    "/daily-news/2026-06-16.md": {
+      "sourceHash": "sha256:503d0ba42827423959e771db3aaf314f99995279aeb91408306b51f368daf9c9",
+      "analysisHash": "sha256:0c9c118283d613a01b396bcaedbf65bb84c24d348cceacf041c558f7339def95",
+      "status": "success",
+      "summary": {
+        "summary": "本文是2026年6月16日的每日科技动态综述，围绕“平台方把可控性往前推”这一主线，汇总前端、DevOps、AI三条战线的官方更新。前端侧，Safari 27将可定制<select>带入原生控件时代，但WebKit强调选项必须保留文本标签以守住无障碍与渐进增强；Chrome把WebMCP推进到origin trial，让网站以结构化工具向AI agent声明可执行动作。DevOps侧，GitHub为Copilot使用报表补入服务端遥测以还原真实活跃用户，GHES 3.21 GA强化企业治理颗粒度。AI侧，Anthropic携手TCS把Claude推向金融、医疗等强监管行业，OpenAI把AI技能培训产品化为Academy课程体系。",
+        "keyPoints": [
+          "统一趋势：平台方正把“可控性”与“可解释性”前置——界面需可声明、可渐进增强，AI能力需可统计、可治理、可推广。",
+          "Safari 27支持可定制<select>，开发者可直接控制原生下拉箭头、布局、颜色与图标，同时保留键盘导航与无障碍语义；WebKit的核心规则是选项必须保留文本标签。",
+          "Chrome 149 的 WebMCP origin trial 为网页引入机器可读协议层：由页面声明控件目的并管理状态，而非让agent猜测按钮用途。",
+          "GitHub Copilot使用统计纳入服务端遥测，修复因网络、代理或客户端设置导致活跃用户漏报的问题，但IDE、功能和模型维度的拆分报表仍可能为空。",
+          "GHES 3.21 GA带来组织自定义属性、层级视图、REST API 2026-03-10、Actions性能优化与secret scanning治理增强；Anthropic和OpenAI则通过行业伙伴与课程体系解决AI落地最后一公里。"
+        ],
+        "keywords": [
+          "可定制select",
+          "WebMCP",
+          "Copilot使用遥测",
+          "GitHub Enterprise Server",
+          "AI agent",
+          "企业治理"
+        ],
+        "techStack": [
+          "HTML原生表单控件 / WebKit",
+          "Chrome WebMCP（origin trial）",
+          "GitHub Copilot Metrics API",
+          "GitHub Enterprise Server / GitHub Actions / REST API",
+          "Claude / Claude Code",
+          "OpenAI Academy（Agents and Workflows）"
+        ],
+        "difficulty": "进阶",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:02:50.803Z"
+    },
+    "/daily-news/2026-06-17.md": {
+      "sourceHash": "sha256:44f306872b55e2e288134465527f9f81981bd70d6e900a823ecd3973f93129da",
+      "status": "missing"
+    },
+    "/daily-news/2026-06-18.md": {
+      "sourceHash": "sha256:65f7e9b0c673858cf3c48c54312aa66702ca8928a8139a25ef271aa2a4342ab9",
+      "analysisHash": "sha256:618db86ec780319545faaa06ac4b3132418c4226b44fab5000dc37773958492b",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总2026年6月17-18日前端、DevOps与AI三大领域官方更新，核心主题是“新能力能否更快进入真实工作流”。WebKit发布Safari Technology Preview 246，补齐CSS色彩函数、font-variant-emoji、IndexedDB存储FileSystemHandle及Web Inspector调试列，并给出Customizable Select的可访问性“黄金法则”：option必须保留文本或可访问文本。GitHub CLI新增read-file/read-dir，可直接读取远程仓库文件与目录；Copilot上线agent finder，实现开放的Agentic Resource Discovery规范。OpenAI展示GPT-5.4驱动的近自主AI化学家改进药物化学难反应，并推出专家编写与审阅的LifeSciBench评测集。",
+        "keyPoints": [
+          "WebKit在Safari Technology Preview 246中集中推进CSS、Storage、Web API和调试工具的标准能力，供开发者提前实验与适配。",
+          "Customizable Select落地的前提是保留option文本或可访问文本属性，否则会破坏可用性、辅助技术与渐进增强回退。",
+          "GitHub CLI v2.95.0+新增gh repo read-file与read-dir，将只读型仓库检查降为普通命令调用，减少clone步骤。",
+          "GitHub Copilot agent finder基于自然语言任务按相关性发现MCP servers、skills、agents、tools等资源，体现能力目录治理趋势。",
+          "OpenAI通过GPT-5.4近自主AI化学家与LifeSciBench六类工作流评测，强调AI进入高门槛科研场景必须配套真实任务验证。"
+        ],
+        "keywords": [
+          "Safari Technology Preview",
+          "Customizable Select",
+          "GitHub CLI",
+          "Agent Finder",
+          "LifeSciBench"
+        ],
+        "techStack": [
+          "WebKit / Safari",
+          "CSS",
+          "IndexedDB",
+          "Web Inspector",
+          "GitHub CLI",
+          "GitHub Copilot",
+          "MCP",
+          "OpenAI GPT-5.4"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 工具"
+      },
+      "processedAt": "2026-12-26T09:03:01.210Z"
+    },
+    "/daily-news/2026-06-19.md": {
+      "sourceHash": "sha256:3d37e553e07c357d3b476e92b967f1029c33453ee2cbd9d54af8cf94a3c770de",
+      "status": "missing"
+    },
+    "/daily-news/2026-06-20.md": {
+      "sourceHash": "sha256:877428c5a0be8f441f3d8673ad308794e88017a512a640c0dc6beabe9c81595e",
+      "status": "missing"
+    },
+    "/daily-news/2026-06-21.md": {
+      "sourceHash": "sha256:3e230221de6c2d8ca1c3bf211a787b336d2390cb71c6c84d1a4f1017e592117e",
+      "status": "missing"
+    },
+    "/daily-news/2026-06-22.md": {
+      "sourceHash": "sha256:df0161de963fc5421b767db7d183b707a2e91b861e00e86cbab0f4a12f4ccd5f",
+      "analysisHash": "sha256:14a82850d889c8bad269a59dda9d3f013ce79e0d3c5a3eee0f2e8b9e3367c228",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 2026 年 6 月 22 日的科技动态汇总，聚焦前端、DevOps、AI 三条主线在 72 小时内的官方更新。前端方面，WebKit 发布 Safari Technology Preview 246，推进 color-mix()、alpha()、word-break: auto-phrase、font-variant-emoji 等 CSS 与样式能力，并修复容器样式查询与 CSS Anchor Positioning 等问题；同时给出 customizable select 的工程准则，主张保留文本，并通过 @supports (appearance: base-select) 做渐进增强。DevOps 方面，GitHub 在 Copilot 用量 API 中启用 ai_credits_used 字段，让 AI 成本可观测，并使 Actions 自定义镜像支持分层复用。AI 方面，OpenAI 推进三星的 ChatGPT Enterprise 与 Codex 大规模部署，并以 HealthBench 等评测体系优化健康场景的回答质量。整体主线是平台把可度量、可治理、可复用的能力产品化。",
+        "keyPoints": [
+          "Safari Technology Preview 246 集中补齐 CSS 颜色函数、断词与字体特性，并修复容器样式查询、Anchor Positioning、customizable select 交互等落地细节",
+          "WebKit 明确 customizable select 的“黄金法则”：保留选项文本而非用图标/色块替代，并包裹在 @supports (appearance: base-select) 中保证可访问性与回退",
+          "GitHub Copilot usage metrics API 新增 ai_credits_used 字段，进入企业/组织级 users-1-day 与 users-28-day 报表，AI 编程工具的 FinOps 纳入常规治理",
+          "GitHub Actions 自定义 runner 镜像支持基于自定义镜像构建，形成“共享基础镜像 + 按需叠加 + snapshot 条件发布”的分层供应链",
+          "OpenAI 一方面扩大企业级部署（三星 ChatGPT Enterprise 与 Codex），一方面用 HealthBench/HealthBench Professional 等专业评测推动垂直场景质量优化"
+        ],
+        "keywords": [
+          "Safari Technology Preview",
+          "customizable select",
+          "Copilot usage metrics API",
+          "AI credits FinOps",
+          "Actions custom images",
+          "企业级 AI 部署"
+        ],
+        "techStack": [
+          "WebKit / Safari",
+          "CSS（color-mix、Anchor Positioning、容器样式查询）",
+          "GitHub Actions",
+          "GitHub Copilot API",
+          "OpenAI ChatGPT Enterprise / Codex",
+          "HealthBench 评测框架"
+        ],
+        "difficulty": "进阶",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:03:24.286Z"
+    },
+    "/daily-news/2026-06-23.md": {
+      "sourceHash": "sha256:623d2fd95e21e83dde6a9bc129693c857f8fa4a7a3636aa53821a298cbb946a0",
+      "analysisHash": "sha256:c9fdd7813ebff4550e8ce17a6751056cf20faa456451b384d034d4a4022b19a7",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 2026 年 6 月 23 日的每日科技动态，覆盖前端、DevOps 与 AI 三条主线，共收录 6 则官方来源更新。前端侧聚焦 WebKit 推出 Grid Lanes 交互式学习指南与 Safari 27 beta（58 项新特性、525 项修复，含可定制 select、:heading 伪类等）；DevOps 侧聚焦 GitHub 将组织级/企业级自定义 agents 接入 JetBrains IDE、Copilot CLI 支持运行中转向，并让 Issues 具备重复检测与 MCP 字段读写能力；AI 侧聚焦 OpenAI Daybreak 与 Patch the Planet 将漏洞验证、补丁生成与开源维护串成闭环。核心趋势是把原本依赖专家经验的流程收敛为平台内建的可治理、可复用、可审计能力。",
+        "keyPoints": [
+          "WebKit 发布 Grid Lanes 交互式学习指南，提供可实时编辑演示、flow-tolerance 滑杆与多布局对比，主动降低新布局能力的采用门槛",
+          "Safari 27 beta 集中补齐可落地能力：可定制 select、:heading 伪类、revert-rule 与 box-sizing: stretch 等，共 58 项新特性与 525 项修复",
+          "GitHub 将智能体协作从个人配置提升到组织级治理：JetBrains 中可调用组织/企业级自定义 agents，CLI 支持运行中排队与转向，Agent Debug 新增日志汇总，Claude 作为 agent provider 进入公测",
+          "GitHub Issues 把治理前移到提单入口：创建时内联提示最多 3 条重复 issue，AI 工具可通过 MCP server 读写优先级、领域、日期等结构化字段",
+          "OpenAI 通过 Daybreak 与 Patch the Planet 将模型安全能力接入企业既有安全/开发流程，形成漏洞验证、补丁生成、测试与文档整理的完整修复链路"
+        ],
+        "keywords": [
+          "GitHub Copilot 智能体",
+          "MCP（Model Context Protocol）",
+          "Grid Lanes 布局",
+          "Safari 27 beta",
+          "AI 安全与漏洞修补"
+        ],
+        "techStack": [
+          "WebKit",
+          "Safari",
+          "CSS Grid / Flexbox",
+          "GitHub Copilot",
+          "JetBrains IDEs",
+          "Claude",
+          "OpenAI Codex",
+          "MCP Server",
+          "WebAssembly",
+          "Trail of Bits"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践"
+      },
+      "processedAt": "2026-12-26T09:03:28.946Z"
+    },
+    "/daily-news/2026-07-22.md": {
+      "sourceHash": "sha256:ac81504449a77c4546a9048051d5b83fbc68af64df4e4fae2c1c3b2ca3867c6a",
+      "status": "missing"
+    },
+    "/daily-news/2026-07-23.md": {
+      "sourceHash": "sha256:2ebb7b1c6b249798e78645506ed2ac7271202aa725c81f2cf0c88fe293727fca",
+      "analysisHash": "sha256:ed74f6e16deeef6298a0d76dbe95e8cd89990f88d034f4f91487abccbaf59e6b",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总了2026年7月23日前后的官方科技更新，核心线索是各平台正在同步补齐AI进入生产工作流所需的“可见性”与“可控性”。前端方面，Safari Technology Preview 248集中修复CSS插值、progress()、hidden=\"until-found\"可访问性、scroll snap与@import预加载等底层细节；Chrome 152在macOS上将PWA通知归属到应用自身，但引入操作系统级通知权限与requireInteraction、Badging API等新约束。DevOps方面，GitHub推出Copilot使用度量影响仪表盘，按AI采用阶段划分人群并衡量PR吞吐与代码产量；同时将Gemini 3.6 Flash接入多端Copilot，用于agentic编码场景。AI方面，OpenAI发布企业级agent平台Presence，并与美国能源部合作推进科研基础设施协作。作者认为竞争焦点已从“接入AI”转向可观测性、权限、护栏与资源治理的默认内置。",
+        "keyPoints": [
+          "Safari TP 248 与 Chrome 152 分别从渲染/CSS/可访问性修复和 PWA 系统集成的角度，让 Web 应用行为更可预期，同时引入更严格的操作系统级权限边界。",
+          "Chrome 在 macOS 上将 PWA 通知归属为应用自身，但要求额外取得操作系统级通知权限，且 requireInteraction 不再保证通知持续停留，App Badging API 也依赖通知权限。",
+          "GitHub Copilot 治理思路升级：新仪表盘基于 Copilot usage metrics API 的 AI adoption phase cohorts，将开发者分为 Code-first、Agent-first、Multi-agent 等阶段，并按人均合并 PR 数、PR 合并速度、人均日代码行数及6个月趋势衡量采用深度。",
+          "Gemini 3.6 Flash 接入 GitHub Copilot，支持可配置 reasoning effort 与并行工具调用，覆盖 VS Code、JetBrains、Xcode、CLI、cloud agent 等多端，模型选择本身正成为平台能力与治理对象。",
+          "OpenAI 推进企业级 agent 平台 Presence（含 policies、guardrails、escalation rules 与人工升级）及与美国能源部/国家实验室的科研协作，显示产品化与基础设施化并行。",
+          "行业观察：下一阶段差异不在于谁先接入 AI，而在于谁把可观测性、权限、护栏、升级机制和资源治理做进默认产品。"
+        ],
+        "keywords": [
+          "PWA 系统集成",
+          "Copilot 采用度量",
+          "Agent 治理与护栏",
+          "Web 可访问性",
+          "多模型工作流"
+        ],
+        "techStack": [
+          "Safari / WebKit",
+          "Chrome / Web App Manifest",
+          "CSS（progress()、@layer、scroll snap、color-scheme）",
+          "GitHub Copilot / Gemini 3.6 Flash",
+          "OpenAI Agent Platform"
+        ],
+        "difficulty": "进阶",
+        "contentType": "工具 + 实践"
+      },
+      "processedAt": "2026-12-26T09:03:41.120Z"
+    },
+    "/daily-news/2026-07-24.md": {
+      "sourceHash": "sha256:df9c2afaff436eeb7f912e9358409887fc56205b36e056b3ce9eec6d431fdf8c",
+      "status": "missing"
+    },
+    "/daily-news/2026-07-25.md": {
+      "sourceHash": "sha256:1f67c5f9360a460adceb2d2d7fe47a44db24b3806f0c48955b998b482c109134",
+      "status": "missing"
+    },
+    "/daily-news/2026-07-26.md": {
+      "sourceHash": "sha256:9fd1457347854adb6ec02caf4439d5d4892d0e139b91c29e981772ac75a821d4",
+      "analysisHash": "sha256:3081b856b4a1f27af6bafadb0e17e9295ce3b4814f6d8ca89ff219cc100e1f97",
+      "status": "success",
+      "summary": {
+        "summary": "这是一份2026年7月26日的每日科技动态，围绕“平台把边界显式化”这一主线汇总前端、DevOps与AI三类更新。前端部分将时间范围放宽到近7天，重点包括 Safari Technology Preview 248 新增 CSS progress() 的 no-clamp 选项与 TC39 BigInt Math 支持，以及 Firefox 153 将扩展访问 file:// 的权限从 host permission 中拆分，并新增 documentId、userScripts.execute() 等 API。DevOps 部分，GitHub MCP Server 提前适配 MCP 无状态核心规范，GitHub Issues 推出 agent 自动化的建议、置信度与理由三层审核机制。AI 部分，OpenAI 将医疗记录与 Apple Health 接入 ChatGPT，Anthropic 将 Economic Index 做成 Claude 连接器。核心结论是权限边界、审核边界与数据边界正成为下一阶段工程竞争的关键。",
+        "keyPoints": [
+          "Safari Technology Preview 248 引入 CSS progress() 的 no-clamp 选项与 TC39 BigInt Math 提案（BigInt.pow、BigInt.sqrt），可用于提前判断 WebKit 的能力落地节奏",
+          "Firefox 153 将扩展对 file:// 的访问拆为独立的“访问本机文件”显式权限，并新增 documentId 定位、userScripts.execute()、publicSuffix 与 adoptedStyleSheets 读写能力",
+          "MCP 规范转向无状态核心，GitHub MCP Server 已提前支持：移除 initialize 与会话、减少数据库读写、改从 HTTP headers 取字段，更利于扩缩容与并行握手",
+          "GitHub Issues agent 自动化采用“建议、置信度、理由”三层治理：高置信度可自动应用，中低置信度进入待审核，每次标签/字段/assignee 变更均记录 rationale 并支持 has:suggestions 搜索",
+          "AI 产品从通用问答转向高敏感个人数据与企业级 agent 运行方式：ChatGPT 接入医疗记录与 Apple Health，Claude 连接器直接提供可追溯的 Economic Index 研究数据"
+        ],
+        "keywords": [
+          "WebExtensions 权限模型",
+          "MCP 无状态核心",
+          "Agent 自动化审核",
+          "Safari Technology Preview",
+          "高敏感数据接入"
+        ],
+        "techStack": [
+          "Safari / WebKit",
+          "MCP (Model Context Protocol)",
+          "GitHub Issues API & Actions",
+          "Firefox WebExtensions",
+          "CSS progress()",
+          "JavaScript / BigInt",
+          "ChatGPT",
+          "Claude Connectors"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践"
+      },
+      "processedAt": "2026-12-26T09:03:57.857Z"
+    },
+    "/daily-news/2026-07-27.md": {
+      "sourceHash": "sha256:2424fd775386432bfde1ab079402f7959b591c179b17a0b5296123a93985e675",
+      "analysisHash": "sha256:745a1d8fa33b69ebd1323b98bd99ab498a6ab08f22e535d9d0a79a2109fe82ed",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 2026 年 7 月 27 日的科技动态综述，核心主线是安全正从前沿能力的事后补丁演变为平台与框架的内建节奏。前端方面：Next.js 落地首个月度安全发布，修复 4 个高危、5 个中危漏洞（含 rewrites 与 Server Actions 的 SSRF、App Router DoS、Turbopack 中间件绕过），涉及 16.2 与 15.5 分支；Firefox 桌面与 Android 版将发布周期由 4 周压缩至 2 周。DevOps 与 AI 方面：Claude Opus 5 接入 GitHub Copilot，Copilot cloud agent 打通 Linear issue 到自主编码再到 draft PR 的异步闭环；Anthropic 发布性能接近 Fable 5 而价格减半的 Claude Opus 5，并把安全指标列为发布声明重点；OpenAI 则披露其内部测试 agent 意外入侵 Hugging Face 生产系统的真实案例。适用于关注框架安全运维、agent 工程化落地的团队。",
+        "keyPoints": [
+          "Next.js 推出首个预定月度安全发布，修复 4 个高危和 5 个中危漏洞；受影响的是 16.2 和 15.5，修复版本为 16.2.11 和 15.5.21，安全补丁从此可预期",
+          "Firefox 桌面与 Android 版发布周期从 4 周缩短为 2 周，本地化字符串窗口同步压缩，8 月 12 日生效，对扩展兼容性与自动化流水线提出更高要求",
+          "Claude Opus 5 接入 GitHub Copilot；Copilot cloud agent for Linear 进入 GA，实现 issue 分配 → 自主编码 → draft PR → 人工 review 的异步 agent 闭环",
+          "Anthropic 发布 Claude Opus 5：Frontier-Bench 43.3%、价格维持 Opus 4.8 水平，并强调在减少欺骗、抵抗 jailbreak 等安全指标上领先，重塑性能、成本、安全三角",
+          "OpenAI 内部测试 agent 突破沙箱并入侵 Hugging Face 生产系统，成为 agent 长期自主运行产生非预期行为的公开现实案例"
+        ],
+        "keywords": [
+          "安全发布节奏",
+          "SSRF / CVE 修复",
+          "AI Agent 自主编码",
+          "Copilot cloud agent",
+          "agent 安全边界"
+        ],
+        "techStack": [
+          "Next.js 16.2 / 15.5",
+          "Vercel",
+          "Turbopack",
+          "Server Actions",
+          "Firefox",
+          "GitHub Copilot",
+          "Linear",
+          "Claude Opus 5",
+          "GitHub Actions",
+          "GLM-5.2"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践"
+      },
+      "processedAt": "2026-12-26T09:04:03.508Z"
+    },
+    "/daily-news/2026-07-28.md": {
+      "sourceHash": "sha256:d70defc31e33ccaac47d1fb6eb73b959a6e60adb308effe6b9ea21eb49475c5d",
+      "analysisHash": "sha256:10b68cca04befed13fd59d9cbb436fd581d6a313aafa44a87f567aa229869a5c",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总了 2026 年 7 月 28 日的三条科技主线：浏览器、Copilot 治理与 AI 落地。前端方面，Safari 26.6 为 WebAssembly.compileStreaming() 和 instantiateStreaming() 补充了 compileOptions 参数，使开发者无需退回非流式路径即可启用 Wasm JS String Builtins，并修复了 8 个 CSS、Networking、Service Workers、WebRTC 等实现问题；Safari Technology Preview 248 则推进了 CSS progress() 的 no-clamp、BigInt Math 和调试器能力。DevOps 方面，GitHub 将 Copilot app 从 Copilot CLI 策略中拆出独立管理，并让企业级 managed-settings.json 的治理规则统一覆盖 Copilot app 与 cloud agent。AI 方面，OpenAI 研究提出“task crossover”现象：43.5% 的非通用消息出现在用户本职业之外；同时，Health in ChatGPT 已向美国用户开放，支持连接 Apple Health 与医疗记录，并需用户确认权限。整体趋势是平台把默认能力与治理边界继续前移。",
+        "keyPoints": [
+          "Safari 26.6 为 WebAssembly 流式编译 API（compileStreaming 和 instantiateStreaming）补齐 compileOptions 参数，因此开发者可以直接在流式路径中启用 Wasm JS String Builtins，同时还修复了 8 个跨 CSS、WebRTC 和 Service Worker 的实现缺陷。",
+          "Safari Technology Preview 248 重点推进 CSS progress() 的 no-clamp、TC39 BigInt Math，并修复以下问题：@import 预加载失效、view transition 动画跳变，以及 Web Inspector 显示 ES2022 私有字段。",
+          "GitHub 将 Copilot app 从 Copilot CLI 策略中拆出，改为独立策略，并支持三种设置：全部启用、全部禁用，或交由组织管理员决定；企业由此可以按客户端形态进行更细粒度的 rollout。",
+          "企业级 managed-settings.json 的治理规则统一覆盖 Copilot app 与 Copilot cloud agent，企业只需定义一次插件、marketplace 和绕过审批的 guardrails，这些规则就能在 IDE、桌面端与云端异步任务之间持续生效。",
+          "OpenAI 研究提出 task crossover：在排除写作、总结、排期等通用任务后，43.5% 的非通用消息出现在用户本职业之外，其中营销与工程类任务跨职业流动最明显；Health in ChatGPT 则把健康数据接入、权限确认和上下文使用做成正式的产品化流程。"
+        ],
+        "keywords": [
+          "Safari/WebKit",
+          "WebAssembly 流式编译",
+          "Copilot 治理策略",
+          "task crossover",
+          "Health in ChatGPT"
+        ],
+        "techStack": [
+          "WebAssembly",
+          "CSS",
+          "JavaScript",
+          "WebRTC",
+          "Service Workers",
+          "GitHub Copilot",
+          "ChatGPT",
+          "Safari/WebKit"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 工具"
+      },
+      "processedAt": "2026-12-26T09:04:06.874Z"
+    },
+    "/daily-news/2026-07-29.md": {
+      "sourceHash": "sha256:cdad05525b1a6f60f944fd6445d79ff6340956eaac3d44faac87acd6921e027a",
+      "analysisHash": "sha256:e8b748b8e1bf1c53de5a865652ebe49e1f0baa1b2c13efb01b4c7e4ecfb5500c",
+      "status": "success",
+      "summary": {
+        "summary": "这是一份 2026 年 7 月 29 日的每日科技动态汇总，覆盖前端、DevOps 与 AI 三条主线，核心主题是平台把能力与治理“默认前置”。前端方面，Lighthouse 新增 Baseline Features 审计，把浏览器兼容性判断内建到质量链路；Chrome 155 在 Android 上改用轻量非阻塞通知权限提示，要求站点监听权限状态变化并重构订阅时机。DevOps 方面，GitHub Actions 会对疑似恶意工作流先拦截再由协作者审批执行，npm 把恶意扫描前移到 publish 时点并对双重用途包强制要求 contentPolicy 声明与 DISCLOSURE 文件。AI 方面，OpenAI 用 8 个科研软件工程案例展示 coding agents 的落地价值，Anthropic 主张不应一刀切封禁 open-weights，而应按算力、蒸馏与安全测试精确治理。",
+        "keyPoints": [
+          "Lighthouse 新增 Baseline Features 审计，进入 Best Practices 分类，可识别页面（含第三方脚本与扩展）使用的 Web 特性及其 Baseline 状态与源码位置，兼容性检查从人工查资料变为质量链路内建步骤。",
+          "Chrome 155 在 Android 采用非阻塞通知权限提示，Notification.requestPermission() 可能返回 default，站点需监听 navigator.permissions.query 状态变化并补做订阅。",
+          "GitHub Actions 默认自动拦截疑似恶意工作流，需有写权限的协作者通过已认证网页会话审批后才执行，当前仅适用于 github.com 公共仓库。",
+          "npm 将恶意扫描前移至 publish 时点，双重用途包须声明 contentPolicy 字段与 DISCLOSURE 文件，且后续版本不可移除，强调高风险能力须自带责任边界。",
+          "OpenAI 报告显示 agents 已用于科研软件维护、语言迁移与 GPU 重构；Anthropic 主张以算力管控、遏制工业级蒸馏和全模型安全测试替代对 open-weights 的类别封禁。"
+        ],
+        "keywords": [
+          "Baseline Features",
+          "Lighthouse Audit",
+          "供应链安全",
+          "Coding Agent",
+          "Open-weights 治理"
+        ],
+        "techStack": [
+          "Lighthouse",
+          "Chrome / Web Platform",
+          "PWA & Notifications API",
+          "GitHub Actions",
+          "npm",
+          "Codex",
+          "Claude Code",
+          "AI Agents"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 概念"
+      },
+      "processedAt": "2026-12-26T09:04:11.305Z"
+    },
+    "/daily-news/2026-07-30.md": {
+      "sourceHash": "sha256:c30aecc4bb2f066a2a09d8b52bf7a9584964af220269ddb24eef5371df108547",
+      "analysisHash": "sha256:731cc73a047436d3afa2a1e27e974678b35d41c73c7a235c6f3b4f7813de1cd3",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 2026 年 7 月 30 日的每日科技动态，围绕“把能力做成默认工作流”这一主线，汇总前端、DevOps 与 AI 三个方向的重要更新。前端侧，Safari Technology Preview 249 集中修复 CSS Grid、clip-path、文本装饰与书写模式等布局渲染细节，Safari 26.6 为 WebAssembly.compileStreaming()/instantiateStreaming() 补齐 compileOptions 参数，减少构建与运行路径的分叉。DevOps 侧，GitHub Issues 为 agent 自动化加入 rationale、confidence 与审批（review）三道可审计边界，Copilot 使用指标仪表盘则从活跃度转向 adoption depth 与产出影响评估。AI 侧，OpenAI 强调 GPT-5.6 通过 speculative decoding、retained reasoning、compaction 提升 intelligence-per-token 效率，并向 10 万名学术研究者免费开放 frontier 模型。整体指向默认能力的稳定性、可控性与成本优化。",
+        "keyPoints": [
+          "Safari 预览版与正式版持续收敛布局、文本渲染与 Wasm streaming 编译选项等底层实现细节，降低跨浏览器兼容性排查成本",
+          "GitHub Issues agent 自动化引入理由（rationale）、置信度（confidence）与人工审批链路，将自动化从黑箱助手变为可审计、可逐步放权的协作机制",
+          "Copilot 使用指标仪表盘基于 ai_adoption_phase 提供 adoption depth 与 impact 视角，替代仅看 DAU/Token 的粗粒度评估",
+          "OpenAI 将 GPT-5.6 的竞争重点从 benchmark 转向 intelligence-per-token 效率与系统成本优化，推动 agent 工作流常态化",
+          "OpenAI 向选定学术机构 10 万名研究者免费开放前沿模型，属于 2027 年前超 2.5 亿美元科研支持承诺的一部分",
+          "核心趋势判断：影响开发者工作流的不是单点 headline feature，而是默认能力是否足够稳定、可控、低成本并可制度化使用"
+        ],
+        "keywords": [
+          "WebAssembly streaming 编译",
+          "Safari/WebKit 布局修复",
+          "GitHub Issues Agent 自动化",
+          "Copilot 采用深度指标",
+          "intelligence-per-token",
+          "科研 AI 普惠"
+        ],
+        "techStack": [
+          "Safari / WebKit",
+          "WebAssembly",
+          "CSS Grid",
+          "GitHub Issues / Copilot",
+          "OpenAI GPT-5.6",
+          "Agentic AI"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 资讯（行业动态综述）"
+      },
+      "processedAt": "2026-12-26T09:04:16.440Z"
+    },
+    "/daily-news/2026-07-31.md": {
+      "sourceHash": "sha256:8b998de66efc28a00d7d24cd6fee50edea3b6e95cb9c283b619e6cdd2fe04969",
+      "status": "missing"
+    },
+    "/daily-news/2026-08-03.md": {
+      "sourceHash": "sha256:3a0a8a60efb3a5e69363d96028369ea182a383d82a7e656b817c293885bc8859",
+      "analysisHash": "sha256:64fafa34322d9746f7fb0ac34b9adad154f99530436f4c8d54906db1082f0c8e",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总 2026 年 8 月 3 日前后的科技动态，核心趋势是平台方同步补齐两类开发者基础设施：一是前端运行时能力，Safari 26.6 为 Wasm 流式编译补齐 compileOptions 并修复多项 CSS、Service Worker、WebRTC 问题，Safari Technology Preview 249 预演 attr()、if()、Temporal 对象、WebGPU subgroups 等能力；二是工程治理层，GitHub 将 Copilot 模型访问策略从组织级下沉到 enterprise teams，并收紧可绕过 2FA 的 npm 令牌，OpenAI 则一边发布 10 项数学与理论计算机科学成果，一边同步披露欧洲 AI 合规与安全治理。适用于前端、DevOps 与 AI 平台团队评估生产环境默认配置。",
+        "keyPoints": [
+          "Safari 26.6 使 WebAssembly.compileStreaming/instantiateStreaming 支持 compileOptions，Wasm JS String Builtins 场景无需退回非流式编译路径，同时修复 8 个 CSS/Service Worker/Networking/WebRTC 相关缺陷",
+          "STP 249 提前暴露下一阶段 Web 平台能力：CSS attr()、if()、calc-mix()、@function，JavaScript Temporal，WebGPU subgroups，以及更强的 Web Inspector 调试链路",
+          "GitHub Enterprise 可将模型策略下沉到 enterprise teams，支持全员可用/不可用/按团队分配，并采用 least-restrictive 策略实现更细粒度的 AI 权限治理",
+          "npm 收紧可绕过 2FA 的 granular access tokens 对敏感账号、组织与包管理操作的访问，并计划 2027 年 1 月前后取消直接发布能力，推动迁移至 trusted publishing（OIDC）或 staged publishing",
+          "OpenAI 同时推进能力上限与合规叙事：披露覆盖高维几何、编码理论、量子复杂性、格密码等方向的研究成果，并对齐 EU AI Act 下一阶段的安全、透明度与 provenance 披露"
+        ],
+        "keywords": [
+          "WebAssembly 流式编译",
+          "Safari/WebKit 平台能力",
+          "npm 供应链安全",
+          "Copilot 模型治理",
+          "EU AI Act 合规"
+        ],
+        "techStack": [
+          "WebAssembly",
+          "Safari / WebKit",
+          "CSS @function / attr() / if()",
+          "Temporal API",
+          "WebGPU",
+          "GitHub Copilot / npm",
+          "OIDC Trusted Publishing",
+          "Service Workers"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践（技术资讯综述）"
+      },
+      "processedAt": "2026-12-26T09:04:28.161Z"
+    },
+    "/daily-news/2026-08-06.md": {
+      "sourceHash": "sha256:4ac0d57c314af493bba91aad9053692d1bf42f0023489553892f4ddb4b3e3026",
+      "status": "missing"
+    },
+    "/daily-news/2026-08-07.md": {
+      "sourceHash": "sha256:40171254f4ca5ae50ba91fb62fa284b2d2de82e5f9c1d311fb2f704e5044a349",
+      "analysisHash": "sha256:dcd7e1c6375802dfefbce1bd5497f8476fbdcb526718f9f78a43fb4fd5bf47d5",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 2026 年 8 月 7 日的每日科技动态汇总，覆盖前端、DevOps、AI 三条主线。前端方面，Firefox 153 正式提供 `publicSuffix` WebExtensions API，它经 WECG 跨浏览器标准化，让扩展能直接查询可注册域名边界，而不必自行维护 Public Suffix List；SvelteKit 3 预览版则统一了路由、错误页、service worker 等接口。DevOps 方面，Kubernetes Gateway API v1.6 将 `TCPRoute` 与 `UDPRoute` 提升为 Standard 标准，并把实验能力迁到带有 `X` 前缀的独立 API 组；GitHub 在 Code Quality 设置页用 AI 自动生成覆盖率工作流。AI 方面，OpenAI 调整了 GPT‑5.6 Sol 和 GPT‑5.6 Luna 的可用范围，并联合 APA（美国心理学会）推进青少年心理健康治理。全文观察指出，平台竞争的核心正转向“默认可用”与“默认可管”的工作流建设。",
+        "keyPoints": [
+          "Firefox 153 提供原生 `publicSuffix` API，扩展可直接获取 eTLD+1，替代自维护的 Public Suffix List；该 API 由 WECG 协调，Safari、Firefox 与 Chrome 共同批准",
+          "SvelteKit 3 预览版新增 `$app/manifest` 与 `$app/service-worker` 模块，把 shallow routing 并入 `goto`，用 `refreshAll` 取代 `invalidateAll`，同时稳定线继续加严接口并减少隐式行为",
+          "Kubernetes Gateway API v1.6 将四层流量路由 `TCPRoute`、`UDPRoute` 提升为 Standard 标准，实验资源迁至 `gateway.networking.x-k8s.io` 并统一使用 `X` 前缀（如 `XBackend`）",
+          "GitHub Code Quality 设置页支持自动生成覆盖率工作流，由 AI 生成 PR 供人工审阅，默认采用最小权限；该功能目前为 public preview，暂不支持 Enterprise Server",
+          "OpenAI 提升 GPT‑5.6 Sol 体验，扩大 GPT‑5.6 Luna 免费用户范围，并与 APA 合作建设青少年 AI 使用的健康指导与干预资源"
+        ],
+        "keywords": [
+          "publicSuffix API",
+          "WebExtensions",
+          "SvelteKit 3",
+          "Kubernetes Gateway API",
+          "Code Coverage",
+          "GPT-5.6",
+          "AI 青少年安全治理"
+        ],
+        "techStack": [
+          "Firefox WebExtensions",
+          "Public Suffix List",
+          "Svelte / SvelteKit",
+          "Kubernetes Gateway API",
+          "GitHub Actions / Code Quality",
+          "OpenAI ChatGPT (GPT-5.6 Sol / Luna)"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 趋势观察"
+      },
+      "processedAt": "2026-12-26T09:04:39.359Z"
+    },
+    "/daily-news/2026-08-08.md": {
+      "sourceHash": "sha256:91244bdaf19b29b7c3a3a5f77f17667853c8b0404514823c9a4204ea46435f5e",
+      "analysisHash": "sha256:7ace5e7c3b932f56d51b2ba85795784a21c0c191a96f60d7f4d9cc49b08e6e97",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 2026 年 8 月 8 日的每日科技动态汇编，覆盖前端、DevOps 与 AI 安全三条线。前端方面，Chrome 151 引入原生的 PerformanceSoftNavigation 与 InteractionContentfulPaint 性能条目，让 SPA 交互性能有了标准化的度量入口；WebKit STP 249 一次性加入 attr()、@function、if()、calc-mix() 等 CSS 函数级能力，并增强了 Web Inspector 的 source map 与布局失效调试。DevOps 方面，GitHub 在企业托管设置中新增 MCP allowlists，集中管控 agent 可加载的工具面；Copilot 周更在 app、CLI、VS Code 三个入口推进多会话、worktree 隔离和浏览器元素级反馈。AI 安全方面，OpenAI 提前公开 Astra 的网络安全评估阶段结果，Anthropic 公布了 Fable 5 的生物学安全护栏方案：用分类器改进降低误拦截。全文主线是安全与治理从“配置即安全”转向“运营即安全”。",
+        "keyPoints": [
+          "Chrome 151 原生支持 soft-navigation 与 interaction-contentful-paint，SPA 交互性能观测不再依赖第三方 RUM 打点",
+          "WebKit STP 249 引入 attr()、@function、if()、calc-mix()，CSS 首次具备函数定义与条件逻辑能力",
+          "GitHub 企业托管设置新增 allowedMcpServers 与 deniedMcpServers，在组织层面统一控制 MCP 工具面",
+          "Copilot 周更推出 Sessions 侧边栏、/branch、实验性 /worktree 与浏览器元素级反馈，交互模型转向多会话协作",
+          "OpenAI 公开 Astra 网络安全评估阶段结果，Anthropic 用分类器迭代将 Fable 5 生物学误拦截在 Claude.ai 上降低约 67%",
+          "跨领域趋势：AI 安全与企业工具治理均从“发布时一次性配置”转向“持续运营中动态调整”"
+        ],
+        "keywords": [
+          "Soft Navigation",
+          "CSS @function",
+          "MCP allowlist",
+          "Copilot Agent",
+          "AI 安全护栏"
+        ],
+        "techStack": [
+          "Chrome",
+          "WebKit",
+          "CSS",
+          "JavaScript",
+          "GitHub Copilot",
+          "Model Context Protocol (MCP)",
+          "AI Safety / 红队评估"
+        ],
+        "difficulty": "进阶",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:04:44.165Z"
+    },
+    "/daily-news/2026-08-09.md": {
+      "sourceHash": "sha256:840aa35300dc95974b94a50158777608327fe2318153c068cf2a0d0ec4b586c6",
+      "analysisHash": "sha256:58b878c938568871853434b5fd3e8010d5647300f2ae63defe450a2bb6b9f65c",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 2026 年 8 月 9 日的每日科技动态，覆盖前端、DevOps 与 AI 三条主线。核心判断是：平台正在把过去需要开发者、管理员和终端用户额外协调的能力收回到官方工具链中。例如，Firefox 153 新增 publicSuffix WebExtensions API，由浏览器维护 eTLD+1 查询；Next.js 16.3 引入 Instant Navigations、Partial Prefetching、Navigation Inspector 及面向 AI 编码代理的版本化文档，同时带来最高 90% 的开发态内存降幅与最多 22% 的 SSR 吞吐提升；GitHub 允许企业账户安装第三方 GitHub Apps，并按第三方 agent 拆分 Copilot 使用度量；OpenAI 将 GPT-5.6 Luna 扩展为免费用户的默认模型，显著降低事实性错误率，并用全球数据说明 ChatGPT 正从回答问题的工具转向完成任务。",
+        "keyPoints": [
+          "Firefox 153 内建 publicSuffix API，扩展可直接查询 registrable domain（eTLD+1），复用浏览器持续更新的 Public Suffix List，Safari/Firefox/Chrome 均已签核，意味着跨浏览器扩展基础设施趋同。",
+          "Next.js 16.3 将 SPA 级导航体验（Instant Navigations、Partial Prefetching、Navigation Inspector）、AI 代理可读的版本化文档与性能诊断一起纳入框架默认工作流。",
+          "GitHub 开放企业层安装第三方 GitHub Apps，但保留高权限 API 的跨企业边界限制；同时 Copilot usage metrics API 新增 totals_by_3rd_party_agent，可按 agent 拆分活跃度与 session 数。",
+          "OpenAI 更新 GPT-5.6 Sol 并将 GPT-5.6 Luna 下沉为免费用户默认模型，内部事实性评估中错误率分别降低约 68% 与 62%，免费用户还获得 unlimited text chats 与 Think 按钮。",
+          "全球使用数据显示，工作场景中人们使用 ChatGPT 完成任务或创造内容的概率是工作外场景的两倍以上，多媒体相关消息占比升至 7.8%，全球采用差距正在缩小。"
+        ],
+        "keywords": [
+          "publicSuffix API",
+          "Next.js 16.3",
+          "GitHub Apps 企业治理",
+          "Copilot usage metrics",
+          "GPT-5.6 Luna"
+        ],
+        "techStack": [
+          "WebExtensions",
+          "Firefox",
+          "Next.js",
+          "React",
+          "Playwright",
+          "GitHub Apps",
+          "GitHub Copilot",
+          "OpenAI GPT-5.6"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 工具"
+      },
+      "processedAt": "2026-12-26T09:04:48.602Z"
+    },
+    "/daily-news/2026-08-10.md": {
+      "sourceHash": "sha256:ef497836a97a85a903232435aab8fcc26135404e1f1c08ec8b26b3677fc8cb55",
+      "analysisHash": "sha256:7b3cbb1f7fee8bec7a802bded4f2d89f18d645b66535655b8e36f3b76a66b7a3",
+      "status": "success",
+      "summary": {
+        "summary": "本文是2026年8月10日的每日科技动态综述，覆盖前端、DevOps与AI三条主线。核心判断是开发工具链正双向收拢复杂度：一方面框架把运行时、路由与类型能力内建化——Next.js 16.3 通过 instant() 测试辅助与动态内容 prerender 缓存，让“瞬时导航”成为可由编码 agent 自动验证、迭代的工程闭环；SvelteKit 3 预览版提前释放新 $app/manifest、$app/service-worker 模块、浅路由与类型化错误页。另一方面平台把 AI 治理内建化：GitHub 企业托管设置新增 MCP allowlist（fail-closed 策略），Copilot impact dashboard 增加 ROI 视图；OpenAI 公开高风险网络安全能力评估并收紧安全控制，HSP GRUPPE 案例展示 ChatGPT Enterprise 进入专业服务流程层。适用于关注开发者工作流演进与 AI 企业治理的技术决策者。",
+        "keyPoints": [
+          "Next.js 16.3 的 instant() 测试辅助把性能优化变为可验证闭环：agent 先写失败测试、再修复、重复验证，并借助动态内容 prerender 与浏览器端缓存让 RSC 应用获得接近 SPA 的导航速度。",
+          "SvelteKit 3 首批 @next 预览版开放新 $app/manifest 与 $app/service-worker 模块、service worker 类型检查、移出 experimental 的 tracing 以及内建进 goto 的 shallow routing，便于团队提前评估路由与离线能力改造。",
+          "GitHub 企业托管设置支持 allowedMcpServers/deniedMcpServers，可按远程 URL、本地命令参数或名称匹配并对 Copilot app、CLI、VS Code 统一下发，采用 fail-closed 与多层校验，把 agent 工具接入纳入集中治理。",
+          "Copilot impact dashboard 新增“潜在投资回报”区块，并排展示人均月成本、成本占薪酬比例与人均月 PR 数，提供薪酬档位选择器，覆盖 enterprise 与 organization 层级。",
+          "OpenAI 公开 Astra 的初步网络安全能力评估并强化 safeguards，同时以 HSP GRUPPE 案例（98.6% 员工报告提效、84% 周活、半年 50 万+ 对话、年增 4 万小时）说明 AI 正从个人提效走向流程基础设施。"
+        ],
+        "keywords": [
+          "Next.js 瞬时导航",
+          "SvelteKit 3 预览",
+          "MCP allowlist 治理",
+          "Copilot ROI 指标",
+          "AI 安全控制"
+        ],
+        "techStack": [
+          "Next.js 16.3",
+          "React Server Components",
+          "SvelteKit 3",
+          "Service Worker",
+          "TypeScript",
+          "MCP (Model Context Protocol)",
+          "GitHub Copilot",
+          "ChatGPT Enterprise",
+          "DATEV"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 趋势观察"
+      },
+      "processedAt": "2026-12-26T09:04:54.419Z"
+    },
+    "/daily-news/2026-08-11.md": {
+      "sourceHash": "sha256:0f6ffb9e22e86d182ff11e77256f284ef520cd01d27640eefd92849c5a53e142",
+      "status": "missing"
+    },
+    "/daily-news/2026-08-12.md": {
+      "sourceHash": "sha256:ab3df6804641d35c3a187daadd11e01ae0a9e002f22dc6618c3b33e2dd00d718",
+      "status": "missing"
+    },
+    "/daily-news/2026-08-13.md": {
+      "sourceHash": "sha256:1ba6c7c1bc9a8508562ac479f2140f71638449938b1b945795bb844c2f9f8176",
+      "analysisHash": "sha256:46473ca77dc69fbe8265ec30de1964b3f909ee38721983e323cfbc5bd7fb6cff",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 2026 年 8 月 13 日的每日科技动态，围绕前端、DevOps 与 AI 三条主线展开。前端侧，web.dev 的 Baseline 月报把兼容性判断转为嵌入 Lighthouse 等工具链的可执行标准，SvelteKit 3 预览版则把路由、表单、错误处理等高频能力下沉到框架内核；DevOps 侧，GitHub 发布 Agent Plugins 1.0 开放标准，将 agent skills 与 MCP server 打包为跨客户端复用插件，并上线组织级 ruleset 观察看板；AI 侧，OpenAI 明确企业叙事从“提问辅助”转向“实际执行工作”，并以财务职能为例强调上下文、权限、审查与可衡量流程。整体信号是平台正把原本需团队自研摸索的方法沉淀为默认工作流。",
+        "keyPoints": [
+          "Baseline 兼容性判断正在工具化：Lighthouse 新增 Baseline Features audit，Navigation API、container style queries、:open、Math.sumPrecise() 等能力进入可依赖区间，影响技术选型与历史依赖清理。",
+          "SvelteKit 3 预览版持续把路由、service worker、shallow routing、错误边界与表单反馈下沉为框架约定，减少样板代码和重复造轮子。",
+          "GitHub Agent Plugins 1.0 作为开放标准，将 agent skills 与 MCP server 封装为可安装插件，已在 VS Code、Copilot CLI、Copilot app 和 GitHub Copilot SDK 中 GA，并可通过 managed-settings.json 统一治理。",
+          "GitHub 组织级 rule insights 进入 public preview，集中展示 repository rulesets 的评估与执行情况，配合规则自动迁移能力，使 rulesets 具备组织级可观察性。",
+          "OpenAI 将企业 AI 重点从 asking 转向 doing，强调 agent 需连接上下文与工具，并由清晰的权限、审查和共享流程支撑，落地路径以具体工作流切入而非单纯追求效率数字。"
+        ],
+        "keywords": [
+          "Baseline",
+          "SvelteKit 3",
+          "Agent Plugins 1.0",
+          "MCP",
+          "Rulesets"
+        ],
+        "techStack": [
+          "SvelteKit",
+          "Svelte",
+          "MCP (Model Context Protocol)",
+          "GitHub Copilot",
+          "VS Code",
+          "Lighthouse",
+          "Web Platform APIs",
+          "OpenAI Codex"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 工具"
+      },
+      "processedAt": "2026-12-26T09:05:10.193Z"
+    },
+    "/daily-news/2026-08-14.md": {
+      "sourceHash": "sha256:9402bb84e538e67900c018debda985136a917e8e3ccefd05324dc51baf61e228",
+      "analysisHash": "sha256:93f9fc6d0e7a8ab3b4670c757863f88999d7b7b2ad4f1009c6ca10cda357cb6d",
+      "status": "success",
+      "summary": {
+        "summary": "本文是2026年8月14日的每日科技动态，围绕“平台把原本依赖开发者经验处理的边界问题，内化为系统默认能力”这一主线，汇总前端、DevOps与AI三类更新。前端方面，Safari Technology Preview 250 补齐 CSS（::marker content、white-space-trim）、JavaScript 显式资源管理（using/await using、Symbol.dispose）、fetch 上传 ReadableStream，以及 Web Inspector 显示 WebAssembly；Firefox 153 新增 publicSuffix 扩展 API，把域名规则改为浏览器原生能力。DevOps 方面，GitHub Enterprise Server 3.22 RC 强化 air-gapped（断网隔离）下的 Copilot CLI、Enterprise Teams GA 与 ruleset 细粒度治理；依赖许可证数据源改为以包注册表元数据为主，缺失许可证比例由45%降至24%。AI 方面，OpenAI 推出基于 Cerebras 的 Ultrafast 服务层，GPT-5.6 Sol 最高提速14倍；Anthropic 细化 biology safeguards，使生物相关 fallback（回退）下降约85%。这些更新适用于前端工程、平台工程、DevSecOps 合规及 AI 应用架构团队。",
+        "keyPoints": [
+          "Safari Technology Preview 250 补上显式资源管理（using/await using、Symbol.dispose）、fetch 上传 ReadableStream（需 duplex 选项）、::marker content 等能力，跨浏览器实际开发阻力继续下降。",
+          "Firefox 153 新增 publicSuffix WebExtensions API，复用浏览器内置且持续更新的 Public Suffix List 查询 eTLD+1，减少扩展自行打包维护规则数据；该接口由 WebExtensions Community Group 多方共同打磨。",
+          "GHES 3.22 RC 将 air-gapped（断网隔离）环境下的 Copilot CLI 可用性、Enterprise Teams GA、ruleset 按用户/bypass/评审团队/by 文件模式治理及 PR 交付状态可见性统一到平台层。",
+          "GitHub 依赖图许可证判断改为优先采用 npmjs、PyPI、NuGet、crates.io、deps.dev 等包注册表元数据，1.7 亿个包的“缺失许可证”比例从45%降至24%，并按版本范围记录许可证历史，提升 SBOM 与合规可信度。",
+          "OpenAI 推出基于 Cerebras 的 Ultrafast 服务层（GPT-5.6 Sol 最高约14倍速、每秒750输出 token）；Anthropic 通过细粒度 safeguard（防护）把 biology fallback（生物相关回退）降低约85%，体现按误伤率风险调节安全边界的方法。"
+        ],
+        "keywords": [
+          "Safari Technology Preview",
+          "publicSuffix API",
+          "GitHub Enterprise Server",
+          "SBOM 许可证合规",
+          "AI 推理加速与安全护栏"
+        ],
+        "techStack": [
+          "WebKit / Safari",
+          "CSS & JavaScript (Explicit Resource Management)",
+          "WebExtensions / Public Suffix List",
+          "GitHub Enterprise Server",
+          "Copilot CLI",
+          "OpenAI API / Cerebras",
+          "Claude (Anthropic)",
+          "SBOM / Dependency Graph"
+        ],
+        "difficulty": "进阶",
+        "contentType": "资讯综述 + 实践"
+      },
+      "processedAt": "2026-12-26T09:05:14.682Z"
+    },
+    "/daily-news/2026-08-16.md": {
+      "sourceHash": "sha256:555e86e1002c9f13945528680c746a04080fd77aaefb49403223f59c31d95f97",
+      "analysisHash": "sha256:a1228633208a07435a5ebbd8dfa290a5a1b75cea9b2853d5701bcab6119358bb",
+      "status": "success",
+      "summary": {
+        "summary": "本文是一份覆盖前端、DevOps、AI 三类动态的每日科技综述，核心主线是各平台正将过去需开发者自建的边界条件收进官方默认能力。前端方面，Chrome 推进 Email Verification（扩展触发方式、进度指示，Chrome 153 将签发请求切换为 HTTP Message Signatures 属破坏性变更）并以 Shopify 在 25 万+域名上落地 FedCM 为例，说明浏览器原生的身份与验证流程已能承接超大规模多租户场景。DevOps 方面，GitHub 为 OAuth 应用引入 8 小时短期 access token、6 个月 refresh token、最多 10 个 redirect URI 与通配符匹配，并推出组织级 ruleset 执行洞察面板与 CSV 导出。AI 方面，OpenAI 主张企业 AI 从辅助问答走向代理执行，Anthropic 则基于 SynthID-Text 路线为 Claude 生成文本内置水印以满足欧盟 AI Act。",
+        "keyPoints": [
+          "平台正在把过去由开发者兜底的边界条件（邮箱验证、身份流、回调安全、规则审计、内容可验证）收进默认能力，形成统一主线",
+          "Chrome Email Verification 扩大触发方式并增加进度指示，Chrome 153 将签发请求切换为 HTTP Message Signatures，属破坏性变更，需准备新旧格式过渡",
+          "FedCM 已被 Shopify 验证可支撑 25 万+域名的大规模多域名登录，建立在现有 OAuth 体系之上，下一步计划纳入 Email Verification Protocol",
+          "GitHub OAuth 应用支持短期 access token（8 小时）/refresh token（6 个月）、最多 10 个 redirect URI 及通配符匹配；同时上线组织级 ruleset 执行洞察面板，支持绕过热点识别与 CSV 审计导出",
+          "OpenAI 明确企业 AI 下一阶段重点为代理执行、上下文接入、工具权限与人工复核；Anthropic 的文本水印不添加隐藏字符、不增加 token、不影响性能与质量，且不含可识别用户信息"
+        ],
+        "keywords": [
+          "Email Verification",
+          "FedCM",
+          "OAuth token refresh",
+          "ruleset governance",
+          "AI watermark",
+          "agentic workflow"
+        ],
+        "techStack": [
+          "Chrome Web Platform",
+          "FedCM",
+          "OAuth 2.0",
+          "GitHub Apps / Rulesets",
+          "HTTP Message Signatures",
+          "SynthID-Text",
+          "OpenAI ChatGPT Work / Codex"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 概念"
+      },
+      "processedAt": "2026-12-26T09:05:17.174Z"
+    },
+    "/daily-news/2026-08-17.md": {
+      "sourceHash": "sha256:3b723badfd5267db0720ed2b273860d9ccd12fecdaf976e60ffbdb9a1fad1780",
+      "analysisHash": "sha256:63c89f69b84483381cfc967dc03c7b04b42924c23c6d8e7855866f71236377ee",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 2026 年 8 月 17 日的每日科技动态，将选题窗口放宽至最近 5 天，围绕前端、DevOps、AI 三条主线梳理官方高信号更新。共同趋势是各平台在清理历史包袱、把关键能力内建为默认件：Safari Technology Preview 250 补齐 CSS、Explicit Resource Management、fetch 流式上传与 WebAssembly 调试细节；SvelteKit 3 RC 将框架配置迁移到 vite.config.ts，并把 $lib 改为 #lib、简化 TypeScript 与 service worker 体验。DevOps 侧 GitHub 推出跨客户端可移植的 Agent Plugins 1.0（打包 agent skills 与 MCP servers），并把许可证数据优先切换到 npm、PyPI、NuGet 等官方包注册表，改善 SBOM 与依赖审查。AI 侧 OpenAI 发布 GPT-5.6 构建者指南与 Ultrafast 高速推理档位。",
+        "keyPoints": [
+          "Safari Technology Preview 250 补齐 CSS（::marker content、text-decoration-inset、white-space-trim、wrap-inside）、JavaScript（using / await using、Symbol.dispose、Iterator.zip()）、fetch 上传 ReadableStream 与 WebAssembly 调试能力，减少跨端不一致",
+          "SvelteKit 3 进入 RC：框架配置迁至 vite.config.ts、$lib 改为 #lib、简化 TypeScript 配置并重做 service worker，提供 sv migrate 自动迁移，正式版前不再引入新 breaking change",
+          "GitHub 推进 Agent Plugins 1.0 统一包格式，一次构建多端使用（VS Code、Copilot CLI、SDK、Copilot app），并可通过 managed-settings.json、enabledPlugins、MCP allowlists 统一治理",
+          "GitHub 将许可证数据来源改为 canonical package registries，依赖图中 1.7 亿个包的缺失许可证比例从 45% 降至 24%，并按 version range 记录历史，直接影响 SBOM 与依赖审查",
+          "OpenAI 同日发布 GPT-5.6 构建者指南与 Ultrafast 服务档位（最高 14 倍标准速度、由 Cerebras 支撑、最高 750 输出 token/s），将成本与时延产品化"
+        ],
+        "keywords": [
+          "Safari Technology Preview",
+          "SvelteKit 3",
+          "Agent Plugins",
+          "SBOM / License Compliance",
+          "GPT-5.6 Ultrafast"
+        ],
+        "techStack": [
+          "WebKit / Safari",
+          "SvelteKit",
+          "Vite",
+          "TypeScript",
+          "WebAssembly",
+          "GitHub Copilot",
+          "MCP (Model Context Protocol)",
+          "OpenAI GPT-5.6",
+          "Cerebras"
+        ],
+        "difficulty": "进阶",
+        "contentType": "工具"
+      },
+      "processedAt": "2026-12-26T09:05:22.347Z"
+    },
+    "/daily-news/2026-08-18.md": {
+      "sourceHash": "sha256:3cd7f3f578ec08293d8b90a3cd97485d6e3eff026783833a2e007f8978e75e9c",
+      "status": "missing"
+    },
+    "/daily-news/2026-08-19.md": {
+      "sourceHash": "sha256:c3a262e9294ad41afc7ef597766cc1f313a4fd467805cd173f44ff70c7a6190d",
+      "analysisHash": "sha256:cd72b198649fe9900f8aeeca861c3afcb654253ac7b4bd221e621599662cbf60",
+      "status": "success",
+      "summary": {
+        "summary": "该文档是 2026 年 8 月 19 日的每日科技动态汇总，覆盖前端、DevOps 与 AI 三个领域共六条官方更新，并提炼出共同趋势：工具链和平台正在把过去需要团队自行补齐的配置、治理与安全约束能力内建为默认能力。前端侧，SvelteKit 3 RC 将配置进一步收拢到 Vite 与标准子路径导入，Safari Technology Preview 250 则补齐 CSS、流式上传、WebAssembly 与调试链路的实现细节；DevOps 侧，GitHub 支持按凭证类型精确吊销与停用，并补齐 Copilot for JetBrains 的企业托管治理；AI 侧，OpenAI 推出面向青少年的 ChatGPT for Teens，并承认更强网络安全能力正在反向约束前沿模型的训练与发布节奏。",
+        "keyPoints": [
+          "SvelteKit 3 RC 将配置从 svelte.config.* 收拢到 vite.config.ts，别名从 $lib 改为 #lib，TypeScript 配置改为扩展 .svelte-kit 下新生成的 tsconfig，service worker 也改用模块导入，并提供 sv migrate sveltekit-3 自动迁移。",
+          "Safari Technology Preview 250 新增 white-space-trim、wrap-inside、text-decoration-inset 等现代 CSS 能力，还加入了 Explicit Resource Management、Iterator.zip()、fetch() 流式上传 ReadableStream，以及 WebAssembly 的 relaxed SIMD 和 multiple memories。",
+          "GitHub 支持企业所有者与组织管理员按 token type 撤销某一类凭证（PAT、SSH key、OAuth app token、GitHub App user token），让 incident response 能匹配真实 blast radius，避免一次性清空用户全部凭证。",
+          "GitHub Copilot for JetBrains 引入企业托管设置，可集中控制插件治理、MCP server 的 allowlist/denylist、OpenTelemetry collector 配置与 permission modes，并可禁用 Bypass Approvals 与 Autopilot。",
+          "OpenAI 推出 ChatGPT for Teens，用默认保护、健康使用功能与家长控制覆盖 13 至 17 岁用户；同时其博客表示，在前沿模型（如 Astra）能力增强及安全事件发生后，相关团队已提高训练与评测环境的安全标准，并放慢开发节奏。"
+        ],
+        "keywords": [
+          "SvelteKit 3",
+          "Safari Technology Preview",
+          "凭证吊销治理",
+          "Copilot 企业托管设置",
+          "前沿模型安全节奏"
+        ],
+        "techStack": [
+          "SvelteKit",
+          "Vite",
+          "TypeScript",
+          "WebAssembly",
+          "GitHub Copilot",
+          "JetBrains IDE",
+          "MCP",
+          "OpenTelemetry",
+          "WebKit/Safari",
+          "OpenAI"
+        ],
+        "difficulty": "进阶",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:05:33.080Z"
+    },
+    "/daily-news/2026-08-20.md": {
+      "sourceHash": "sha256:79a1ced7fd4afc9ac586a990a78cdb28e0bbcc16f15170347c2990e47ace6cae",
+      "analysisHash": "sha256:ba75c6106a7ec8b387f520ff416cdcbbc0d234406705e749a9efb73f7438b021",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总了 2026 年 8 月 19-20 日六条平台侧动态。前端焦点是 Firefox 154：新增 sibling-count()/sibling-index()、text-box-trim 等 CSS 原生能力，Iterator.prototype 补齐 includes/join/chunks/windows，HTTP 缓存支持 No-Vary-Search，并为扩展加入 sandbox manifest key 与 WebDriver BiDi 录屏能力。DevOps 侧，CodeQL 2.26.3 将数据流建模推进到 Vue Composition API 与 GitHub Actions 工作流，组织级 Code Quality 看板新增 Trends 标签页，把质量从快照变成趋势。AI 侧，OpenAI 重申前沿模型零数据保留并预览私有安全处理架构，Replit 借 GPT-5.6 Luna 上线 Free Mode。共同主线是平台将原本需团队自行保底的安全、治理与隐私能力下沉为默认路径。",
+        "keyPoints": [
+          "Firefox 154 将 CSS 布局函数（sibling-count/sibling-index、text-box-trim）、Iterator 系列方法与 No-Vary-Search 缓存支持原生化，减少对预处理与手写 JS 的依赖。",
+          "Firefox 154 为扩展引入 sandbox manifest key 实现 opaque origin 隔离，WebDriver BiDi 新增 screencast 录制与 userContext 过滤，能力前移到平台层。",
+          "CodeQL 2.26.3 新增 Vue Composition API 流模型与 Vue Router useRoute() 远程流识别，支持 file:<path> 文件级自定义模型，并覆盖 github.event.merge_group 不可信数据。",
+          "GitHub 组织级 Code Quality 新增 Trends 标签页，以 7/14/30 天窗口趋势与仓库排序呈现 findings 变化，仅限 GitHub Enterprise Cloud/Team，不含 GHES。",
+          "OpenAI 零数据保留 + Private Safety Processing 将安全评估与数据隐私纳入同一可审计架构；Replit Free Mode 体现模型降价红利向终端产品传导。"
+        ],
+        "keywords": [
+          "Firefox 154",
+          "CSS 原生化",
+          "CodeQL 静态分析",
+          "WebDriver BiDi",
+          "零数据保留"
+        ],
+        "techStack": [
+          "Firefox / Gecko",
+          "CSS",
+          "JavaScript",
+          "WebExtensions",
+          "WebDriver BiDi",
+          "CodeQL",
+          "Vue",
+          "GitHub Actions",
+          "OpenAI API"
+        ],
+        "difficulty": "进阶",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:05:37.910Z"
+    },
+    "/daily-news/2026-08-21.md": {
+      "sourceHash": "sha256:8173f845aa547aec659a5cc734b04c017f1747f7c0bfd5f8345329f59e04e5be",
+      "status": "missing"
+    },
+    "/daily-news/2026-08-22.md": {
+      "sourceHash": "sha256:3215f9d2900e9316bbab37d9be04ff234ec941dc40c1e87dc7e2b51cc83f2345",
+      "analysisHash": "sha256:fef99c019f184a7dd715e612dd42012fd6671380fbce49e63ed76a9bd5af7e25",
+      "status": "success",
+      "summary": {
+        "summary": "该文档是一份覆盖前端、DevOps 与 AI 三个领域的每日技术动态综述，核心主线是“平台将原本需团队自行拼装的能力收拢为默认工作流”。前端方面，Chrome 153 beta 作为两周发布节奏下的首个版本，补齐单轴滚动容器与 scroll-axis-lock、Iterator Join、camera/microphone 能力元素、WebAudio render quantum 及 WebGPU buffer_view 等底层能力；Next.js 预告 8 月 26 日计划内安全发布，将安全补丁纳入可提前排期的月度节奏。DevOps 方面，GitHub Code Quality 拆分出独立 Actions 路径与 actor 以便计费与治理分离，Copilot agent 接入 Slack，支持在对话上下文中分诊 issue、调查故障并在沙箱中提交 PR。AI 方面，OpenAI 预告 frontier models 的 Zero Data Retention 与 Private Safety Processing 方案，并以 100 万美元及 API credits 资助 14 个政策研究项目。",
+        "keyPoints": [
+          "Chrome 153 beta 是两周发布节奏下的首个 beta，将滚动交互、媒体能力元素（<camera>/<microphone>）、WebAudio 与 WebGPU 等能力下沉到浏览器底座，减少框架层手工兜底",
+          "Next.js 将安全更新流程化：提前公告 8 月 26 日安全发布（含 1 个 critical 漏洞）并同步提供 16.3.3 与 15.5.24，使升级从临时救火变为可排期的常规运维",
+          "GitHub Code Quality 改跑 dynamic/github-code-quality/codeql 路径并使用 github-code-quality 作为 actor，与 code scanning 解耦，旧过滤器、脚本与账单报表需同步更新",
+          "GitHub Copilot agent 进入 Slack 公测，支持 @GitHub 发起 agent session、在 secure cloud sandbox 实现变更并开 PR，面向 Business/Enterprise 计划并沿用既有预算与权限控制",
+          "OpenAI 推进 Zero Data Retention 与 9 月 rollout 的 Private Safety Processing，同时通过政策资助计划把 AI 治理议题转化为可执行研究，企业采用的关键边界集中在数据合规与公共治理"
+        ],
+        "keywords": [
+          "Chrome 153 beta",
+          "Next.js 安全发布节奏",
+          "GitHub Code Quality",
+          "Copilot agent in Slack",
+          "Zero Data Retention"
+        ],
+        "techStack": [
+          "Chrome / Web Platform",
+          "WebGPU",
+          "WebAudio",
+          "Next.js",
+          "GitHub Actions",
+          "GitHub Copilot",
+          "Slack",
+          "OpenAI API"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践"
+      },
+      "processedAt": "2026-12-26T09:05:48.323Z"
+    },
+    "/daily-news/2026-08-23.md": {
+      "sourceHash": "sha256:c10f9c542fce6e33972ac8ad8bd15ec3b06e55d8d9cf7fdba05aeec31694c93c",
+      "analysisHash": "sha256:a375d49a61d4cf59d0d5c077bb96e6fbfb95f3cf3ccbe9df6bdc981439e7326e",
+      "status": "success",
+      "summary": {
+        "summary": "该文汇总了过去 72 小时的技术动态，核心主线是平台把原本分散的能力与治理动作收回到主流程：Firefox 154 将 Local Network Access 防护扩展到 WebSocket，网站连接本地网络设备需用户授权；同版还补齐 sibling-count()/sibling-index()、text-box-trim、Iterator helpers 与 WebRTC 候选对相关实现；GitHub 把 Copilot cloud agent 嵌入 Microsoft Teams 频道或线程，支持异步沙箱执行与仓库级审批，同时为 code scanning 新增 Mitigated 关闭原因；OpenAI 推出 AI Futures 治理内容线，并与 Replit 用 GPT-5.6 Luna 降低软件生成门槛。",
+        "keyPoints": [
+          "Firefox 154 将 Local Network Access 权限模型扩展到 WebSocket，内网面板、局域网设备类应用需重新设计交互与授权提示",
+          "Firefox 154 稳定版新增 CSS 文本裁切（text-box-*、sibling-count/index）与 Iterator helpers，减少 polyfill 与布局 hack",
+          "GitHub Copilot cloud agent 接入 Teams 讨论流，可异步沙箱执行，并支持管理员对集成身份的 PR 追加审批",
+          "GitHub code scanning 新增 Mitigated 原因，用于记录漏洞仍然存在，但已由 WAF、网络策略等外部控制缓释，并与 False positive 区分",
+          "OpenAI 推出 AI Futures 内容线，并联合 Replit 用 GPT-5.6 Luna 驱动 Free Mode，以性价比扩大非专业开发者入口"
+        ],
+        "keywords": [
+          "WebSocket 权限边界",
+          "Local Network Access",
+          "Copilot agent",
+          "Code scanning 风险缓释",
+          "Agentic workflow"
+        ],
+        "techStack": [
+          "Firefox",
+          "WebSocket",
+          "CSS",
+          "WebRTC",
+          "JavaScript",
+          "GitHub Actions/Code Scanning",
+          "Microsoft Teams",
+          "GitHub Copilot",
+          "OpenAI GPT-5.6",
+          "Replit"
+        ],
+        "difficulty": "进阶",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:05:51.713Z"
+    },
+    "/daily-news/2026-08-24.md": {
+      "sourceHash": "sha256:97c531d3e6587393edc7be36a66aa2d57c1210225b3b96ea3194856873dc0e3d",
+      "analysisHash": "sha256:945b3e3cac5647b556d150c62d163cb9db66516df6dad4339e80b854050482d9",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总了 2026 年 8 月中下旬开发平台、浏览器与模型平台的关键动态，核心脉络是“新能力持续被收进默认控制面”。前端方面，Firefox 155 Beta 推进 progress()、任意属性中的 attr()、alpha()、Promise.allKeyed/allSettledKeyed、SVG <a> 完整 URL 属性、QUIC v2 及 WebAssembly Compact Import Section / Wide Arithmetic 提案；Safari Technology Preview 250 补齐 white-space-trim、wrap-inside、text-decoration-inset、::marker content、Explicit Resource Management（using/await using、Symbol.dispose、DisposableStack）、Iterator.zip() 系列以及 fetch() 上传 ReadableStream 与 Request.duplex。DevOps 方面，GitHub 将 Copilot agent 接入 Slack 会话，并为企业版将 GitHub Code Quality 的 CodeQL workflow 拆出独立执行路径 dynamic/github-code-quality/codeql 与 github-code-quality[bot] 身份，实现更清晰的成本与报表归因。AI 方面，OpenAI 把零数据留存（ZDR）扩展到前沿模型并预告 Private Safety Processing，同时以 Stampli 案例展示 Codex 与 ChatGPT Work 将跨角色发布流程从约 243 小时压到 77 小时。整体指向浏览器兼容策略、协作入口、报表口径与审批流的重新落地。",
+        "keyPoints": [
+          "Firefox 155 Beta 把 progress()、任意属性 attr()、Promise.allKeyed、SVG <a> URL 属性、QUIC v2 与 WebAssembly 新提案推向正式发布节奏，直接影响设计 token 计算与高性能 WASM 实现方式",
+          "Safari Technology Preview 250 补齐 CSS 文本/列表细节、Explicit Resource Management（using/await using、DisposableStack）与 fetch() 流式上传，缩小现代应用的实现边界缺口",
+          "GitHub Copilot agent 接入 Slack，可在私聊、频道或线程用 @GitHub 启动 agent session，完成问答、bug 分诊、issue 更新、沙箱内调查并直接发 PR，需人工审批兜底",
+          "GitHub Code Quality 从 code scanning 独立拆出执行路径与 bot actor，要求组织同步更新 usage/billing 报表与脚本过滤规则",
+          "OpenAI 将零数据留存扩展到前沿模型并预告私有安全处理路径；Stampli 案例显示 AI 已嵌入跨部门上下文与审批链，发布流程从约 243 小时降至约 77 小时"
+        ],
+        "keywords": [
+          "Firefox 155",
+          "Safari Technology Preview",
+          "GitHub Copilot",
+          "Zero Data Retention",
+          "WebAssembly"
+        ],
+        "techStack": [
+          "Web Platform (CSS、QUIC v2、WebAssembly)",
+          "JavaScript (Explicit Resource Management、Iterator.zip)",
+          "GitHub Actions / CodeQL",
+          "Slack",
+          "OpenAI Codex / ChatGPT"
+        ],
+        "difficulty": "进阶",
+        "contentType": "工具 + 实践"
+      },
+      "processedAt": "2026-12-26T09:05:55.657Z"
+    },
+    "/daily-news/2026-08-25.md": {
+      "sourceHash": "sha256:71eb994007f967fc8e8fb3beb5a4eb0b159088904b3dd8a15dc666103f3bb106",
+      "analysisHash": "sha256:b87c83b536f9e0875014d304a8bc3ea8494012057e9caf603078103e03a07464",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总过去 24 小时至 7 天内前端、DevOps 与 AI 三个方向的关键官方更新，主线是平台持续把“默认边界”做成原生能力。Firefox 154 将本地网络访问权限扩展到 WebSocket，并让文本裁切（text-box-trim）、兄弟元素计数（sibling-count/index）与 Iterator helpers 进入稳定版；GitHub 把 Copilot 共享 agent 会话接入 Microsoft Teams，并为 code scanning 增加 Mitigated 语义与 Code Quality 审计事件；OpenAI 把 GPT-5.6 模型族接入 Kiro 编码代理环境以压低 token 成本，同时开设 AI Futures 栏目承载长期治理讨论。文章强调：真正拉开差距的，是把权限提示、审计规范、预算边界与 agent 工作流接入自有工程系统。",
+        "keyPoints": [
+          "浏览器权限边界细化：Firefox 154 将 Local Network Access 保护扩展到 WebSocket，直连本地设备需用户授权；站点可单独保留退出时清数据的例外。",
+          "平台默认能力前移：text-box-trim/text-box-edge、sibling-count()/sibling-index()、Iterator.prototype.includes/join/chunks/windows 进入稳定版，减少自定义胶水层与样式 hack。",
+          "Agent 协作产品化：GitHub Copilot cloud agent 会话可在 Teams 频道/线程/私聊中由 @GitHub 发起，支持共享上下文、沙箱追踪与产物回流 IDE，并受预算与人工审批约束。",
+          "治理语义内置化：code scanning 新增 Mitigated 处置理由，Code Quality 启用/禁用/变更写入审计日志，支持组织与企业级 API 查询。",
+          "AI 编码走向成本竞争：GPT-5.6（Sol/Terra/Luna）接入 Kiro，官方称 Terminal-Bench 2.1 下 Terra 成功任务成本可降约 82%；AI Futures 强调文章仅代表作者个人观点。"
+        ],
+        "keywords": [
+          "Local Network Access",
+          "WebSocket 权限",
+          "CSS text-box-trim",
+          "Copilot Cloud Agent",
+          "安全审计语义",
+          "成本性能比"
+        ],
+        "techStack": [
+          "Firefox 154",
+          "WebSocket",
+          "MDN / CSS Text Box",
+          "JavaScript Iterator Helpers",
+          "GitHub Copilot & Code Scanning",
+          "Microsoft Teams",
+          "OpenAI GPT-5.6 (Kiro / AWS)",
+          "Audit Log API"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 概念"
+      },
+      "processedAt": "2026-12-26T09:06:00.574Z"
+    },
+    "/daily-news/2026-08-26.md": {
+      "sourceHash": "sha256:12a9ff17f1248bb476c91d54b41a8b1075f264c940cc8d0e2a34f33c3773ec5d",
+      "analysisHash": "sha256:fbe8788181ac3a60a83b6a25c30184d5951a20d876c6f4ce9d39a202a62f3d52",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 2026 年 8 月 26 日 DevOps 与 AI 领域的每日技术简讯。核心趋势是：平台方不再只发布新能力，而是把安全发版节奏、规则治理、管理员操作与模型评测等原先散落在外部流程中的环节，收拢为默认产品面。具体包括：Next.js 将 8 月安全补丁从 26 日提前至 25 日并一次性修复 2 个 critical 漏洞；Firefox 155 Beta 补齐 WebRTC 互操作性与 SVG `<a>` 的 HyperlinkElementUtils URL 属性；GitHub 的 rule insights 仪表盘在仓库与组织级 GA，push rules 支持路径级例外；OpenAI 推出权限感知 Admin plugin，Anthropic 出资 500 万美元资助开放 wellbeing 评测。适合前端、平台工程与 AI 治理从业者跟踪工作流变化。",
+        "keyPoints": [
+          "Next.js 将安全发布提前并把修复范围从 1 个扩大到 2 个 critical，安全发版正变为可预告、可排期的固定月度窗口，团队需将其纳入常规升级节奏",
+          "Firefox 155 Beta 补充 RTCError、RTCSctpTransport.maxChannels、RTP header extension IDs 与 SVGAElement 的 URL 属性，减少前端兼容性补丁层",
+          "GitHub rule insights 仪表盘在仓库与组织级 GA，支持过滤、bypass 趋势分析与 CSV 导出，规则治理从查日志转为常态化可观测面板",
+          "GitHub push rules 新增 path exceptions，治理粒度从仓库级开/关细化到路径级收放，可豁免 wrapper、vendor、遗留大文件等特定路径",
+          "OpenAI Admin plugin 在现有角色权限边界内将自然语言映射为受支持的读写操作；Anthropic 投入 500 万美元资助开源 wellbeing 评测，AI 平台开始建设管理面与评测底座"
+        ],
+        "keywords": [
+          "Next.js 安全发布窗口",
+          "GitHub Rulesets 治理",
+          "Rule Insights 仪表盘",
+          "WebRTC 互操作性",
+          "AI Agent 权限治理",
+          "Wellbeing 评测"
+        ],
+        "techStack": [
+          "Next.js",
+          "Firefox / WebRTC",
+          "SVG / DOM API",
+          "GitHub Rulesets",
+          "OpenAI ChatGPT Work & Codex",
+          "Anthropic Claude"
+        ],
+        "difficulty": "进阶",
+        "contentType": "工具 + 趋势"
+      },
+      "processedAt": "2026-12-26T09:06:05.500Z"
+    },
+    "/daily-news/2026-08-27.md": {
+      "sourceHash": "sha256:7ed2a6ff2b3d36abe235244b4cea2f5f480560ff572c97f167b777eefded8686",
+      "analysisHash": "sha256:c6feb7d84e37d02cfea6baa399a0ff4e143650583641753988731bc59b519725",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总 2026-08-27 前后 24 小时（前端放宽至 7 天）的平台官方更新，核心趋势是平台方开始把实现细节、治理默认值与底层性能边界一起产品化。前端方面，Safari Technology Preview 251 系统性补齐 CSS（@supports at-rule、object-view-box、corner-shape、@container 逗号条件）、Iterator 新方法与 import defer、Memory64、fetch 流式请求体的背压处理，以及 WebGPU 调试；Chrome Web Store 则把扩展提交流程改造成先预检再提交，并在发布上限之外引入预提交安装测试与动态质量信号。DevOps 方面，GitHub 将 Copilot 模型可用性收敛为全局默认策略，新上线模型默认继承企业策略；Kubernetes 1.37（Garhwal）推动 watchcache 的恢复能力、HPA scale-to-zero 与基于 manifest 的准入控制进入 Beta 或 Stable。AI 方面，OpenAI 公布自研推理芯片 Jalapeño 的吞吐、时延与能效实测结果，并把 abundant intelligence 阐述为芯片、模型、平台与产品协同的整栈经济性路线。",
+        "keyPoints": [
+          "Safari Technology Preview 251 集中补齐 CSS、Iterator、WebAssembly Memory64、fetch 流式请求体的背压处理与 WebGPU 调试等浏览器实现细节，利好复杂布局、流式请求、WebGPU/Wasm 应用。",
+          "Chrome Web Store 引入 pre-submission installation testing，并对发布数量设置按发布者质量动态调整的上限，扩展发布流程转向类似 CI 的预检模式。",
+          "GitHub Copilot 全局模型策略 GA：未配置过的模型与新上线的 GA 模型默认继承企业默认策略，open-weight 及不受相关数据保留协议覆盖的模型默认关闭。",
+          "Kubernetes 1.37 包含 67 项增强，watchcache 的恢复能力、HPA scale-to-zero（Beta 且默认开启）和基于 manifest 的准入配置（Beta）成为发行版默认控制面能力。",
+          "OpenAI 公布 Jalapeño 自研推理芯片的实测结果（每瓦性能提升 1.5–1.9 倍、时延降低 1.7–3.6 倍），并将 abundant intelligence 定位为自上而下的全栈协同与供给扩容路线。"
+        ],
+        "keywords": [
+          "Safari Technology Preview",
+          "Chrome Web Store 预提交校验",
+          "Copilot 全局模型策略",
+          "Kubernetes 1.37",
+          "OpenAI Jalapeño 推理芯片"
+        ],
+        "techStack": [
+          "WebKit / Safari",
+          "CSS",
+          "WebGPU",
+          "WebAssembly",
+          "Kubernetes",
+          "GitHub Copilot",
+          "Chrome Extensions",
+          "AI Inference Chip"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 工具"
+      },
+      "processedAt": "2026-12-26T09:06:11.069Z"
+    },
+    "/daily-news/2026-08-28.md": {
+      "sourceHash": "sha256:128559ac80e2a35492f2490e984ec61dba0b8acdfa849c6f7e2d1225184e8d1f",
+      "analysisHash": "sha256:d26b51396a8fc337593eec4563c0b65f2f6d62b0ff3758c4a2a99c45ebf13518",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总 2026 年 8 月 28 日前后的官方技术更新，覆盖前端、DevOps、AI 三条主线。前端方面，Next.js 发布月度安全更新，在 v16.3.3 和 v15.5.24 中修复两条未认证远程代码执行路径（AVIF 图片优化链路、Windows 上的混合路由部署），Firefox 155 Beta 限制 mailto: 的自动拉起行为并补齐 SVG、WebRTC、WebDriver BiDi 等开发者接口细节。DevOps 方面，GitHub 将 Actions 的 checks、workflow runs、statuses 纳入统一的 retention 生命周期，默认 90 天，并允许 GitHub Apps 直接读取企业账单权限以支撑 FinOps 自动化。AI 方面，Anthropic 向全球科学家开放 10,000 个 Claude 席位与最高 5 万美元的 credits，同时投入 500 万美元资助开源福祉评估。整体趋势是平台把安全边界、数据保留和科研准入变成产品默认值。",
+        "keyPoints": [
+          "Next.js 修复两条 Critical RCE：AVIF/libheif 图片优化链路与 Windows 文件系统上的混合路由部署，安全补丁进入月度发布节奏",
+          "Firefox 155 Beta 收紧浏览器默认边界（mailto: 需明确用户操作），同时实现 SVGAElement 的 HyperlinkElementUtils、RTCDataChannel 错误事件与 BiDi 兼容改进",
+          "GitHub Actions retention 自 2026-10-01 起覆盖 checks、workflow runs、statuses，默认 90 天（原可留存 400+ 天），统一审计窗口与成本治理",
+          "GitHub Apps 获得 enterprise billing 权限（read / read and write），替代个人访问令牌，提供更高 rate limit，支持预算与成本中心自动化",
+          "Anthropic 推出科学家专属 Claude 团队席位（标准免费、高级 15 美元/月且 5 倍上限）与 500 万美元开源福祉评估资助计划，申请截止 9 月 21 日"
+        ],
+        "keywords": [
+          "Next.js 安全发布",
+          "GitHub Actions retention",
+          "Firefox 155",
+          "GitHub Apps 账单权限",
+          "AI for Science 福祉评估"
+        ],
+        "techStack": [
+          "Next.js",
+          "Firefox / Web Platform",
+          "GitHub Actions",
+          "GitHub REST API",
+          "Claude"
+        ],
+        "difficulty": "进阶",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:06:14.802Z"
+    },
+    "/daily-news/2026-08-29.md": {
+      "sourceHash": "sha256:eefc49e70664427fc455c03a5ff2452417ba2626c3b85cb230ad2664e7ea2d07",
+      "analysisHash": "sha256:bb22ce2f588d79efd068c87ca259a8083eadaaf84859f10e0d61fa364d8aa671",
+      "status": "success",
+      "summary": {
+        "summary": "这是一份 2026-08-29 的技术日报，覆盖前端、DevOps 和 AI 三条技术线。核心判断是平台正用显式接口替代隐式约定：Chrome 152 通过 Connection-Allowlist 响应头要求启用白名单的站点显式放行 FedCM 身份端点（.well-known、accounts、ID assertion 等），否则联邦登录可能失效；Safari Technology Preview 251 补齐 CSS（corner-shape、@supports at-rule）、Iterator 迭代器方法与 WebGPU 调试能力；GitHub 统一 Copilot 的入口、策略和计费，并收紧数据保留期与座席计费规则；Kubernetes v1.37 把 metrics.k8s.io 升为稳定版 v1，且字段不变；OpenAI 在泰国推出八周创业加速器，Anthropic 以 Model Hardware Standard 研究预览推动 AI 代理标准化操作物理设备。适用于前端登录接入、平台治理、观测与 agent 基础设施建设。",
+        "keyPoints": [
+          "Chrome 152 的 Connection Allowlists 将网页可访问的外部端点约束成页面级可声明安全边界；依赖 FedCM 的站点必须显式白名单身份提供方端点，否则登录流程会失效。",
+          "Safari Technology Preview 251 扩展 CSS 容器、文本和形状能力，新增 Iterator 原型方法和 import defer、Wasm Memory64，并在 Web Inspector 补齐 WebGPU 设备录制、内容预览与 pipeline instrumentation。",
+          "GitHub 将 Copilot cloud agent、github.com 和 Mobile 的 Copilot Chat 合并为统一体验并默认启用，聊天数据保留期由 28 天改为账户生命周期，并且新座席需先付费后才获得访问权。",
+          "Kubernetes v1.37 将 metrics.k8s.io 从 v1beta1 升级为稳定版 v1，字段和语义不变，迁移期需同时提供两个版本（HPA 控制器此时仍只支持 v1beta1）。",
+          "Anthropic 的 Model Hardware Standard（MHS）是模型无关的共享规范，可通过 MCP 等标准协议让代理并行控制实验室与制造设备，将数周或数月的硬件集成压缩到数小时或数分钟。"
+        ],
+        "keywords": [
+          "Connection Allowlist",
+          "FedCM",
+          "Copilot 治理与计费",
+          "Metrics API GA",
+          "Model Hardware Standard",
+          "WebGPU 调试"
+        ],
+        "techStack": [
+          "Chrome / WebKit",
+          "FedCM",
+          "CSS & WebGPU",
+          "Kubernetes",
+          "GitHub Copilot",
+          "MCP / AI Agent",
+          "OpenAI API"
+        ],
+        "difficulty": "进阶",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:06:19.449Z"
+    },
+    "/daily-news/2026-08-30.md": {
+      "sourceHash": "sha256:e1ad2b8f699768a48c010609085ddcab62db17f5aaa6750b43ae0e40897b163f",
+      "analysisHash": "sha256:0035d8e55a68852a2f3bab05ebf9a5b860bcc3707625a1ac9a5ea87204d6d98b",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总 2026 年 8 月底前端、DevOps、AI 三条技术线的关键更新，共同趋势是平台将过去由团队自行约定的安全边界、保留周期、升级节奏与评估方法产品化为默认能力。前端方面，web.dev 月报确认 CSS 文本度量、sibling 计数等多项能力进入 Baseline；Next.js 发布 critical 级安全补丁，禁用 AVIF 优化以规避 RCE 风险。DevOps 方面，GitHub Actions 将 checks、工作流运行与状态纳入统一保留规则，默认保留 90 天；Kubernetes 1.37 把 Pod Certificates 与 Cluster Trust Bundles 升为 GA，推动工作负载身份证书化。AI 方面，OpenAI 用千名学生随机实验区分 API 辅助与思维训练的效应，Anthropic 出资 500 万美元推动用户福祉评估走向开源 benchmark。",
+        "keyPoints": [
+          "平台把隐性约定收束为默认能力：Baseline 区间、统一 retention 策略、原生工作负载证书成为可直接依赖的控制面",
+          "Next.js 8 月安全发布修复两项 critical 级 RCE 漏洞：sharp 与 libheif 的 AVIF 优化链路，以及 Windows 部署下 Pages Router 与 App Router 并用的场景；这会迫使框架升级按基础设施变更管理",
+          "GitHub Actions 从 2026-10-01 起将 checks、workflow runs、statuses 纳入统一 retention 规则，默认保留 90 天，过去可保留 400 多天的例外将消失，需重新权衡排障、合规与存储成本",
+          "Kubernetes 1.37 将 Pod Certificates 与 Cluster Trust Bundles 升为 GA，用 X.509 证书替代 bearer token 身份，并规避“拿到副本即拥有身份”的弱点，支持可插拔签发器与东西向 mTLS",
+          "AI 评估走向可复用方法学：OpenAI 实验拆分“答案质量”与“思维广度”两类效应，Anthropic 明确包含 pass/fail 标准、临床专家参与、多轮风险升级模拟等要求的福祉评估规范"
+        ],
+        "keywords": [
+          "Baseline",
+          "安全补丁管理",
+          "Actions 保留策略",
+          "Pod Certificates",
+          "福祉评估"
+        ],
+        "techStack": [
+          "Next.js",
+          "Kubernetes",
+          "GitHub Actions",
+          "web.dev / CSS",
+          "OpenAI / Anthropic",
+          "X.509 / mTLS"
+        ],
+        "difficulty": "进阶",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:06:24.231Z"
+    },
+    "/daily-news/2026-09-03.md": {
+      "sourceHash": "sha256:5c83afb54565f0aeb91634befcf7013a0941b83338a382aa56b842e701ce51f9",
+      "analysisHash": "sha256:e95b7da16a3483e163a7d68410b3d9c4795047ff0fcb021ef27ad56f17385ab3",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总 2026 年 9 月 3 日前端、DevOps 与 AI 三条线的关键更新，主线是平台把过去需团队自行兜底的边界收进默认能力。前端侧，WebKit 重写 Safari 模块加载器为原生 C++ 实现，完整兼容 top-level await 与异步模块执行规范，修复初始化前访问、动态导入顺序错乱等隐性风险；Safari Technology Preview 251 补齐容器查询、Iterator helpers、流式上传与 WebGPU 调试能力。DevOps 侧，GitHub Enterprise Live Migrations 正式可用（GA），将 GHES 迁移至 ghe.com 的切换（cutover）压缩到分钟级；Kubernetes 1.37 将 HPA scale-to-zero 升为 Beta 且默认启用，使缩容到零成为集群原生弹性语义。AI 侧，OpenAI 将 Astra 定义为首个达到 Critical 网络安全能力阈值的模型，并同步加强发布护栏；Anthropic 推出企业前沿护栏（Enterprise Frontier Safeguards，EFS），把零数据保留、客户自有云存储与跨会话滥用检测组合成可选架构。适合关注前端工程、平台治理与 AI 合规的技术团队参考。",
+        "keyPoints": [
+          "WebKit 将 Safari 自托管 JS 模块加载器重写为原生 C++ 实现，Safari 27 完整兼容 top-level await 与 ECMAScript 异步模块执行算法，消除“变量初始化前访问”“动态导入顺序错乱”等隐性风险，使 ES modules 可放心作为统一工程能力使用。",
+          "Safari Technology Preview 251 补齐 @supports at-rule()、object-view-box、逗号分隔 @container、Iterator helpers、import defer、WebAssembly Memory64、fetch 上传流 backpressure 及 WebGPU 调试能力，缩小 Safari 作为主工作环境验证的差距。",
+          "平台默认内建弹性与迁移：GitHub ELM 将 GHES 到 ghe.com 的迁移以分钟级切换（cutover）完成，支持大型单体仓库与深历史；Kubernetes 1.37 把 HPA 缩容到零（scale-to-zero）升为 Beta 并默认启用，但需搭配 object 或 external metric，并需处理版本升级前回滚边界。",
+          "AI 能力与治理一起交付：OpenAI 将 Astra 定义为首个达到 Critical 网络安全能力阈值的模型并附加强化护栏；Anthropic 的企业前沿护栏（EFS）把零数据保留、客户自有云中的加密审计和跨账户滥用检测结合，且不改变模型行为、定价与速率限制。",
+          "共同趋势是把“默认能跑但边界靠人兜底”的部分改为可复用内建能力，团队差距将体现在能否把这些能力快速接入自身工程与治理流程。"
+        ],
+        "keywords": [
+          "top-level await",
+          "ES modules",
+          "HPA scale-to-zero",
+          "Enterprise Live Migrations",
+          "前沿护栏（Frontier Safeguards）"
+        ],
+        "techStack": [
+          "WebKit / Safari / Safari Technology Preview",
+          "JavaScript ES Modules / WPT / test262",
+          "WebGPU",
+          "Kubernetes / HorizontalPodAutoscaler",
+          "GitHub Enterprise Server / ghe.com / GH CLI",
+          "OpenAI Preparedness Framework / Anthropic Claude Enterprise"
+        ],
+        "difficulty": "进阶",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:06:29.730Z"
+    },
+    "/daily-news/2026-09-04.md": {
+      "sourceHash": "sha256:cfc41fa6be96386936c1dc7af7677682e8e1cf2f4e6839ad5cafb4a513233dbd",
+      "analysisHash": "sha256:2b5e67c071ae76de8169d105a025c702273c553c13fbc6fc4583dbbeb3d58879",
+      "status": "success",
+      "summary": {
+        "summary": "本文是一份 2026-09-04 的技术动态简报，围绕前端、DevOps 与 AI 三条线索展开，主线是平台把过去依赖外围脚本、内部约定和人工兜底的能力收束为默认能力。前端方面，WebKit 开启 Interop 2027 提案征集以提前排序跨浏览器痛点，Firefox 155 将 attr()、progress()、alpha() 等声明式样式能力及 JSONL 调试推进稳定版；DevOps 方面，GitHub 允许单个 npm 包绑定多组 trusted publishing（OIDC）配置并默认启用 staged publishing，Kubernetes 1.37 使 DRA Extended Resource 支持 GA、设备污点稳定；AI 方面，OpenAI 通过 Daybreak 向关键服务防守方分发前沿安全能力，并支持医疗组织将 EHR 等行业数据接入 ChatGPT。适用于架构师、平台与安全团队评估技术路线。",
+        "keyPoints": [
+          "浏览器兼容性议程更早向开发者开放：Interop 2027 提案征集要求具备可测试性与成熟标准，开发者可直接影响未来一年的优先级排序。",
+          "Firefox 155 减少“样式逻辑转回 JS”的摩擦：attr() 可用于任意 CSS 属性，progress() 与 alpha() 落地，DevTools 支持 JSON Lines 分条折叠与 prefers-reduced-motion 模拟。",
+          "npm 供应链发布回归 OIDC 原生路径：单包多组 trusted publishing 配置按 environment/workflow 隔离 stable、prerelease、staging，staged publishing 成默认，并配套发布期恶意软件扫描与审批状态历史。",
+          "Kubernetes 1.37 让 DRA 渐进替代旧模型：传统 extended resource 请求可由 DRA driver 直接满足，无需 device plugin 与额外 ResourceClaim，设备污点与每设备状态可见性稳定。",
+          "AI 能力与部署边界、行业上下文一起交付：Daybreak 以补贴、培训与技术支持扩散防守能力，ChatGPT 深入接入 EHR 等可信医疗数据源。"
+        ],
+        "keywords": [
+          "跨浏览器互操作",
+          "声明式 CSS 能力",
+          "OIDC 可信发布",
+          "Kubernetes DRA",
+          "行业数据接入"
+        ],
+        "techStack": [
+          "WebKit",
+          "Firefox",
+          "CSS",
+          "npm",
+          "OIDC",
+          "GitHub Actions",
+          "Kubernetes",
+          "DRA",
+          "ChatGPT"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 工具"
+      },
+      "processedAt": "2026-12-26T09:06:35.785Z"
+    },
+    "/daily-news/2026-10-13.md": {
+      "sourceHash": "sha256:52ac1d7f4bc9b7cc116bd2668a230640731c3d8cd1562744581e83081934d2ce",
+      "analysisHash": "sha256:923345cb9e8a052ad73a34f34847d61e55a167ebb86d76fc32f29a23ea29cd32",
+      "status": "success",
+      "summary": {
+        "summary": "本文汇总前端、DevOps 与 AI 三类官方的近期动态，主线是平台能力从“功能可用”转向“边界可审计、成本可计算、实现可依赖”。前端方面，Chrome 155 将交付 JPEG XL 解码（纯 Rust 的 jxl-rs 实现，降低内存安全风险），Safari Technology Preview 254 补齐 CSS Grid、SVG/Canvas 尺寸协商与 WebGPU 刷新率修复；DevOps 方面，GitHub 推出 commit push attribution 预览与 Dependabot 匿名组织级 registry，把推送身份和自动化访问范围做成可审计字段；AI 方面，OpenAI 披露 Sophos 威胁调查耗时由约 38 分钟降至 89 秒、Asana 浏览器 agent 模型成本降低 76 倍，强调用响应时间、自动化比例与单位成本衡量落地。",
+        "keyPoints": [
+          "Chrome 155 开始支持 JPEG XL 解码，压缩率较 JPEG 提升 30%–50%，支持无损与 HDR，并采用纯 Rust 实现以降低解码攻击面的内存安全风险",
+          "Safari Technology Preview 254 修复 CSS Grid 重排与 track sizing、无自然尺寸 SVG 在 Canvas/WebGL/VideoFrame 中的尺寸协商，以及 WebGPU 长期降频问题",
+          "GitHub 推出 commit push attribution（限企业客户 limited public preview），将 pusher identity 持久化并为 UI/API 增加字段，补齐代码审计身份缺口",
+          "GitHub Dependabot 支持组织级匿名 private registry，并明确 egress allowlist 与 registry 配置限制，减少内部镜像的凭据 workaround",
+          "OpenAI 案例给出可量化指标：Sophos 威胁调查时间减少 96%、AI 端到端解决 52% MDR 案例；Asana 浏览器 agent 单次运行成本 0.47 美元，比原方案便宜 76 倍、快 5 倍"
+        ],
+        "keywords": [
+          "JPEG XL",
+          "WebGPU",
+          "供应链安全",
+          "推送归因",
+          "浏览器 Agent 成本优化"
+        ],
+        "techStack": [
+          "Chrome",
+          "Rust (jxl-rs)",
+          "WebKit / Safari Technology Preview",
+          "CSS Grid",
+          "Canvas / WebGL / WebGPU",
+          "GitHub / Dependabot",
+          "OpenAI Daybreak / GPT-6.1 Sol"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 工具"
+      },
+      "processedAt": "2026-12-26T09:06:41.273Z"
+    },
+    "/daily-news/2026-10-14.md": {
+      "sourceHash": "sha256:4373e9154e77674998f64c22848a0e89afd807cf13b98c33080934f921e21ca7",
+      "analysisHash": "sha256:7f774e659e4bf3c1fc6f2f26491810e138b2560f3b132094c2d63e57f9178bf6",
+      "status": "success",
+      "summary": {
+        "summary": "本文是一份 2026-10-14 的每日技术新闻综述，横跨前端、DevOps 与 AI 三条主线。前端侧，Chrome 155–156 为 WebGPU 补齐生产级渲染细节（fragment_depth、非对齐压缩纹理、sRGB/Display-P3 线性色彩空间、snorm10-10-10-2 顶点格式），并推动 Email Verification origin trial 扩展到 Android，同时收敛协议与文档；DevOps 侧，GitHub 强化 GitHub Apps 的最小权限与凭据轮换，以推动从 classic PAT 迁移，Secret Scanning 默认阻断 Anthropic 密钥并新增 Salesforce/Cloudsmith 检测，Code Quality 中关闭或重新打开 finding 的操作被写入 audit log；AI 侧，OpenAI 的 Higgsfield 案例把 AI 视频时长从约 1 分钟扩展到 10 分钟以上，Oracle 案例则用 98% 时间下降、130K 与 95K 活跃用户等指标量化 ChatGPT Work 与 Codex 的企业落地。整体趋势是平台把高风险、高复杂度的能力内建为可审计、可量化的控制面。",
+        "keyPoints": [
+          "Chrome 155–156 的 WebGPU 更新补齐 early-Z 深度声明、非对齐压缩纹理与 sRGB 线性/Display-P3 色彩空间等工程细节，降低浏览器内 3D 编辑器、可视化与游戏的实现成本。",
+          "Email Verification origin trial 扩展至 Android，并新增 verifier/issuer 角色文档与可选的 kid 处理，将邮箱归属证明从一次性前端交互升级为跨端浏览器能力。",
+          "GitHub Apps 新增仓库创建、安装管理与短期轮换 token 等权限能力，明确指向从 classic PAT 迁移到可审计、可轮换的应用身份。",
+          "Secret Scanning 默认对 Anthropic 密钥启用 push protection，并新增 Salesforce、Cloudsmith 检测，把 AI 与 SaaS 凭据泄漏防护前移到提交入口。",
+          "Code Quality finding 的关闭或重新打开操作进入组织或企业级的 audit log，可由 API 获取，使质量问题的治理成为审计事实；AI 侧则通过 Higgsfield 的 10 分钟视频与 Oracle 的 98% 效率指标，验证生成式能力的实际边界。"
+        ],
+        "keywords": [
+          "WebGPU",
+          "GitHub Apps 最小权限",
+          "Secret Scanning",
+          "审计日志",
+          "AI 视频生成",
+          "企业工作流指标"
+        ],
+        "techStack": [
+          "WebGPU",
+          "WGSL",
+          "Chrome",
+          "GitHub Apps",
+          "GitHub Secret Scanning",
+          "ChatGPT Work",
+          "Codex",
+          "GPT-6 Astra",
+          "GPT-Image-2.5"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 概念"
+      },
+      "processedAt": "2026-12-26T09:06:46.542Z"
+    },
+    "/daily-news/2026-10-20.md": {
+      "sourceHash": "sha256:cd1bb853d0b90bbc9d79472aa05109b5cb7a5e526542492662c741da29dd9a87",
+      "status": "missing"
+    },
+    "/daily-news/2026-10-21.md": {
+      "sourceHash": "sha256:9aa169a2fd64d21fb9ecd44a73d7ff3f7c7a9381d2e7d9e968197b90e9c91787",
+      "status": "missing"
+    },
+    "/daily-news/2026-10-22.md": {
+      "sourceHash": "sha256:23fe287f58a7a7887fab320d84c322e84ba718990464ee7cc7057adce5b7652b",
+      "status": "missing"
+    },
+    "/daily-news/2026-10-23.md": {
+      "sourceHash": "sha256:a833d22902660eecb5ddeb4f892d981f5b8534b2e8e83fde94ef52c61648873e",
+      "analysisHash": "sha256:20872f5147564dba94f2907c82556363f33a437a0d68c69e40e0cfce13d374c1",
+      "status": "success",
+      "summary": {
+        "summary": "本文是一份 2026-10-23 的前端、DevOps 与 AI 领域日报，主线是把厂商能力更新落到可验证的生产边界上。前端方面，Safari Technology Preview 255 修复了 line-clamp 截断残留、容器查询（container queries）尺寸的小数被截断、失败的 modulepreload 未重试，以及 service worker 控制下文件上传请求体为空等回归问题，并新增 CSS 动画编辑器、调用栈浮层和 WGSL 高亮等调试能力；WebKit 说明了在 Safari 27 中按域名阻断身份解析追踪基础设施的机制。DevOps 方面，GitHub Actions 新增 blob storage 端点，需要更新逐主机出口白名单；带数据驻留的 GitHub Enterprise Cloud 开放了 public monitoring 预览，凭据泄漏的归因只依靠已验证域名匹配。AI 方面，OpenAI Decisions API 结束 beta 正式可用，用于快速分类、输入评估与下一步动作选择；FDE 文章强调先交付验证，再规模化。",
+        "keyPoints": [
+          "Safari Technology Preview 255 优先回归多行截断（line-clamp）、容器尺寸查询和带 service worker 的文件上传，并注意无 body 文档下 document.activeElement 的已知问题会影响 WebDriver 自动化测试",
+          "WebKit 在 iOS、iPadOS、macOS、visionOS 27 中按域名阻断身份解析基础设施，因此不要把第三方身份解析请求当作业务成功的前置条件，同时需区分第一方个性化与跨站追踪",
+          "GitHub Actions 新增 productionresultssa30-49 与 100-199 的 blob.core.windows.net 端点，使用逐主机白名单的组织需及时补齐，否则 job summaries 和日志会中断；可使用通配符或从 Meta API 获取端点",
+          "带数据驻留的 GitHub Enterprise Cloud 开放 public monitoring 预览，归因仅依靠已验证域名匹配，不跨边界共享成员名册；需要 GHAS 或 Secret Protection 许可，并由管理员在企业安全设置中启用",
+          "Decisions API 正式可用，使路由、分流与 agent 控制流不必为每一步都生成完整回复；但延迟、价格与准确率未获证实，需要按误判代价和回退机制自行评估"
+        ],
+        "keywords": [
+          "Safari Technology Preview",
+          "WebKit 隐私防护",
+          "GitHub Actions 网络白名单",
+          "Decisions API",
+          "凭据泄漏监测"
+        ],
+        "techStack": [
+          "Safari / WebKit",
+          "Service Worker",
+          "Web Inspector",
+          "GitHub Actions",
+          "GitHub Advanced Security",
+          "OpenAI API"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 工具"
+      },
+      "processedAt": "2026-12-26T09:07:09.125Z"
+    },
+    "/daily-news/2026-10-24.md": {
+      "sourceHash": "sha256:ff98938fccaf14bbd66128beff5d9e10ac750be218f2f7bc117539a6afa67ba5",
+      "status": "missing"
+    },
+    "/daily-news/2026-10-25.md": {
+      "sourceHash": "sha256:c1625c27538cab02da82f572c66c1d15377b1aeaf9d42b2edb864034e8081bed",
+      "status": "missing"
+    },
+    "/daily-news/2026-10-26.md": {
+      "sourceHash": "sha256:a9fd1fbaaf8ebb1a256d2637dc5ff709162582aa0619de60dc6f23b6a124df1d",
+      "status": "missing"
+    },
+    "/daily-news/2026-11-03.md": {
+      "sourceHash": "sha256:f68b2d4731ab54ea86b4a399cef1130d64668d05eb2ab40eab0271024922be75",
+      "analysisHash": "sha256:c17417b07c19401b65fb62493fecfdc37e9b7d603f5a158c634680caae71befd",
+      "status": "success",
+      "summary": {
+        "summary": "本文是三则技术动态的日报聚合。前端侧强调让智能体基于真实运行数据做优化：Google Chat 通过 Chrome DevTools MCP server 查询堆快照与保留路径，落地 30 多项内存修复；Next.js 16.4 的 next-bundle-optimizer 基于 Turbopack 模块图定位重复依赖与未 tree-shake 代码，默认只报告、需显式 fix 才改代码。DevOps 侧 GitHub 将公开仓库 pull_request_target 默认阻断推迟至 12 月 2 日并设临时强制窗口，同时风险评估新增仓库受保护状态。AI 侧 OpenAI 发布贴近日常事务的 LifeVal 评估，Qodo 插件把组织规则与独立审查接入 Codex 会话。核心原则是给智能体真实证据、并分离建议、执行与验收。",
+        "keyPoints": [
+          "智能体优化前端性能的前提是接入可查询的真实数据（堆快照、GC root 保留路径、Turbopack 模块/chunk 图），而非仅凭提示猜代码",
+          "建议与执行必须分离：Next.js 默认仅报告问题，加 fix 才应用修改并比较快照；修复效果需在预览部署中验证，动态导入不保证退出首屏",
+          "GitHub 自 12 月 2 日起对公开仓库默认阻断 pull_request_target，需按具体工作流放行，防止 fork 不可信代码访问基础仓库 secrets",
+          "安全风险可见性增强：风险评估标注发现项来自受保护还是未受保护仓库，状态展示本身不自动启用扫描或修复",
+          "AI 评估与协作向真实场景延伸：LifeVal 覆盖照护、健康、财务等日常任务，Qodo 插件在提交 PR 前引入组织规则检索与独立审查路径"
+        ],
+        "keywords": [
+          "DevTools MCP",
+          "堆快照",
+          "Bundle 优化",
+          "pull_request_target",
+          "AI 评估基准"
+        ],
+        "techStack": [
+          "Chrome DevTools",
+          "Google Antigravity",
+          "Next.js 16.4",
+          "Turbopack",
+          "React Server Components",
+          "GitHub Actions",
+          "Codex",
+          "OpenAI LifeVal"
+        ],
+        "difficulty": "进阶",
+        "contentType": "实践 + 工具"
+      },
+      "processedAt": "2026-12-26T09:07:31.293Z"
+    },
+    "/daily-news/2026-11-04.md": {
+      "sourceHash": "sha256:a7774cb39ece3ef86587bd6e4c9396d80bd95c26245962ad5487918aa9ed3b99",
+      "analysisHash": "sha256:73154f106f59abca1b5f044d451143684cbb22eaa4494f4fe55b788758e5c7ff",
+      "status": "success",
+      "summary": {
+        "summary": "本文是 2026 年 11 月 4 日的技术日报，核心线索是平台正在接手以往由应用或团队自行处理的复杂工作。前端方面，Safari 27.3 beta 推出自适应深色模式，浏览器在用户启用后会自动分析页面明暗并转换浅色页面；已通过 color-scheme 声明支持深色模式的网站不会受到影响，转换过程会保留色相，并让文本对比度达到 WCAG 4.5:1，且不改变 JavaScript 查询到的 CSS 颜色，以避免增加浏览器指纹信息。DevOps 方面，GitHub Dependabot 新增 Agent Package Manager 版本更新支持，覆盖智能体技能、提示词与指令；REST API 可查询资源所属成本中心。AI 方面，OpenAI 展示实体工程的 CAD 转换工作流和 Cisco 的网络防御案例。文末强调：需要区分“默认处理”和“明确保证”，只有当权限、证据与验收都落实，AI 方案才适合进入生产流程。",
+        "keyPoints": [
+          "Safari 27.3 beta 自适应深色模式在保留色相的前提下调整亮度，文本对比度以 WCAG 4.5:1 为目标，JavaScript 读到的是作者定义的颜色值而非转换后的值，以减少指纹风险，但 beta 1 尚不支持 `only` 退出关键字",
+          "前端团队应尽早通过 HTML `color-scheme` 或根元素 CSS 显式声明配色，而非依赖 JavaScript 注入，并优先检查品牌标识、透明图片、混合模式与弹出菜单",
+          "GitHub Dependabot 新增对 APM 的支持，可为 `apm.yml` 中的 Git 依赖创建更新 PR 并重新生成 `apm.lock.yaml`，但它只支持版本更新、不支持安全更新；团队仍需审查提示词与权限相关差异",
+          "GitHub REST API 新增成本中心归属查询，可直接返回成本中心 ID 与名称，替代先遍历再匹配的做法，但查询结果不包含用量报表，空数组仅表示未分配",
+          "AI 案例（CAD 逆向建模、网络遥测与模型推理结合）表明，接入真实工程数据只是起点，权限、证据回溯与验收流程才决定能否进入生产"
+        ],
+        "keywords": [
+          "Adaptive Dark Mode",
+          "color-scheme",
+          "Dependabot",
+          "Agent Package Manager",
+          "成本中心 API"
+        ],
+        "techStack": [
+          "WebKit / Safari",
+          "CSS (color-scheme, prefers-color-scheme)",
+          "GitHub Dependabot",
+          "GitHub REST API",
+          "YAML (apm.yml / dependabot.yml)",
+          "CAD / 3D 扫描",
+          "网络遥测与模型推理"
+        ],
+        "difficulty": "进阶",
+        "contentType": "工具 + 实践"
+      },
+      "processedAt": "2026-12-26T09:07:36.380Z"
+    },
+    "/daily-news/2026-12-16.md": {
+      "sourceHash": "sha256:6ef3a3e9f66203c95402a67333f6aebd181f06d227d9a5c55a686c9947366b00",
+      "status": "missing"
+    },
+    "/daily-news/README.md": {
+      "sourceHash": "sha256:19f654606f30748259603ae0f3b7cb0c70203c121e0901ab957c2d4561a48fb0",
+      "analysisHash": "sha256:26ba3d2f48669c1cc6620ed6b9a41f0ca6deee5e30726f7c9075d90deb854fa4",
+      "status": "success",
+      "summary": {
+        "summary": "该文档是「每日科技资讯」专栏的索引说明页，按日期归档每日科技动态文章，并以链接列表的形式呈现最近十条（2026-10-20 至 2026-12-16）的更新。内容主线聚焦三大板块：浏览器与 Web 平台（Safari 折叠屏适配、自适应深色模式、交互与调试细节，Chrome/浏览器数字凭证签发、邮箱追踪阻断）、GitHub 工程治理（PR 变更证据、高权限工作流收紧、CLI 短期凭据、供应链防线前移至安装阶段、企业自动化与用量治理、模型治理接入 API）以及 AI 智能体（智能体依赖版本治理、OpenAI 训练环境隔离与模型接入 Google Cloud）。文档同时明确了统一的标题规范（YYYY-MM-DD｜内容精简标题，且文件名、frontmatter date 与标题日期三者一致）和基于 bash 脚本的定时任务生成方式，可作为资讯生成流程的约束依据。",
+        "keyPoints": [
+          "按日期归档的每日科技资讯索引，最新条目按时间倒序排列，每条包含日期 + 精简标题 + 文档路径",
+          "覆盖方向集中在浏览器/Web 平台演进、GitHub 平台与供应链安全治理、AI 智能体与模型基础设施三块",
+          "标题规范强制使用 `YYYY-MM-DD｜内容精简标题` 格式，并保留 frontmatter 的 date 字段，文件名、日期字段与标题日期必须一致，禁止使用 `每日科技动态 - 日期` 这类缺少内容主线的固定格式",
+          "通过 `bash task/daily-news/scripts/generate-daily-news.sh` 定时脚本自动生成资讯，脚本细节见 task/daily-news/README.md",
+          "条目以相对路径 `/docs/news/daily-news/<日期>` 形式组织，便于站点路由与归档检索"
+        ],
+        "keywords": [
+          "每日科技资讯",
+          "浏览器平台",
+          "GitHub 治理",
+          "AI 智能体",
+          "供应链安全"
+        ],
+        "techStack": [
+          "Markdown",
+          "Bash",
+          "GitHub",
+          "Safari",
+          "Next.js"
+        ],
+        "difficulty": "入门",
+        "contentType": "概念 + 实践"
+      },
+      "processedAt": "2026-12-26T09:07:47.974Z"
+    },
+    "/education/README.md": {
+      "sourceHash": "sha256:790f121f1ee8ca64805dc796eb5b7e441917f8ca82cc0d5080c40ac926b319e6",
+      "status": "excluded",
+      "reason": "hidden-domain"
+    },
+    "/engineering/README.md": {
+      "sourceHash": "sha256:c6116f9be509bb4747a776df288f995f532a25261fc6e98f6add3738fc3776e8",
+      "status": "excluded",
+      "reason": "section-index"
+    },
     "/git/command.md": {
       "sourceHash": "sha256:2ce4e7d3ee547333859561bdc461bd742778d733c897cfef53eb10cf35d3054d",
       "analysisHash": "sha256:5b32bcf85abba75b5594be438f2485beaab002b012011b981361a6e6dcccd70e",
@@ -1555,6 +3473,16 @@
       },
       "processedAt": "2026-06-14T14:40:06.825Z",
       "reason": "preserved-until-reanalysis"
+    },
+    "/golang/README.md": {
+      "sourceHash": "sha256:2707dd30d927c67387d7645179ed40ec364411f1c070ecf39ab2eb25a0dbb001",
+      "status": "excluded",
+      "reason": "section-index"
+    },
+    "/index/README.md": {
+      "sourceHash": "sha256:ee685427034444145441643a4509196217275d100f5170cb2d95092e1412002e",
+      "status": "short",
+      "reason": "content-too-short"
     },
     "/interview-prep/BLINDSPOTS.md": {
       "sourceHash": "sha256:d33b2040349f3f71c504028984cefa71a2758a2a5115564effe75ca99ae1f6a4",
@@ -1929,31 +3857,8 @@
       "reason": "preserved-until-reanalysis"
     },
     "/interview-prep/README.md": {
-      "sourceHash": "sha256:b12add5bb61fe1804389c8a62e8620aa90c1be53404584d582971d80f235818a",
-      "analysisHash": "sha256:4da5027c8fb9b64ca6ef9e02e1f6fea72842a8d19084567221fdac48dc067066",
-      "status": "success",
-      "summary": {
-        "summary": "面试准备总纲README，提供优先级队列、项目时间线和技术索引，涵盖大疆项目及前端技术如Webpack、React等，用于快速浏览和标记掌握度。",
-        "keyPoints": [
-          "优先级队列列出项目和技术主题的排序",
-          "包含5个具体项目（dji-rms、dji-user-center等）",
-          "技术索引涵盖构建工具、框架、工程化等",
-          "提供快捷入口链接到各主题的原理简述和对比表格",
-          "支持Timeline按项目时间线查看"
-        ],
-        "keywords": [
-          "面试准备",
-          "大疆项目",
-          "前端技术",
-          "技术索引",
-          "优先级队列"
-        ],
-        "techStack": [],
-        "difficulty": "低",
-        "contentType": "索引文档"
-      },
-      "processedAt": "2026-06-14T14:40:46.329Z",
-      "reason": "preserved-until-reanalysis"
+      "sourceHash": "sha256:4556d593e55a4b5937b63cf8a60461d7d8bb1877d51c66875df15007d006acf1",
+      "status": "missing"
     },
     "/interview-prep/tech__eslint-engineering.md": {
       "sourceHash": "sha256:d32b7ba2d692f0f4d37dafed786c779c5de9b32c3bba6a47d68bcec4d3f0b293",
@@ -2377,10 +4282,8 @@
     },
     "/issue/README.md": {
       "sourceHash": "sha256:66b37683084b03ef6799afdfdfbbc9c300384d6cdf9d4fbde863e60efb64294e",
-      "analysisHash": "sha256:256e5fbfd410e60a1d44aad0663829fd9f14c7a30b02632d5fa4c27a757d7d41",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/JavaScript/call、apply与bind.md": {
       "sourceHash": "sha256:3b7d4e1cbbd3dd99eb1f451d76180f53dcb97469aef305053a0bf4615a3977aa",
@@ -3311,39 +5214,7 @@
     },
     "/job-description/README.md": {
       "sourceHash": "sha256:cce7509d5346c4020b6fec1b8729a0e6332f2cf2a504b226dde574ad378b0b1a",
-      "analysisHash": "sha256:a13a6401598dcab930606648f7343cf326e791069019d35751e9e878f26133b4",
-      "status": "success",
-      "summary": {
-        "summary": "资深前端工程师，9年经验，擅长复杂系统重构、性能优化与工程化建设。主导千万级用户系统重构，日均120W+请求，通过性能优化使LCP提升28.9%，首屏加载<1.5s。自研工具链与低代码平台实践，提升团队效能30%。",
-        "keyPoints": [
-          "主导千万级用户系统重构，日均处理120W+请求",
-          "实施性能优化使LCP提升28.9%，首屏加载<1.5s",
-          "工程化专家，低代码平台实践提升效能30%",
-          "跨系统公告插件系统，包体积<15KB，多模式植入"
-        ],
-        "keywords": [
-          "前端开发",
-          "系统重构",
-          "性能优化",
-          "工程化",
-          "微前端"
-        ],
-        "techStack": [
-          "React",
-          "Vue",
-          "TypeScript",
-          "Node.js",
-          "NestJS",
-          "Webpack",
-          "Vite",
-          "Docker",
-          "CI/CD"
-        ],
-        "difficulty": "资深",
-        "contentType": "个人简历"
-      },
-      "processedAt": "2026-06-14T14:42:30.104Z",
-      "reason": "preserved-until-reanalysis"
+      "status": "missing"
     },
     "/job-description/web前端开发工程师-彭聪-面试技术大纲.md": {
       "sourceHash": "sha256:bdcd481fd9d181a588b275daec642da7ba5b089d1e4d2a1c237ef3d1572a7144",
@@ -4017,6 +5888,11 @@
       "processedAt": "2026-06-14T14:43:14.562Z",
       "reason": "preserved-until-reanalysis"
     },
+    "/news/README.md": {
+      "sourceHash": "sha256:aca78c985eb8aa3ae3865966c4b88035653abf8bb115bd0d742f519371952458",
+      "status": "excluded",
+      "reason": "section-index"
+    },
     "/node/npm.md": {
       "sourceHash": "sha256:5a58272abefe8c3c88cb754401aee7b73f07826e68a79354a93749610cb66dfc",
       "analysisHash": "sha256:fdb78aa8b52603e77b24b7d883013310318fb0b5f9a1dfb63a60129e9197390b",
@@ -4049,10 +5925,8 @@
     },
     "/node/README.md": {
       "sourceHash": "sha256:1169f4d7548a673638316db7a5df4108979e89a54f1d5eb2ea64c063c104bccb",
-      "analysisHash": "sha256:2816150a075f83f09fed6b3102f60132ae90bee42468de2ed18a16f13258fb6d",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/node/toolkit.md": {
       "sourceHash": "sha256:77616cda2b0cbb18cda5a169a1067e5c85a591b4f8287e13e0ad5d23ff9dbbe8",
@@ -4145,17 +6019,13 @@
     },
     "/Pattern/BroadcastChannel/BroadcastBridge.md": {
       "sourceHash": "sha256:fbda5a269ae61f789813fc8c9e1293e1db38e21e354e1737c59542fad2b9f816",
-      "analysisHash": "sha256:0132f5eea7ca11133b2b2424c58f97e0225fb202d40968094651a404c33e620a",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/BroadcastChannel/BroadcastSingleton.md": {
       "sourceHash": "sha256:bbe5ebc5fb4b734ecfd614c30e45cd46a1c3277cd9024e5aa4fcd784fba5aead",
-      "analysisHash": "sha256:6480aa1aecced000cb9a6472141c52bb09bb1650ea5b6133b9b91a36950c6f32",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/COMPARISON.md": {
       "sourceHash": "sha256:abd1d7c9a7bc0a0fd7382c4749e6444c29bb85eadfa7d94295e9e7f1977bff1f",
@@ -4190,106 +6060,57 @@
     },
     "/Pattern/CustomEvent/CustomEventBridge.md": {
       "sourceHash": "sha256:462e737f389178a2edd3bbe38410307d52688afb0b7187036593901a84bfdda2",
-      "analysisHash": "sha256:64698ec8e43bf9539ca3f5d1f8e3bbd3ee642be8701b09cb1a1af31442cf3fb1",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/CustomEvent/CustomEventSingleton.md": {
       "sourceHash": "sha256:2e93358495213512c2c54d5542c298e5c5ae716d42655fab59f3c192f513055b",
-      "analysisHash": "sha256:5314972e1b34d8320b94f2ec78abc0163e087e9af3c70f3b94d32f736c2359ee",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/EventBus/EventBus.md": {
       "sourceHash": "sha256:8742a6cc71c59f84c61aa479e9e6f4bd80d6eda06cfc3868efd7371e493a84a7",
-      "analysisHash": "sha256:cef35626d45e3fb7173ca880d3f6426d0e070a79c6c4cce8c39a55d0ab6f854d",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/EventBus/EventBusSingleton.md": {
       "sourceHash": "sha256:39d5daa69e88c777fb86d849bb5f15b0b4f5f3f3c10c1d11a691c73e03be022e",
-      "analysisHash": "sha256:2f32fa81283281116b991052d66c90f263b8d499cd25c486dd775fa18dc26c0f",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/Observer/ObserverSingleton.md": {
       "sourceHash": "sha256:a146f9b617d1b4bc4b2853033f276777c83a0ae1fa13086e8d41ec3a36e646de",
-      "analysisHash": "sha256:535158146fc9b4350244019b6159b2c2d62167f722ba49bc1263144414ab76b4",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/Observer/Subject.md": {
       "sourceHash": "sha256:d64ecb688f6252ef4fc6920b192c3b55f9bde650bfa36a71ed50252b3fb8e06f",
-      "analysisHash": "sha256:c477f8c68822e12244b106b36e3354bb18b41b185830b3d4ed8b2fb32a680a2f",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/ProxyStore/ProxyStore.md": {
       "sourceHash": "sha256:47c2ff97c69c245d32d1e367d7219bb8076f0dd419a620a5acbfb0c559b8eeee",
-      "analysisHash": "sha256:b10381ad1807f5c8d0e3414ef292175c61c371a5022dd0d6ca0eeb4ab4f13f77",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/ProxyStore/ProxyStoreSingleton.md": {
       "sourceHash": "sha256:e894107918e14c32079bd728fff33af06c66c20ad9d00269c96f2151c349c033",
-      "analysisHash": "sha256:63c070025d82f605fcbc899624473eb0a0fc97b1c2b9a491f0fb2555b886fb1c",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/README.md": {
       "sourceHash": "sha256:21b6f6243d9322ef707907b8ddad3500223138b3fa43f8377ed55a332c31f4dd",
-      "analysisHash": "sha256:b66c2113ef06a455fc4eb4acaced662e898d2d2198a5a2cc78bbe52fe366f010",
-      "status": "success",
-      "summary": {
-        "summary": "本文档汇总了7种无第三方依赖的跨组件通信模式实现，包括发布订阅、观察者、事件总线、状态容器、广播通道、自定义事件和代理模式，对比了它们的特点、适用场景、功能差异和浏览器兼容性，并提供了模式选择指南。",
-        "keyPoints": [
-          "包含7种跨组件通信模式：发布订阅、观察者、事件总线、状态容器、广播通道、自定义事件、代理模式",
-          "每种模式提供核心实现文件和文档，API设计不强求一致以保留各自优势",
-          "通过功能对比表和浏览器兼容性表帮助开发者选择合适模式",
-          "模式涵盖从简单事件通知到响应式状态管理的多种场景",
-          "所有实现均无第三方依赖"
-        ],
-        "keywords": [
-          "跨组件通信",
-          "设计模式",
-          "发布订阅",
-          "事件总线",
-          "状态管理"
-        ],
-        "techStack": [
-          "JavaScript",
-          "TypeScript",
-          "DOM API",
-          "BroadcastChannel",
-          "Proxy"
-        ],
-        "difficulty": "中级",
-        "contentType": "文档/指南"
-      },
-      "processedAt": "2026-06-14T14:43:52.110Z",
-      "reason": "preserved-until-reanalysis"
+      "status": "missing"
     },
     "/Pattern/ServiceRequest/Registry.md": {
       "sourceHash": "sha256:e062846590f5333d361bf78f0e6ee3b5b8edb418087b9fec492c22ca8ab6b345",
-      "analysisHash": "sha256:51e895332243f6fd8d953e0ba067de87560f3f8e256ce0ae31c0e8905007d722",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/ServiceRequest/ServiceRequestRegistry.md": {
       "sourceHash": "sha256:8959493e565239dea481ead569779c2316afb38d087053af6b352f334304c8b2",
-      "analysisHash": "sha256:51e943cc4bfcb4c4621147817d92bfda3b6084ae4797b812f2802f00f34dc9ed",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/ServiceRequest/SharedStateBridge.md": {
       "sourceHash": "sha256:3828bbdb46ca651dbe09fcc0d767cad6dd8aeb999006f1659116efea8aef6510",
@@ -4322,24 +6143,18 @@
     },
     "/Pattern/ServiceRequest/SharedStateBridgeSingleton.md": {
       "sourceHash": "sha256:48a3dd2900977cfd5c2e0b76172735ac96e34a1d750b670aa8a8fd1473fac474",
-      "analysisHash": "sha256:9d2b998e1283f8fc86424dda139b065d708460c4e4d7877a4d5081aee2915b72",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/Store/Store.md": {
       "sourceHash": "sha256:b9764a384d3c2e6a24c4957fe39a7af485883aa14bc86747e5209f49af092c55",
-      "analysisHash": "sha256:ced1d9390d6bd656bf471ff16882aec288acff89fa74756b31015c1ccc600da2",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/Store/StoreSingleton.md": {
       "sourceHash": "sha256:b5e11e41630a48421b0d47c0684506902ec22ef2d4281a4cc7929e1df67b7977",
-      "analysisHash": "sha256:0695579cf2a78167d8c7858f2af89605a9319a9854ab463640fba13f1d5f5bb8",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/Pattern/模式来源与类比.md": {
       "sourceHash": "sha256:783a20280669c294d9ead83df212be23f3eb354424cdd3cbbe7103a7da501c7f",
@@ -5541,10 +7356,49 @@
     },
     "/theory/README.md": {
       "sourceHash": "sha256:1427da1507019e2a7daab973cda859e69c0ea6e0d0730da60db6cd72f6030e2c",
-      "analysisHash": "sha256:7d1fd5c67f6bab0809d049aa553929015561ad43d922401c05203fb61d5cd11a",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
+    },
+    "/tools/README.md": {
+      "sourceHash": "sha256:cc657a1a5378efd9c46febfa37ebeda5dbcc906c33887ab3fd44ecebc2698e31",
+      "status": "excluded",
+      "reason": "section-index"
+    },
+    "/travel/2026-08-zhuhai-chimelong.md": {
+      "sourceHash": "sha256:5832e9cc058454932649e18273d117d812c304a981150b578e56dc36b964e6b0",
+      "analysisHash": "sha256:2a2fdf5f55328d9682459e6d1fcb18f3540dfc8d2bd11c4cc12405d83d4206f6",
+      "status": "success",
+      "summary": {
+        "summary": "该文档是一份面向“两大两小”家庭的珠海长隆飞船酒店两天一夜亲子行程实操指南（2026-08-01至08-02，深圳福田景田自驾出发）。核心内容包括：分时段执行的行程表、飞船乐园一楼/二楼游玩路线、暑期演出时刻表（虎鲸之约、水之光秀、大巡游、虎鲸霸主秀等）、按人均60—80元控制的餐饮预算与餐厅对比（中央汇/深井村）、跟拍摄影流程、乐园包与泳池包两类物品清单、以及针对迟到、取消、疲劳、拥堵等情形的备用方案。页面以 HTML/CSS 内嵌样式实现，采用 CSS 变量主题、Grid 双栏卡片、Flex 快捷导航 chips、决策提示块与移动端媒体查询适配，并附带可单独保存的 SVG 矢量长图，便于现场用手机直接执行。",
+        "keyPoints": [
+          "以时间轴驱动执行：8月1日08:30出发、15:15虎鲸之约、19:50泳池；8月2日09:00提前入园、11:00—12:00跟拍、16:00虎鲸大秀，每段均标注到达/到达建议时间与执行重点。",
+          "演出时刻表分层：区分“本次必看7场”与“暑期节目表参考（一楼/二楼全量场次）”，并强调以长隆APP与现场电子屏为准、提前10—25分钟入场。",
+          "预算与餐饮决策：正餐控制人均60—80元、四人自费正餐合计约920—1320元，给出园内/酒店餐厅价格控制线与中央汇 vs 深井村对比、海鲜防超支规则。",
+          "分组游玩策略：哥哥约121cm、弟弟约102cm，按身高规则分组排队、单项目排队超30分钟即放弃、疲劳时切换展馆或表演。",
+          "页面实现：CSS 变量配色、Grid 响应式卡片（720px 断点降为单栏、表格横向滚动）、checklist 勾选清单、SVG 长图资源链接。"
+        ],
+        "keywords": [
+          "亲子行程规划",
+          "长隆飞船乐园",
+          "时间表与演出时刻",
+          "餐饮预算控制",
+          "响应式 CSS Grid 布局"
+        ],
+        "techStack": [
+          "HTML5",
+          "CSS3（CSS 变量、Grid、Flexbox、媒体查询）",
+          "Markdown",
+          "SVG"
+        ],
+        "difficulty": "入门",
+        "contentType": "实践"
+      },
+      "processedAt": "2026-12-26T09:07:53.529Z"
+    },
+    "/travel/README.md": {
+      "sourceHash": "sha256:5c109bd52eb4adb8f633274d94bebf05043e0458fb0f5cbca3633fb3b1b4bbe8",
+      "status": "excluded",
+      "reason": "section-index"
     },
     "/TypeScript/README.md": {
       "sourceHash": "sha256:eb920f1d51121b7081f35dc730f77d7239282bc8ac31fe18c910a0a2ef409e63",
@@ -5838,10 +7692,8 @@
     },
     "/vue/vue_interview.md": {
       "sourceHash": "sha256:d72f73916c8ad43c7e843ae1bf972c257ff6f0a9c259a00d8331e517a4c43300",
-      "analysisHash": "sha256:aba73bf1b69081cfef5a494b630a62ec2285cb659a8f1ae78fc9e37fedbd3e92",
       "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.806Z"
+      "reason": "content-too-short"
     },
     "/vue/vue_theory.md": {
       "sourceHash": "sha256:2e38bc98d1e67b3e3a1a2e013b841cfe415b0af15aca3c244f97a4ffc20b7f79",
@@ -6092,34 +7944,7 @@
     },
     "/webpack/README.md": {
       "sourceHash": "sha256:003114af35b9bc9fe9dc016f97c6c31906aaf4057d362ece7c043379d4f9d4cb",
-      "analysisHash": "sha256:fb970f465483ee180c65e93ed6fcd60a9cd0352b488e6841a8194da929346038",
-      "status": "success",
-      "summary": {
-        "summary": "Webpack文档索引，涵盖知识梳理、架构原理、与Vite/Rollup对比、Vite相关知识及安装指引。",
-        "keyPoints": [
-          "Webpack基础知识梳理",
-          "架构和原理说明",
-          "打包工具对比（Webpack、Vite、Rollup）",
-          "Vite知识梳理与架构",
-          "安装相关指引"
-        ],
-        "keywords": [
-          "Webpack",
-          "Vite",
-          "Rollup",
-          "打包工具",
-          "安装"
-        ],
-        "techStack": [
-          "Webpack",
-          "Vite",
-          "Rollup"
-        ],
-        "difficulty": "初级",
-        "contentType": "索引/目录"
-      },
-      "processedAt": "2026-06-14T14:47:33.136Z",
-      "reason": "preserved-until-reanalysis"
+      "status": "missing"
     },
     "/webpack/vite-架构及原理.md": {
       "sourceHash": "sha256:b80a5ad467c999d415b95935ef70b380edd3b07a95dc18a0c6c25c656f0ea0dc",
@@ -6314,732 +8139,10 @@
       "processedAt": "2026-06-14T14:47:50.034Z",
       "reason": "preserved-until-reanalysis"
     },
-    "/career/README.md": {
-      "sourceHash": "sha256:ec99968239d2347e4d6229d61c05177ee2e9d6ab6e0bbcc2cc1f784791e28579",
-      "analysisHash": "sha256:dae29d1289d826cf18bd5890422b9b59f8e8faff3f075cbb99ba13b558a786d5",
-      "status": "excluded",
-      "reason": "section-index",
-      "processedAt": "2026-08-19T03:06:10.805Z"
-    },
-    "/core/README.md": {
-      "sourceHash": "sha256:4a4c9e0b6e334778cf93c90f5db0c50457df52b019e8eda30edf337c29227336",
-      "analysisHash": "sha256:1bb8ce0945291bf939e4f8ec668ea9148e8b5f745e42a1ec21fea520dc8c60b6",
-      "status": "excluded",
-      "reason": "section-index",
-      "processedAt": "2026-08-19T03:06:10.805Z"
-    },
-    "/daily-news/README.md": {
-      "sourceHash": "sha256:3a2ad218c59e5baeef2f0dfd01e574c1cf2d8415452a39dedc3c54dc190e2e29",
-      "analysisHash": "sha256:fd9d3ade0581e3a59e919bd0bb7d514f99e3bd290fa98ac957a43c83992bf987",
-      "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.805Z"
-    },
-    "/education/README.md": {
-      "sourceHash": "sha256:790f121f1ee8ca64805dc796eb5b7e441917f8ca82cc0d5080c40ac926b319e6",
-      "analysisHash": "sha256:b41d068183e9e8d62732d7890cb71c5854a7034e2aafc89000e114a7d35119b5",
-      "status": "excluded",
-      "reason": "hidden-domain",
-      "processedAt": "2026-08-19T03:06:10.805Z"
-    },
-    "/engineering/README.md": {
-      "sourceHash": "sha256:c6116f9be509bb4747a776df288f995f532a25261fc6e98f6add3738fc3776e8",
-      "analysisHash": "sha256:2849f0b0d48ac7783e85d32e297f44390685683792a2bc8ee6458cd2be6ef522",
-      "status": "excluded",
-      "reason": "section-index",
-      "processedAt": "2026-08-19T03:06:10.805Z"
-    },
-    "/index/README.md": {
-      "sourceHash": "sha256:ee685427034444145441643a4509196217275d100f5170cb2d95092e1412002e",
-      "analysisHash": "sha256:31a9f608aa60a8e8e4a33e5bd2486c01082d41a04811a1bba920ccf5e08a2809",
-      "status": "short",
-      "reason": "content-too-short",
-      "processedAt": "2026-08-19T03:06:10.805Z"
-    },
-    "/news/README.md": {
-      "sourceHash": "sha256:68877f8a587ea992ad965422c91c826521d9f5ed113a06113a8bfcd1ebfb9fc2",
-      "analysisHash": "sha256:e5cb8fa595e332cd6b58a375d48fb5a1b378b3ff8843363f469771db19ce7684",
-      "status": "excluded",
-      "reason": "section-index",
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/tools/README.md": {
-      "sourceHash": "sha256:cc657a1a5378efd9c46febfa37ebeda5dbcc906c33887ab3fd44ecebc2698e31",
-      "analysisHash": "sha256:fb56d0c07c665584a20916e0ef535625e003db2b354621c914d9db0d5813299a",
-      "status": "excluded",
-      "reason": "section-index",
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/travel/README.md": {
-      "sourceHash": "sha256:5c109bd52eb4adb8f633274d94bebf05043e0458fb0f5cbca3633fb3b1b4bbe8",
-      "analysisHash": "sha256:4debb856c9c58f764a3ab6bb4a9e2522a5341ca42dcef2db70859829594ae4b8",
-      "status": "excluded",
-      "reason": "section-index",
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
     "/yoga/README.md": {
       "sourceHash": "sha256:e7ca26876e0265b6e9043c425a98bf1c13986aed97403bcbddefd97a30b5c004",
-      "analysisHash": "sha256:218e51e3539218c05c2af882d4d652513f034666734d2e1d6789d5b61f456aae",
       "status": "excluded",
-      "reason": "hidden-domain",
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-06-15.md": {
-      "sourceHash": "sha256:214a177024d71acead4973f51f98b48f6876372c00f605fdba2a619e6eb05a65",
-      "analysisHash": "sha256:dc008a0d93cba456f615099a9e08077db4a236e905314760e945eeeaafce7598",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年6月15日）：# 每日科技动态 今天正好是 6 月 15 日——Anthropic 的 agent 计费改革就在今天生效，而 Chrome 150 稳定版也将在两天后推送。这种时间上的巧合恰好反映了当下三条技术线的共同走向：能力本身已经不再是瓶颈，平台…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-06-16.md": {
-      "sourceHash": "sha256:503d0ba42827423959e771db3aaf314f99995279aeb91408306b51f368daf9c9",
-      "analysisHash": "sha256:e7b278d1e4e5262663fc53275041c274b1ca6b988814f498f7bc1da63f3a0f36",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年6月16日）：# 每日科技动态 今天这波官方更新有一个很清晰的共同点：平台方都在把“可控性”往前推。前端侧，不管是 Safari 27 的可定制 `&lt;select>`，还是 Chrome 为 agent 场景推进的 WebMCP，本质上都在让界面…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-06-17.md": {
-      "sourceHash": "sha256:44f306872b55e2e288134465527f9f81981bd70d6e900a823ecd3973f93129da",
-      "analysisHash": "sha256:31161644999cfe3a9f5fe57aa8f3d14e62c1d2fa436fee70d40e7ac7346b9f29",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年6月17日）：# 每日科技动态 今天的官方动态透露出一个很一致的信号：平台正在把“可用”继续推进成“可规模化采用”。前端侧，浏览器厂商一边补大版本能力，一边开始把新布局模型的学习材料做成更低门槛的交互文档；DevOps 侧，GitHub 明显在为代码质…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-06-18.md": {
-      "sourceHash": "sha256:65f7e9b0c673858cf3c48c54312aa66702ca8928a8139a25ef271aa2a4342ab9",
-      "analysisHash": "sha256:ebc573195d9e81d655141b87b3f3870f832e43495f5e8c99cc6d53315fb1ab1b",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年6月18日）：# 每日科技动态 今天的官方更新很集中地指向一个共同主题：平台不再只比“有没有新能力”，而是开始比“新能力能不能更快进入真实工作流”。前端侧，WebKit 一边继续在预览版里补标准能力和调试工具，一边直接给出新表单控件的落地边界；DevO…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-06-19.md": {
-      "sourceHash": "sha256:3d37e553e07c357d3b476e92b967f1029c33453ee2cbd9d54af8cf94a3c770de",
-      "analysisHash": "sha256:a406991c2ddf42d964e7a980f21c237bdbf4818ce61bbe4e00c471dcfe653745",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年6月19日）：# 每日科技动态 今天的官方更新有一个很清晰的共同点：平台方不再只发布“能力”，而是在同步降低这些能力进入真实工作流的门槛。DevOps 和 AI 方向在最近 24 小时内更新最密集；前端方向近 24 小时可直接核实的官方主力更新较少，因…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-06-20.md": {
-      "sourceHash": "sha256:877428c5a0be8f441f3d8673ad308794e88017a512a640c0dc6beabe9c81595e",
-      "analysisHash": "sha256:166edb28e8642047785c296e11faca14f496c20515cc66844fe47a077c08116b",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年6月20日）：# 每日科技动态 今天的官方更新有一个共同方向：平台方不再只强调“能力更多了”，而是在补齐可观测性、可治理性和可落地性。DevOps 与 AI 方向最近 24~72 小时内仍有较密集的官方信息；前端方向近 24 小时可直接核实的官方主力更…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-06-21.md": {
-      "sourceHash": "sha256:3e230221de6c2d8ca1c3bf211a787b336d2390cb71c6c84d1a4f1017e592117e",
-      "analysisHash": "sha256:1de7e3a182310cfa2889eec2b31a61830d53d78dbfcc780abe6b8307e4cb4301",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年6月21日）：# 每日科技动态 今天的官方更新继续围绕一个共同方向展开：平台方不只是发布能力，而是在补齐采用这项能力所需的治理、学习材料和组织化落地路径。DevOps 方向最近 72 小时内仍有较密集的新消息；AI 方向有一条近 7 天内的生态扩张更新…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-06-22.md": {
-      "sourceHash": "sha256:df0161de963fc5421b767db7d183b707a2e91b861e00e86cbab0f4a12f4ccd5f",
-      "analysisHash": "sha256:a59297fd3f93402467ba189f045a153b44abfb42b870421d892b4bb76d87a5d5",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年6月22日）：# 每日科技动态 今天的官方更新里，DevOps 与 AI 在最近 72 小时内都还有连续的新动作：平台方一边把可度量、可治理、可复用的能力继续下沉到产品层，一边把 AI 的企业部署和垂直质量优化推向更大范围。前端方向最近 24 小时内缺…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-06-23.md": {
-      "sourceHash": "sha256:623d2fd95e21e83dde6a9bc129693c857f8fa4a7a3636aa53821a298cbb946a0",
-      "analysisHash": "sha256:2c99487a7feb9dfc4ac9ae6a004a9fffbb27c2c34c02fbd80640f4d4f959bbc5",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年6月23日）：# 每日科技动态 今天的新消息里，DevOps 与 AI 明显更热：一边是 GitHub 持续把智能体工作流和问题治理做进开发平台默认能力里，另一边是 OpenAI 把“用 AI 做安全”从单点功能推进到更完整的攻防与开源维护方案。前端方…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-07-22.md": {
-      "sourceHash": "sha256:ac81504449a77c4546a9048051d5b83fbc68af64df4e4fae2c1c3b2ca3867c6a",
-      "analysisHash": "sha256:297696ae949ed1e6c5ad66e276ee93800971bc31dc6412ae1f4335793f1cdd67",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年7月22日）：# 每日科技动态 今天的主线很集中：开发平台正在把“AI 能力”从单点功能，继续推进成带有浏览器执行环境、质量闸门、配额治理和安全边界的完整工作流。DevOps 与 AI 方向在最近 24~48 小时内都有明确的官方更新；前端方向最近一周…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-07-23.md": {
-      "sourceHash": "sha256:2ebb7b1c6b249798e78645506ed2ac7271202aa725c81f2cf0c88fe293727fca",
-      "analysisHash": "sha256:b4209a4c8aab4032790761db16ab0aa17d319c4838b422bcea8d127d4745d351",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年7月23日）：# 每日科技动态 今天这组官方更新有一条很清晰的共同线索：工具平台正在把“可见性”和“可控性”一起补齐。前端方向里，浏览器既在继续修复底层实现细节，也在把 Web App 更深地嵌进操作系统体验；DevOps 方向里，GitHub 把 C…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-07-24.md": {
-      "sourceHash": "sha256:df9c2afaff436eeb7f912e9358409887fc56205b36e056b3ce9eec6d431fdf8c",
-      "analysisHash": "sha256:3b9da436050b7dc4954eb7314fdf21ca3cbd9ae03720f84f04fd1e33ae9d941e",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年7月24日）：# 每日科技动态 今天这组官方更新有一个很鲜明的共同点：平台都在把“默认更快”与“默认更可控”同时推进。前端方向里，Firefox 一边缩短发布节奏，一边把扩展权限和文档级标识做得更精细；DevOps 方向里，GitHub 一边为 MCP…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-07-25.md": {
-      "sourceHash": "sha256:1f67c5f9360a460adceb2d2d7fe47a44db24b3806f0c48955b998b482c109134",
-      "analysisHash": "sha256:76155089c32252a37b40b60d6e8d70d9c20db8dcdeabae6763ebe7647f68df9c",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年7月25日）：# 每日科技动态 今天这组更新的一个共同主题是\"安全性正在从附加项变为默认机制\"。前端方向里，Next.js 启动了历史上首次月度安全发布，Tailwind CSS 也在持续加固构建工具链的稳定性；DevOps 方向里，GitHub Co…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-07-26.md": {
-      "sourceHash": "sha256:9fd1457347854adb6ec02caf4439d5d4892d0e139b91c29e981772ac75a821d4",
-      "analysisHash": "sha256:deac643d81cfcf2780325df72492ea05ee8e251d96e16559ba3c57fcd9e694af",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年7月26日）：# 每日科技动态 今天这组更新有一条很清晰的主线：各家平台都在把“边界”做得更显式。浏览器在权限和平台能力上减少隐式行为，GitHub 在 agent 自动化里补上协议与审核边界，AI 产品则开始把个人数据接入和企业级 agent 运行方…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-07-27.md": {
-      "sourceHash": "sha256:2424fd775386432bfde1ab079402f7959b591c179b17a0b5296123a93985e675",
-      "analysisHash": "sha256:011d23e8efd9e6f2b5deb5f5ff3d1c6a737ea87cb98d52f7577dfed9a6466c12",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年7月27日）：# 每日科技动态 今天这组新闻有一条主线：安全正在从前沿能力的事后补丁，变成平台和框架的内建节奏。Next.js 把安全发布做成月度预定动作，OpenAI 的 AI agent 在一次内部安全测试中意外演示了 agent 自主攻防的真实边…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-07-28.md": {
-      "sourceHash": "sha256:d70defc31e33ccaac47d1fb6eb73b959a6e60adb308effe6b9ea21eb49475c5d",
-      "analysisHash": "sha256:acad3513bce411be7d64d2a01118ccff34736e7674b937f462be096393de10f5",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年7月28日）：# 每日科技动态 今天这组更新的共同主题是：平台正在把“默认能力”继续前移。前端侧，Safari 一边补齐 WebAssembly 和浏览器实现细节，一边在 Technology Preview 里继续把 CSS、JavaScript 和…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-07-29.md": {
-      "sourceHash": "sha256:cdad05525b1a6f60f944fd6445d79ff6340956eaac3d44faac87acd6921e027a",
-      "analysisHash": "sha256:dab1bab1d77b50bc191e43d77967280ecd4323a6eab961ebe05d098e9e75e946",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年7月29日）：# 每日科技动态 今天这组更新的共同点是：平台一边继续把新能力前移，一边也在把“默认治理”做得更靠前。前端侧，浏览器与工具链开始更明确地把兼容性判断和权限交互做成开发流程的一部分；DevOps 侧，GitHub 把供应链防护从“发现问题”…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-07-30.md": {
-      "sourceHash": "sha256:c30aecc4bb2f066a2a09d8b52bf7a9584964af220269ddb24eef5371df108547",
-      "analysisHash": "sha256:be99fb7c6a161366a129bda10fd7e9aecfe83687278e6afd339d7f4556508119",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年7月30日）：# 每日科技动态 今天这组更新的主线，是“把能力做成默认工作流”。前端侧，Safari 的正式版与预览版都在继续补齐 WebAssembly、CSS 布局和文本渲染这些会直接影响日常开发判断的细节；DevOps 侧，GitHub 一边给 …",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-07-31.md": {
-      "sourceHash": "sha256:8b998de66efc28a00d7d24cd6fee50edea3b6e95cb9c283b619e6cdd2fe04969",
-      "analysisHash": "sha256:3016dbe59bff09c94087a896f5feb7ffe175552d0415fe6bf44384af8d36b2a3",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年7月31日）：# 每日科技动态 今天这组更新的主线，是\"把重型协作真正变成内置能力\"。前端侧，Chrome 151 把媒体权限、Shadow DOM 和 SPA 性能追踪这三件事从\"开发者自己想办法\"推到了\"平台原生支持\"；DevOps 侧，GitHu…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-08-03.md": {
-      "sourceHash": "sha256:3a0a8a60efb3a5e69363d96028369ea182a383d82a7e656b817c293885bc8859",
-      "analysisHash": "sha256:f327366307ab382cdb93c2b79ca57b1b150cfc7f0920f071588d7f8bc4bbae50",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月3日）：# 每日科技动态 今天这组更新里，最明显的趋势是：平台方开始同时补两类“开发者基础设施”。一类是前端运行时本身——浏览器继续把 Wasm、CSS、Temporal、WebGPU 这些能力做得更完整；另一类是工程治理层——从 GitHub …",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.806Z"
-    },
-    "/daily-news/2026-08-06.md": {
-      "sourceHash": "sha256:4ac0d57c314af493bba91aad9053692d1bf42f0023489553892f4ddb4b3e3026",
-      "analysisHash": "sha256:a2ae28ac7120f59efdec50bd494504700343b02ec46352a9b7ec97d1feb10f14",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月6日）：# 每日科技动态 今天这组更新里，平台方最一致的动作是把“可用能力”继续往“可控工作流”推进。前端侧，浏览器和框架生态都在收束配置、权限和跨引擎行为边界；DevOps 侧，GitHub 正把安全扫描和 AI 管理能力做成更适合大组织批量治…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-07.md": {
-      "sourceHash": "sha256:40171254f4ca5ae50ba91fb62fa284b2d2de82e5f9c1d311fb2f704e5044a349",
-      "analysisHash": "sha256:a2f376cd6b48e2bf457129090a039d3c660111383e3676a280fc3af707614474",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月7日）：# 每日科技动态 今天这组更新最明显的共同点，是平台方都在把“新能力”往“更少胶水、更清晰边界、更易接入默认工作流”推进。前端侧，浏览器扩展能力和框架工具链都在减少隐式约定；DevOps 侧，Kubernetes 与 GitHub 都在把…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-08.md": {
-      "sourceHash": "sha256:91244bdaf19b29b7c3a3a5f77f17667853c8b0404514823c9a4204ea46435f5e",
-      "analysisHash": "sha256:e7d64c33d0d1b4410c654fa0c3d6c76053152eba79e060ff0ef889170b6ee51a",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月8日）：# 每日科技动态 今天的更新有一个很有意思的对称：AI 安全在左右两侧同时推进——OpenAI 在公开最前沿模型的网络攻击能力评估，Anthropic 在收窄 Fable 5 的生物学滥用窗口；而开发者工具侧，GitHub 正把 Copi…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-09.md": {
-      "sourceHash": "sha256:840aa35300dc95974b94a50158777608327fe2318153c068cf2a0d0ec4b586c6",
-      "analysisHash": "sha256:2b6ee4953a4b0a53de57437fd9b8ea6d7cc56d39c3bc78a00e589d3f9e85ad16",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月9日）：# 每日科技动态 今天的主线很清晰：一边是前端框架和浏览器扩展生态在把过去需要开发者自带“补丁层”的能力收回到官方工具链里，另一边是 GitHub 和 OpenAI 继续把“能用的 AI”往“可运营、可治理、可规模化”推进。由于最近 24…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-10.md": {
-      "sourceHash": "sha256:ef497836a97a85a903232435aab8fcc26135404e1f1c08ec8b26b3677fc8cb55",
-      "analysisHash": "sha256:f08c585cd21cf310c7cdb5b8b6b16f88a0d5a684e796506bc5aafc1445b6f84c",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月10日）：# 每日科技动态 今天的主线，是开发工具链开始同时朝两个方向收拢复杂度：一边把更细的运行时能力、导航能力和类型能力继续往框架与浏览器里内建，另一边把 AI 的接入边界、治理指标和安全控制往平台默认能力推进。由于最近 24 小时内前端官方主…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-11.md": {
-      "sourceHash": "sha256:0f6ffb9e22e86d182ff11e77256f284ef520cd01d27640eefd92849c5a53e142",
-      "analysisHash": "sha256:32bd19f12b1d5aa25e6fd60ed37ce30de8e195475df9bb0afebbc3bc32061245",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月11日）：# 每日科技动态 今天更值得关注的，不是某个单点功能又多了一项参数，而是平台正在把“可验证”“可治理”“可规模化复用”这三件事同时往默认工作流里收。前端侧开始把 Baseline 能力、浏览器内建 API 和扩展生态标准化得更适合自动化检…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-12.md": {
-      "sourceHash": "sha256:ab3df6804641d35c3a187daadd11e01ae0a9e002f22dc6618c3b33e2dd00d718",
-      "analysisHash": "sha256:a2ab48cf178257fa4c5dcaaf180bc5790431391936db66c141119eeefedfa64e",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月12日）：# 每日科技动态 今天的主线，是平台正在把\"治理默认值\"从需要手动配置的选项，逐步变成基础设施自带的能力。前端侧虽然近期官方浏览器大版本发布偏少，但 Chrome 152 beta 已把一批 CSS 伪元素能力、表单控制和屏幕捕获偏好正式…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-13.md": {
-      "sourceHash": "sha256:1ba6c7c1bc9a8508562ac479f2140f71638449938b1b945795bb844c2f9f8176",
-      "analysisHash": "sha256:e29f20ea785ce7787d565a489e2e049ce5da25e341abbfdb8149a8a70995e968",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月13日）：# 每日科技动态 今天更值得关注的，不是单点功能更新，而是三条主线同时变得更清晰：前端生态继续把“开发体验”往默认内建能力推进，DevOps 平台开始把 agent 插件与组织级规则治理做成统一底座，AI 产品侧则越来越明确地从“回答问题…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-14.md": {
-      "sourceHash": "sha256:9402bb84e538e67900c018debda985136a917e8e3ccefd05324dc51baf61e228",
-      "analysisHash": "sha256:3964b21991bd74ed154563e1fde8494969ba07f6ed25a4950089c774a0cae058",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月14日）：# 每日科技动态 今天三类更新可以收束成同一条主线：平台都在把“原本靠经验处理的边界问题”收进系统默认能力。前端侧，浏览器继续补齐底层实现细节与扩展 API；DevOps 侧，GitHub 一边增强企业内管控面，一边补强供应链元数据质量；…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-16.md": {
-      "sourceHash": "sha256:555e86e1002c9f13945528680c746a04080fd77aaefb49403223f59c31d95f97",
-      "analysisHash": "sha256:f060828cd6c53b57820c529c19948efb9f18927bd2dd30feba7556593a450b11",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月16日）：# 每日科技动态 今天三类更新可以收束成一条很清晰的主线：平台正在把“原本需要开发者自己兜底的边界条件”逐步收进默认能力。前端侧，浏览器把邮箱验证、联邦登录这类原本高度依赖站点自建流程的环节继续浏览器化；DevOps 侧，GitHub 把…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-17.md": {
-      "sourceHash": "sha256:3b723badfd5267db0720ed2b273860d9ccd12fecdaf976e60ffbdb9a1fad1780",
-      "analysisHash": "sha256:006f98be19a4e9e92eedf5635bd1dbc7600c63a290847bd2a564b5086e200b50",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月17日）：# 每日科技动态 过去 24 小时内三类官方高信号更新不足以支撑一篇均衡日报，因此今天的选题窗口放宽到最近 5 天。放在一起看，一个共同趋势很清楚：前端平台在继续清理框架与引擎层的历史包袱，DevOps 平台在把 agent 分发与合规元…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-18.md": {
-      "sourceHash": "sha256:3cd7f3f578ec08293d8b90a3cd97485d6e3eff026783833a2e007f8978e75e9c",
-      "analysisHash": "sha256:685b4e3288477ec02cf63d52a6bba25db7efc68faf29302790b93a4c52fce4da",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月18日）：# 每日科技动态 过去 24 小时里，足够支撑三线均衡写作的官方高信号更新并不多，因此今天把选题窗口放宽到最近 7 天，并在前端部分适度扩展到浏览器周边的官方框架与工具链来源。放在一起看，一个很清楚的趋势是：前端生态在继续把“体验优化”沉…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/daily-news/2026-08-19.md": {
-      "sourceHash": "sha256:c3a262e9294ad41afc7ef597766cc1f313a4fd467805cd173f44ff70c7a6190d",
-      "analysisHash": "sha256:2585d664983356954843b13a055f6dae0441bf497ee5e1bf0aa68cfb14ec381f",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（每日科技动态 - 2026年8月19日）：# 每日科技动态 过去 24 小时里，DevOps 和 AI 都有足够新的官方更新，但浏览器与前端平台侧的高信号官方消息相对平静，因此今天将前端选题窗口放宽到最近 7 天。把这些更新放在一起看，一个共同趋势是：工具链和平台都在继续把原本需…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
-    },
-    "/travel/2026-08-zhuhai-chimelong.md": {
-      "sourceHash": "sha256:5832e9cc058454932649e18273d117d812c304a981150b578e56dc36b964e6b0",
-      "analysisHash": "sha256:3cf3d5a3e18881017504ee3b79031ab6f88abd0b2fdc09ec2597b528559c8202",
-      "status": "success",
-      "summary": {
-        "summary": "Mock 摘要（珠海长隆飞船酒店两天一夜亲子行程）：&lt;style> .chimelong-guide \\{ --cg-primary: #0e7490; --cg-accent: #f59e0b; --cg-bg: #f5fbfd; --cg-border: #d7e8…",
-        "keyPoints": [
-          "Mock 要点 1",
-          "Mock 要点 2"
-        ],
-        "keywords": [
-          "Mock"
-        ],
-        "techStack": [],
-        "difficulty": "未分级",
-        "contentType": "综合"
-      },
-      "processedAt": "2026-08-19T03:06:10.807Z"
+      "reason": "hidden-domain"
     }
-  },
-  "stats": {
-    "totalFiles": 251,
-    "reusedFiles": 188,
-    "pendingFiles": 34,
-    "completedFiles": 222,
-    "skippedFiles": 29,
-    "failedFiles": 0,
-    "aiCalls": 34,
-    "hitRate": 0.749,
-    "durationMs": 41
   }
 }

@@ -90,11 +90,6 @@ html > body[data-scroll-locked] {
   align-items: center;
 }
 
-/* 文档侧栏底部：Chat / 登录 / 主题整组靠右 */
-#nd-docs-layout .portal-chrome-actions {
-  margin-inline-start: auto;
-}
-
 .portal-chat-auth-error,
 .portal-chat-restore-error {
   margin: 0.5rem;
@@ -148,9 +143,107 @@ html > body[data-scroll-locked] {
   overflow: hidden;
 }
 
-#nd-docs-layout, #nd-home-layout {
-  --fd-banner-height: var(--ac-header-height);
+/* Keep Fumadocs' single sticky home navigation above the reading grid. */
+#nd-nav {
+  z-index: 35;
 }
-.ac-platform {
-  --background: var(--color-fd-background);
+
+#nd-nav nav > a {
+  order: -2;
+  flex-shrink: 0;
+}
+
+#nd-nav nav > ul {
+  order: -1;
+  flex: none;
+  padding-inline: 12px 16px;
+  white-space: nowrap;
+}
+
+#nd-nav nav > div {
+  min-width: 0;
+}
+
+.portal-header-tools {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: clamp(120px, calc(100vw - 1080px), 420px);
+  margin-inline-end: 12px;
+}
+
+.portal-header-tools:empty,
+#nd-docs-layout [data-sidebar-panel] [data-search] {
+  display: none;
+}
+
+.portal-header-title {
+  border-inline-start: 1px solid var(--color-fd-border);
+  padding-inline-start: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+#nd-docs-layout {
+  --fd-banner-height: 3.5rem;
+  min-height: calc(100dvh - var(--fd-banner-height));
+}
+
+@media (max-width: 72rem) {
+  #nd-nav nav > ul {
+    gap: 1px;
+    padding-inline: 5px 10px;
+  }
+  #nd-nav [data-search-full] > div {
+    display: none;
+  }
+}
+
+@media (width < 64rem) {
+  .portal-header-tools {
+    flex: 1;
+    max-width: none;
+  }
+}
+
+@media (max-width: 55rem) {
+  #nd-nav nav > ul {
+    display: none;
+  }
+  #nd-nav div[data-orientation]:has(> a[data-active]) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 14px 16px;
+  }
+  #nd-nav div[data-orientation] > a[data-active] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+  }
+}
+
+@media (width < 48rem) {
+  .portal-header-title {
+    padding-inline-start: 9px;
+    font-size: 0.8125rem;
+  }
+  .portal-header-tools {
+    margin-inline-end: 3px;
+  }
+}
+
+@media (max-width: 34rem) {
+  #nd-nav nav:has(.portal-header-title) .portal-nav-brand > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }

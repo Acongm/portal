@@ -1,0 +1,64 @@
+import { expect, test } from '@playwright/test';
+import { installQualityGateMocks } from './fixtures/mock-quality-gate';
+
+test('a single header persists from the home page into real docs', async ({ page }) => {
+  await installQualityGateMocks(page);
+  await page.goto('/');
+  const header = page.locator('#nd-nav');
+  await expect(header).toHaveCount(1);
+  await expect(header.getByRole('combobox', { name: '切换项目，当前Portal' })).toBeVisible();
+  await header.evaluate((node) => node.setAttribute('data-persistent', 'true'));
+  await page.locator('section').first().getByRole('link', { name: '前端核心' }).click();
+  await expect(page.locator('#nd-page h1').first()).toHaveText('前端核心', { timeout: 30_000 });
+  await expect(header).toHaveAttribute('data-persistent', 'true');
+  await expect(header.locator('.portal-header-title')).toHaveText('前端核心');
+  await expect(header.getByRole('combobox', { name: '切换项目，当前Portal' })).toBeVisible();
+  await expect(header.getByRole('link', { name: '工程实践', exact: true })).toBeVisible();
+  await expect(page.locator('#nd-subnav')).toHaveCount(0);
+  await expect(page.locator('[data-search]:visible, [data-search-full]:visible')).toHaveCount(1);
+  await expect(page.locator('#nd-sidebar .portal-nav-brand')).toHaveCount(0);
+  await expect(page.locator('#nd-sidebar')).toBeVisible();
+  await expect(header).toHaveCSS('height', '56px');
+  await expect(page.locator('[data-sidebar-placeholder]')).toHaveCSS('top', '56px');
+  await header.locator('[data-search-full]').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await header.locator('.portal-nav-brand').click();
+  await expect(header.locator('.portal-header-title')).toHaveCount(0);
+  await expect(header).toHaveAttribute('data-persistent', 'true');
+});
+
+test('mobile docs retain the native drawer, shortcuts and search in one row', async ({ page }) => {
+  await installQualityGateMocks(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/docs/core/css/scss');
+  const header = page.locator('#nd-nav');
+  await expect(header.locator('.portal-header-title')).toHaveText('常用 SCSS 宏');
+  await expect(page.locator('[data-search]:visible, [data-search-full]:visible')).toHaveCount(1);
+  await expect(page.locator('#nd-subnav')).toHaveCount(0);
+  await expect(header).toHaveCSS('height', '56px');
+  const sidebar = header.locator('[aria-controls="nd-sidebar-mobile"]');
+  await sidebar.click();
+  await expect(page.locator('#nd-sidebar-mobile')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#nd-sidebar-mobile')).not.toBeVisible();
+  await expect(sidebar).toBeFocused();
+  await header.getByRole('button', { name: 'Toggle Menu' }).click();
+  await expect(header.getByRole('link', { name: '前端核心' })).toBeVisible();
+  const project = header.getByRole('combobox', { name: '切换项目，当前Portal' });
+  await project.click();
+  await expect(page.getByRole('option', { name: '文档' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await header.locator('[data-search]').click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  for (const width of [320, 390, 768, 896, 1024, 1152, 1280]) {
+    await page.setViewportSize({ width, height: 740 });
+    await expect
+      .poll(() => header.locator('nav').evaluate((el) => el.scrollWidth - el.clientWidth))
+      .toBe(0);
+    await expect(header.locator('.portal-header-title')).toBeVisible();
+  }
+});

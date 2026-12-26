@@ -9,7 +9,9 @@ export const ThemeCookieBridge = () => {
 
   useEffect(() => {
     // Keep the selected preference, including system, across subdomains.
-    if (isAcongmTheme(theme)) persistTheme(theme);
+    if (!isAcongmTheme(theme)) return;
+    persistTheme(theme);
+    window.dispatchEvent(new Event('acongm-theme-change'));
   }, [theme]);
 
   return null;

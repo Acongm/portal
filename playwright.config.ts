@@ -24,12 +24,16 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm --filter web exec next dev --port 3310',
+    command: 'pnpm --filter web dev --port 3310',
     url: 'http://localhost:3310',
     reuseExistingServer: false,
     timeout: 180_000,
     env: {
       PORT: '3310',
+      // No test run may charge a real summary provider.
+      AI_API_KEY: '',
+      AI_SUMMARY_ENDPOINT: '',
+      AI_MODEL: 'deepseek-v4-flash',
       AUTH_SESSION_URL: api + '/auth/session',
       AI_CHATS_UPSTREAM_URL: api + '/chats',
       USER_API_UPSTREAM_URL: api + '/user',
