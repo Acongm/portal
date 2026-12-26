@@ -1,5 +1,6 @@
 import { DocumentArticle } from '@/components/document-article';
 import manifest from '@/.cache/summary-documents.json';
+import summaries from '@/public/summaries-v1.json';
 import { DocumentHeader } from '@/components/platform-bar';
 import { getPageImageUrl, source } from '@/lib/source';
 import { notFound } from 'next/navigation';
@@ -35,6 +36,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
         toc={page.data.toc}
         full={page.data.full}
         reuse={documents.get(page.path)?.reuse}
+        summaries={summaries}
       >
         <MDX components={mdxComponents} />
       </DocumentArticle>

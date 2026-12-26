@@ -28,6 +28,7 @@ pnpm dev
 首页、文章和目录共用组件。两种构建读取同一个 `content/docs` 目录、Fumadocs 配置和摘要索引。联邦入口使用原站路径匹配文章，正文按页加载；搜索、标题、侧栏与导航通过 `ProjectBridge` 对接，API 前缀由宿主提供。只有独立站使用 Next 路由。
 
 - `pnpm build` 生成联邦产物和 Next 站点，最后逐项校验两者的文章 URL 并检查清单。
+- Next 在服务端读取公开摘要索引。联邦构建把可复用的摘要和对应 MDX 一起分包，打开文档时仅加载该篇。构建检查会验证缓存摘要齐全，并阻止不同文章的缓存摘要进入同一个脚本。
 - 本地联调先运行 `pnpm build:ai:v1 && pnpm --filter web build:remote`，再运行 `pnpm dev`。联邦入口位于 `http://localhost:3000/mf/mf-manifest.json`。
 - `pnpm exec playwright test e2e/portal-remote.spec.ts e2e/portal-header.spec.ts e2e/summary.spec.ts` 使用真实联邦构建和模拟宿主、登录及摘要服务。
 

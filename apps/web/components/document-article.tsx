@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 import type { TOCItemType } from 'fumadocs-core/toc';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { buildSummaryCardContent, findSummaryV1ByPath } from '@acongm-peng/chat-sdk/summary';
+import type { SummariesV1Snapshot } from '@acongm-peng/kb-types';
 import { DocChatEmbed } from './doc-chat-embed';
 import { filePathToLegacyPagePath } from '@/lib/summary-path.mjs';
 import { getDocModulesRegistry } from '@/lib/modules.registry';
-import summaries from '@/public/summaries-v1.json';
 
 type ArticleProps = {
   path: string;
@@ -16,12 +16,13 @@ type ArticleProps = {
   toc: TOCItemType[];
   /** 未进入摘要清单的文档不请求生成。 */
   reuse: boolean | undefined;
+  summaries?: SummariesV1Snapshot;
   assistant?: { apiBase: string; summariesUrl: string; portalContainer: HTMLElement; active: boolean };
   children: ReactNode;
 };
 
 export const DocumentArticle = ({
-  path, url, title, description, full, toc, reuse, children, assistant,
+  path, url, title, description, full, toc, reuse, summaries, children, assistant,
 }: ArticleProps) => {
   const pagePath = '/' + path.replace(/(^|\/)index\.mdx?$/i, '$1README.md').replace(/\.mdx$/i, '.md');
   const summaryPath = filePathToLegacyPagePath(path, getDocModulesRegistry());

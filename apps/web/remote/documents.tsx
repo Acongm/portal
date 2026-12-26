@@ -20,7 +20,7 @@ export const loadDocument = async (pathname: string) => {
   if (!page?.data.title) return { default: Missing };
   const title = page.data.title;
   const tree = pickSidebarTree(source.getPageTree(), slugs);
-  const { default: MDX, toc } = await articles[page.path]();
+  const { default: MDX, toc, summaries } = await articles[page.path]();
   const components = withSuppressLeadingH1(
     getMDXComponents({ a: createDocRelativeLink(source, page) }),
     shouldSuppressLeadingH1(slugs),
@@ -39,6 +39,7 @@ export const loadDocument = async (pathname: string) => {
           toc={toc}
           full={page.data.full}
           reuse={page.data.reuse}
+          summaries={summaries}
           assistant={{
             apiBase: bridge.apiBase,
             summariesUrl: new URL('/summaries-v1.json', __webpack_public_path__).href,

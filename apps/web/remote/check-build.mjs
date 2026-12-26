@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { loader } from 'fumadocs-core/source';
 import { files, articles } from '../.cache/portal-content.mjs';
 
@@ -17,3 +17,17 @@ const pages = loader({ baseUrl: '/docs', source: { files } }).getPages();
 assert.deepEqual(pages.map(({ url }) => decodeURI(url)).sort(), prerendered.sort());
 assert.deepEqual(pages.map(({ path }) => path).sort(), Object.keys(articles).sort());
 console.log(`Portal MF: ${pages.length} article URLs match the standalone build`);
+
+// 仅检查是否请求 summaries-v1.json 会遗漏被编译进公共脚本的整份快照。
+const expected = new Set(read('.cache/summary-documents.json').documents
+  .filter(({ reuse }) => reuse)
+  .map(({ sourceHash }) => sourceHash));
+const found = new Set();
+for (const file of globSync('public/mf/**/*.js')) {
+  const code = readFileSync(file, 'utf8');
+  const matches = [...expected].filter((hash) => code.includes(hash));
+  assert.ok(matches.length <= 1, `${file} includes ${matches.length} article summaries`);
+  for (const hash of matches) found.add(hash);
+}
+assert.deepEqual(found, expected);
+console.log(`Portal MF: ${found.size} cached summaries isolated by article`);
