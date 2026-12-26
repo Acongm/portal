@@ -44,13 +44,18 @@ test('mobile docs retain the native drawer, shortcuts and search in one row', as
   await page.keyboard.press('Escape');
   await expect(page.locator('#nd-sidebar-mobile')).not.toBeVisible();
   await expect(sidebar).toBeFocused();
-  await header.getByRole('button', { name: 'Toggle Menu' }).click();
-  await expect(header.getByRole('link', { name: '前端核心' })).toBeVisible();
+  const menu = header.getByRole('button', { name: 'Toggle Menu' });
   const project = header.getByRole('combobox', { name: '切换项目，当前Portal' });
+  await expect(project).toBeVisible();
+  await expect(project).toHaveText('');
+  await menu.click();
+  await expect(header.getByRole('link', { name: '前端核心' })).toBeVisible();
+  await expect(project).toHaveCount(1);
   await project.click();
   await expect(page.getByRole('option', { name: '文档' })).toBeVisible();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await page.keyboard.press('Escape');
-  await page.keyboard.press('Escape');
+  await expect(project).toBeFocused();
   await header.locator('[data-search]').click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
@@ -60,5 +65,7 @@ test('mobile docs retain the native drawer, shortcuts and search in one row', as
       .poll(() => header.locator('nav').evaluate((el) => el.scrollWidth - el.clientWidth))
       .toBe(0);
     await expect(header.locator('.portal-header-title')).toBeVisible();
+    await expect(project).toBeVisible();
+    await expect(project).toHaveCount(1);
   }
 });

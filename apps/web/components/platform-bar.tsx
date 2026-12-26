@@ -29,7 +29,7 @@ const FrameLocation = ({ notify }: { notify: () => void }) => {
 
 const HeaderActions = () => (
   <PortalThemeSwitchWithKnowledge>
-    {useContext(HeaderContext)?.projectSwitcher}
+    <span className="hidden lg:inline-flex">{useContext(HeaderContext)?.projectSwitcher}</span>
   </PortalThemeSwitchWithKnowledge>
 );
 
@@ -54,7 +54,16 @@ export const PlatformBar = ({ children, nav, ...options }: BaseLayoutProps) => {
       {embedded && <FrameLocation notify={notify} />}
       <HomeLayout
         {...options}
-        nav={{ ...nav, children: <span className="portal-header-tools" ref={setTool} /> }}
+        nav={{
+          ...nav,
+          children: (
+            <>
+              <span className="portal-header-tools" ref={setTool} />
+              {/* The narrow theme slot is inside the collapsible navigation menu. */}
+              <span className="inline-flex shrink-0 lg:hidden">{projectSwitcher}</span>
+            </>
+          ),
+        }}
         slots={{ container: HomeContainer, themeSwitch: HeaderActions }}
       >
         {children}

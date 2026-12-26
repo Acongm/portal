@@ -207,6 +207,10 @@ html > body[data-scroll-locked] {
     flex: 1;
     max-width: none;
   }
+  .portal-header-tools:empty {
+    display: inline-flex;
+    margin-inline-end: 0;
+  }
 }
 
 @media (max-width: 55rem) {
