@@ -124,6 +124,36 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     expect(snapshots).toBe(2);
   });
 
+  test('mobile knowledge options can be scrolled and clicked above the docs drawer', async ({ page }) => {
+    await installQualityGateMocks(page);
+    await page.setViewportSize({ width: 390, height: 480 });
+    const files = Object.fromEntries(
+      Array.from({ length: 12 }, (_, i) => [
+        `/core/Article${String(i + 1).padStart(2, '0')}.mdx`,
+        { status: 'success' },
+      ]),
+    );
+    await page.route('**/summaries-v1.json', (route) =>
+      route.fulfill({ json: { version: 1, files } }),
+    );
+    await page.goto('/docs/core');
+    await openDocsDrawer(page);
+    await readyComposer(page);
+    await page.getByRole('button', { name: '添加知识' }).click();
+    const menu = page.getByRole('listbox', { name: '关联知识' });
+    const last = menu.getByRole('option', { name: /Article12/ });
+    await expect(last).toBeAttached();
+    await expect(menu).toBeInViewport({ ratio: 1 });
+    for (let i = 1; i < 12; i++) await page.keyboard.press('ArrowDown');
+    await expect(last).toHaveAttribute('aria-selected', 'true');
+    await expect(last.getByText('Article12', { exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(last.getByText('article · core', { exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(menu.getByRole('button', { name: '关闭' })).toBeInViewport({ ratio: 1 });
+    await last.click();
+    await expect(menu).toBeHidden();
+    await expect(page.getByRole('button', { name: '移除 Article12' })).toBeVisible();
+  });
+
   test('docs drawer restores history after close, reopen, and refresh', async ({ page }) => {
     await installQualityGateMocks(page);
     await page.goto('/docs/core');

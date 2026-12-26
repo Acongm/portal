@@ -42,7 +42,7 @@
       "@acongm-peng/agent-session-sdk": "file:apps/web/vendor/acongm-peng-agent-session-sdk-0.5.0.tgz",
       "@acongm-peng/assistant-ui-theme": "file:apps/web/vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz",
       "@acongm-peng/chat-sdk": "file:apps/web/vendor/acongm-peng-chat-sdk-0.5.0.tgz",
-      "@acongm-peng/chat-ui": "file:apps/web/vendor/acongm-peng-chat-ui-0.5.0.tgz",
+      "@acongm-peng/chat-ui": "file:apps/web/vendor/acongm-peng-chat-ui-0.5.1.tgz",
       "@acongm-peng/kb-catalog": "file:apps/web/vendor/acongm-peng-kb-catalog-0.5.0.tgz",
       "@acongm-peng/kb-types": "file:apps/web/vendor/acongm-peng-kb-types-0.5.0.tgz"
     }
