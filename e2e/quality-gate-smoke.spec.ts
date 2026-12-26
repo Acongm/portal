@@ -3,6 +3,7 @@ import {
   CORE_PAGE_PATH,
   FIRST_ASSISTANT_REPLY,
   MOCK_CHAT_ID,
+  MOCK_ACCESS_TOKEN,
   MOCK_SUPABASE_URL,
   MOCK_USER_ID,
   installQualityGateMocks,
@@ -83,6 +84,11 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
 
   test('desktop drawer leaves code blocks visible and restores the article width', async ({ page }) => {
     await installQualityGateMocks(page);
+    // 布局测试与摘要接口的限流测试使用同一篇文章，避免提前消耗首次请求。
+    await page.route('**/api/ai/summary', (route) => {
+      expect(route.request().postDataJSON()).toEqual({ path: 'core/css/scss.mdx' });
+      return route.fulfill({ json: { summary: 'SCSS 按需摘要测试' } });
+    });
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/docs/core/css/scss');
     const code = page.locator('#nd-page figure').first();
@@ -193,7 +199,11 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
       .getByRole('paragraph')
       .filter({ hasText: FIRST_ASSISTANT_REPLY });
     await composer.fill('persist drawer history');
+    const sending = page.waitForRequest('**/messages/stream');
     await page.getByTitle('发送').click();
+    const request: unknown = (await sending).postDataJSON();
+    expect(request).not.toHaveProperty('model');
+    expect(request).toHaveProperty('context.content', expect.stringMatching(/\S/));
     await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible({
       timeout: 30_000,
     });
@@ -338,14 +348,25 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
       },
       { userId: MOCK_USER_ID, chatId: MOCK_CHAT_ID, pagePath: CORE_PAGE_PATH },
     );
+    const restores: string[] = [];
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === `/api/chats/${MOCK_CHAT_ID}`) {
+        restores.push(request.method());
+      }
+    });
+    await page.reload();
+    await expect(page.getByRole('button', { name: '打开 AI 阅读助手' })).toBeVisible();
+    // 访客身份异步恢复后才有历史指针，等首屏网络空闲再统计未打开时的请求。
+    await page.waitForLoadState('networkidle');
+    expect(restores).toEqual([]);
     const blockedRestore = page.waitForResponse(
       (response) =>
         response.url().includes(`/api/chats/${MOCK_CHAT_ID}`) && response.status() === 500,
       { timeout: 30_000 },
     );
-    await page.reload();
-    await blockedRestore;
     await openDocsDrawer(page);
+    await blockedRestore;
+    expect(restores).toEqual(['GET']);
 
     const composer = page.locator('.acongm-gpt-composer__input');
     await expect(page.getByText('history temporarily unavailable')).toBeVisible({
@@ -362,6 +383,7 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     });
     await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible();
     await expect(page.locator('.portal-chat-restore-error')).toHaveCount(0);
+    expect(restores).toEqual(['GET', 'GET']);
   });
 });
 
@@ -382,4 +404,61 @@ test('the account menu has an accessible name and returns keyboard focus', async
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
   await expect(account).toBeFocused();
+});
+
+test('the document assistant keeps its hit target stable with animations enabled', async ({ page }) => {
+  await installQualityGateMocks(page);
+  const settings: string[] = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === '/api/user/settings') settings.push(request.method());
+  });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/docs/core');
+  const trigger = page.getByRole('button', { name: '打开 AI 阅读助手' });
+  await expect(trigger).toBeVisible();
+  const moving = await trigger.evaluate(async (button) => {
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    return button.getAnimations().some(({ effect }) =>
+      effect instanceof KeyframeEffect &&
+      effect.getTiming().iterations === Infinity &&
+      effect.getKeyframes().some((frame) => frame.transform || frame.translate),
+    );
+  });
+  expect(moving).toBe(false);
+  await trigger.click();
+  await readyComposer(page);
+  expect(settings).toEqual([]);
+});
+
+test('only an opened authenticated drawer reads the model preference and keeps the current turn', async ({ page, baseURL }) => {
+  if (!baseURL) throw new Error('缺少 Portal 测试地址');
+  await installQualityGateMocks(page);
+  await installPortalUser(page, baseURL);
+  const requests: string[] = [];
+  await page.route('**/api/user/settings', (route) => {
+    requests.push(route.request().method());
+    expect(route.request().headers().authorization).toBe('Bearer ' + MOCK_ACCESS_TOKEN);
+    return route.fulfill({ json: { effective: { chat: { defaultModel: 'deepseek-v4-pro' } } } });
+  });
+  await page.goto('/docs/core');
+  await expect(page.getByTitle(/Portal User/)).toBeVisible();
+  expect(requests).toEqual([]);
+  await openDocsDrawer(page);
+  const composer = await readyComposer(page);
+  const model = page.getByRole('combobox', { name: 'DeepSeek 模型' });
+  await expect(model).toHaveText('DeepSeek Pro · 思考');
+  expect(requests).toEqual(['GET']);
+  await composer.fill('keep this draft');
+  await model.click();
+  await page.getByRole('option', { name: 'DeepSeek Flash' }).click();
+  await page.getByRole('button', { name: '关闭助手' }).click();
+  await openDocsDrawer(page);
+  await expect(model).toHaveText('DeepSeek Flash');
+  await expect(composer).toHaveValue('keep this draft');
+  const sending = page.waitForRequest('**/messages/stream');
+  await page.getByTitle('发送').click();
+  expect((await sending).postDataJSON()).toHaveProperty('model', 'deepseek-flash');
+  await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible();
+  expect(requests).toEqual(['GET']);
 });

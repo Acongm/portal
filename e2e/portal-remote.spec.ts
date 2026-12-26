@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { installQualityGateMocks, MOCK_SUPABASE_URL, MOCK_ANON_KEY } from './fixtures/mock-quality-gate';
+import { installQualityGateMocks, MOCK_SUPABASE_URL, MOCK_ANON_KEY, MOCK_ACCESS_TOKEN } from './fixtures/mock-quality-gate';
+import { installPortalUser } from './fixtures/portal-session';
 
 test('真实联邦容器加载两个独立入口，保留阅读状态并委托搜索和侧栏', async ({ page, baseURL }) => {
   const errors: string[] = [];
@@ -16,6 +17,14 @@ test('真实联邦容器加载两个独立入口，保留阅读状态并委托�
   });
   await page.route('**/api/portal/search*', (route) => route.fulfill({ json: [] }));
   const host = 'http://localhost:8127/';
+  await installPortalUser(page, host);
+  const preferences: string[] = [];
+  let defaultModel = 'deepseek-v4-pro';
+  await page.route('**/api/portal/user/settings', (route) => {
+    expect(route.request().headers().authorization).toBe('Bearer ' + MOCK_ACCESS_TOKEN);
+    preferences.push(route.request().method());
+    return route.fulfill({ json: { effective: { chat: { defaultModel } } } });
+  });
   await page.context().grantPermissions(['local-network-access'], { origin: host });
   await page.route(host, (route) => route.fulfill({
     contentType: 'text/html',
@@ -140,8 +149,21 @@ test('真实联邦容器加载两个独立入口，保留阅读状态并委托�
   await page.keyboard.press('Escape');
   await expect(docs.locator('#nd-sidebar-mobile')).toBeHidden();
   expect(summaries).toBe(0);
+  expect(preferences).toEqual([]);
   await docs.getByRole('button', { name: /AI 阅读助手/ }).click();
   await expect(docs.getByText('SCSS 按需摘要测试', { exact: false }).first()).toBeVisible();
+  const model = docs.getByRole('combobox', { name: 'DeepSeek 模型' });
+  await expect(model).toHaveText('DeepSeek Pro · 思考');
+  expect(preferences).toEqual(['GET']);
+  const composer = docs.locator('.acongm-gpt-composer__input');
+  await composer.fill('keep this draft');
+  await page.locator('#swap').click();
+  await expect(page.locator('#detail')).toHaveText('前端核心');
+  defaultModel = 'deepseek-v4-flash';
+  await page.locator('#swap').click();
+  await expect(model).toHaveText('DeepSeek Flash');
+  await expect(composer).toHaveValue('keep this draft');
+  expect(preferences).toEqual(['GET', 'GET']);
   expect(summaries).toBe(1);
   expect(await docs.locator('.rc-drawer-content').evaluate((node) => node.getBoundingClientRect().top)).toBeGreaterThanOrEqual(56);
   await expect(docs.locator('.rc-drawer-content')).toHaveCSS('background-color', 'rgb(18, 20, 28)');

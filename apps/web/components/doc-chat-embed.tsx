@@ -1,8 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSession } from '@acongm-peng/auth-client';
-import { DocsChatShell, usePageBoundChat, type DocChatContext } from '@acongm-peng/chat-ui/react';
+import { useCallback, useMemo, useState } from 'react';
+import { getUserSettings, useSession } from '@acongm-peng/auth-client';
+import {
+  DocsChatShell,
+  useChatModelPreference,
+  usePageBoundChat,
+  type DocChatContext,
+} from '@acongm-peng/chat-ui/docs';
 import {
   createArticleRef,
   resolveChatV1Context,
@@ -21,10 +26,20 @@ function pointerKey(userId: string, pagePath: string): string {
   return `acongm.portal.chat.v2:${userId}:${pagePath}`;
 }
 
+const resolveMentionHits = (query: string, articles?: ArticleIndexEntry[]): KnowledgeSearchHit[] =>
+  searchKnowledgeCatalog({
+    registry: getDocModulesRegistry(),
+    isolation: { allowedDomains: [], allowedModules: [] },
+    articles,
+    query,
+    limit: 16,
+  });
+
 /**
- * Portal Drawer intentionally keeps only a per-user/page chatId pointer in
- * localStorage. Transcript/history always comes from `/api/chats/:id` via the
- * shared chat module integration hook.
+ * __CUSTOM__TAG__
+ * @purpose 将 Fumadocs 的当前文档和用户身份交给共享阅读助手。
+ * @reason 文档路径决定历史归属，抽屉打开时才需要正文和登录账号的模型偏好。
+ * 浏览器仅按用户及文档保存 chatId，历史消息由共享包从 /api/chats/:id 恢复。
  */
 export function DocChatEmbed({
   apiBase = '/api',
@@ -53,11 +68,25 @@ export function DocChatEmbed({
   const { status, error, retry, accessToken, userId, clientId, isAnonymous, ensureGuestAuth } =
     useSession();
 
-  const [content, setContent] = useState('');
+  const [open, setOpen] = useState(false);
+  // 同一路由下保留已打开的历史和草稿；空正文也属于已激活的文档。
+  const [content, setContent] = useState<string>();
+  const activated = content !== undefined;
+  const onOpenChange = useCallback((next: boolean) => {
+    setOpen(next);
+    if (next) setContent(extractDocPageContent(portalContainer));
+  }, [portalContainer]);
+  const modelPreference = useChatModelPreference({
+    userId,
+    accessToken,
+    enabled: open && status === 'authenticated',
+    active,
+    baseUrl: apiBase + '/user',
+    getUserSettings,
+  });
   const [chips, setChips] = useState<KnowledgeRef[]>(() => [
     createArticleRef({ moduleKey, pagePath: summaryPath, title }),
   ]);
-  const registry = useMemo(() => getDocModulesRegistry(), []);
   const pagePointerKey = useCallback((uid: string) => pointerKey(uid, pagePath), [pagePath]);
   const prepareAuth = useCallback(async () => {
     if (userId && accessToken) {
@@ -79,6 +108,7 @@ export function DocChatEmbed({
     loadOlderMessages,
     binding,
   } = usePageBoundChat({
+    enabled: activated,
     userId,
     accessToken,
     pagePath,
@@ -94,13 +124,6 @@ export function DocChatEmbed({
     prepareAuth,
   });
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      setContent(extractDocPageContent(portalContainer));
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [pathname, portalContainer]);
-
   const context = useMemo<DocChatContext>(() => {
     const primary = resolveChatV1Context(chips);
     return {
@@ -110,7 +133,7 @@ export function DocChatEmbed({
       summariesUrl,
       historyMode: 'long',
       callSourcePrefix: 'portal',
-      defaultModel: 'deepseek-flash',
+      ...modelPreference,
       ...binding,
       runtimeKey: resolvePortalRuntimeKey({
         pagePath,
@@ -125,23 +148,12 @@ export function DocChatEmbed({
     summaryPath,
     summariesUrl,
     content,
+    modelPreference,
     binding,
     userId,
     clientId,
     isAnonymous,
   ]);
-
-  const resolveMentionHits = useCallback(
-    (query: string, articles?: ArticleIndexEntry[]): KnowledgeSearchHit[] =>
-      searchKnowledgeCatalog({
-        registry,
-        isolation: { allowedDomains: [], allowedModules: [] },
-        articles,
-        query,
-        limit: 16,
-      }),
-    [registry],
-  );
 
   const blockedByRestore = Boolean(restoreError);
   const composerDisabled =
@@ -152,7 +164,6 @@ export function DocChatEmbed({
     restoreError,
   });
   // Provide just this page's card. The client downloads the full index on @/+ only.
-  const [open, setOpen] = useState(false);
   const canLoad = open && !composerDisabled && !chatId && seedMessages === null;
   const summary = useDocumentSummary(requestPath, canLoad, apiBase);
   const effectiveSeedMessages = blockedByRestore || !chatReady
@@ -163,7 +174,7 @@ export function DocChatEmbed({
     <DocsChatShell
       portalContainer={portalContainer}
       active={active}
-      onOpenChange={setOpen}
+      onOpenChange={onOpenChange}
       notice={
         <>
           {summary.pending && <progress aria-label="内容提炼" />}

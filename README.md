@@ -7,11 +7,8 @@ acongm Platform v2 文档站 — Next.js + Fumadocs。
 ```
 portal/
 ├── apps/web/          # Next.js 应用（Fumadocs UI）
+│   └── vendor/        # 认证、导航、对话等共享包的固定版本
 ├── content/docs/      # 文档内容（MDX + meta.json）
-├── packages/
-│   ├── kb-types/      # @acongm/kb-types — ChatV1 / SummariesV1 契约
-│   ├── ui-theme/      # @acongm/ui-theme — Codex 主题 CSS 变量
-│   └── chat-ui/       # @acongm/chat-ui — ChatDrawer / ChatFullscreen
 └── scripts/           # 文档迁移脚本
 ```
 
@@ -34,13 +31,15 @@ pnpm dev
 - 本地联调先运行 `pnpm build:ai:v1 && pnpm --filter web build:remote`，再运行 `pnpm dev`。联邦入口位于 `http://localhost:3000/mf/mf-manifest.json`。
 - `pnpm exec playwright test e2e/portal-remote.spec.ts e2e/portal-header.spec.ts e2e/summary.spec.ts` 使用真实联邦构建和模拟宿主、登录及摘要服务。
 
-## Chat（Phase 1）
+## 文档阅读助手
 
-- `@acongm/kb-types`：对齐 `/api/ai/v1/chat(/stream)` 与 `summaries-v1.json`
-- `@acongm/ui-theme`：chat / dochub 可复用的 CSS token
-- `@acongm/chat-ui`：`ChatDrawer` + `ChatFullscreen` + 流式对话 / 停止重试
-- `apps/web`：`DocChatEmbed` 按路由绑定 `pagePath` / `moduleKey`（不跳转独立 chat）
-- 同源代理：`POST /api/ai/v1/chat/stream` → `api.acongm.com`
+`DocChatEmbed` 按文档路径挂载 `@acongm-peng/chat-ui/docs`。首次打开抽屉时加载对话面板、提取当前正文，并根据用户和文档对应的 `chatId` 恢复历史。关闭后重开保留草稿和当前选择。下文列出独立站的接口路径，联邦入口使用宿主传入的 API 前缀。
+
+- 刷新后从 `GET /api/chats/:id` 恢复已保存的消息。历史读取失败时，重试成功后才能继续发送。
+- 已登录用户打开抽屉时，由 `@acongm-peng/auth-client` 通过 `GET /api/user/settings` 读取模型偏好。切回仍打开的联邦助手时重新读取偏好。
+- 发送消息走 `POST /api/chats/:id/messages/stream`。未手动选择时省略 `model`，由服务端使用默认值。手动选择只应用于对话，不改写账号设置。
+
+更新共享包时核对 `apps/web/vendor` 的文件、`apps/web/package.json` 和根目录 `package.json` 中的 `pnpm.overrides`，再用 pnpm 更新锁文件。浏览器回归运行 `pnpm exec playwright test e2e/quality-gate-smoke.spec.ts e2e/portal-header.spec.ts`。
 
 ## 文档迁移
 
