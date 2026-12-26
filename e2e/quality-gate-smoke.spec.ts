@@ -72,6 +72,26 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     expect(snapshots).toHaveLength(0);
   });
 
+  test('desktop drawer leaves code blocks visible and restores the article width', async ({ page }) => {
+    await installQualityGateMocks(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/docs/core/css/scss');
+    const code = page.locator('#nd-page figure').first();
+    await expect(code).toBeVisible();
+    const width = await code.evaluate((el) => el.clientWidth);
+    await openDocsDrawer(page);
+    const drawer = page.locator('.acongm-chat-shell');
+    for (const viewport of [1280, 1180, 1440, 1280]) {
+      await page.setViewportSize({ width: viewport, height: 800 });
+      await expect.poll(async () => {
+        const [block, panel] = await Promise.all([code.boundingBox(), drawer.boundingBox()]);
+        return block && panel && block.width > 0 && block.x + block.width <= panel.x;
+      }).toBe(true);
+    }
+    await page.getByRole('button', { name: '关闭助手' }).click();
+    await expect.poll(() => code.evaluate((el) => el.clientWidth)).toBe(width);
+  });
+
   test('docs knowledge picker opens above the composer and stays in view', async ({ page }) => {
     await installQualityGateMocks(page);
     let snapshots = 0;

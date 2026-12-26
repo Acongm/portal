@@ -16,7 +16,7 @@
     "@acongm-peng/assistant-ui-theme": "file:vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz",
     "@acongm-peng/auth-client": "0.3.0",
     "@acongm-peng/chat-sdk": "file:vendor/acongm-peng-chat-sdk-0.5.0.tgz",
-    "@acongm-peng/chat-ui": "file:vendor/acongm-peng-chat-ui-0.5.2.tgz",
+    "@acongm-peng/chat-ui": "file:vendor/acongm-peng-chat-ui-0.5.3.tgz",
     "@acongm-peng/kb-catalog": "file:vendor/acongm-peng-kb-catalog-0.5.0.tgz",
     "@acongm-peng/kb-types": "file:vendor/acongm-peng-kb-types-0.5.0.tgz",
     "@acongm-peng/platform-header": "file:vendor/acongm-peng-platform-header-0.4.0.tgz",
