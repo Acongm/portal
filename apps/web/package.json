@@ -13,14 +13,14 @@
     "build:remote": "next typegen && node remote/generate.mjs && rsbuild build"
   },
   "dependencies": {
-    "@acongm-peng/agent-session-sdk": "file:vendor/acongm-peng-agent-session-sdk-0.6.0.tgz",
+    "@acongm-peng/agent-session-sdk": "file:vendor/acongm-peng-agent-session-sdk-0.7.0.tgz",
     "@acongm-peng/assistant-ui-theme": "file:vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz",
     "@acongm-peng/auth-client": "file:vendor/acongm-peng-auth-client-0.3.4.tgz",
     "@acongm-peng/chat-sdk": "file:vendor/acongm-peng-chat-sdk-0.6.1.tgz",
     "@acongm-peng/chat-ui": "file:vendor/acongm-peng-chat-ui-0.6.2.tgz",
     "@acongm-peng/kb-catalog": "file:vendor/acongm-peng-kb-catalog-0.5.0.tgz",
     "@acongm-peng/kb-types": "file:vendor/acongm-peng-kb-types-0.5.1.tgz",
-    "@acongm-peng/platform-header": "file:vendor/acongm-peng-platform-header-0.9.0.tgz",
+    "@acongm-peng/platform-header": "file:vendor/acongm-peng-platform-header-0.10.0.tgz",
     "@acongm-peng/ui-theme": "0.3.0",
     "@base-ui/react": "1.6.0",
     "@supabase/ssr": "^0.6.1",

@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@acongm-peng/agent-session-sdk': file:apps/web/vendor/acongm-peng-agent-session-sdk-0.6.0.tgz
+  '@acongm-peng/agent-session-sdk': file:apps/web/vendor/acongm-peng-agent-session-sdk-0.7.0.tgz
   '@acongm-peng/assistant-ui-theme': file:apps/web/vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz
   '@acongm-peng/chat-sdk': file:apps/web/vendor/acongm-peng-chat-sdk-0.6.1.tgz
   '@acongm-peng/chat-ui': file:apps/web/vendor/acongm-peng-chat-ui-0.6.2.tgz
@@ -26,8 +26,8 @@ importers:
   apps/web:
     dependencies:
       '@acongm-peng/agent-session-sdk':
-        specifier: file:vendor/acongm-peng-agent-session-sdk-0.6.0.tgz
-        version: file:apps/web/vendor/acongm-peng-agent-session-sdk-0.6.0.tgz
+        specifier: file:vendor/acongm-peng-agent-session-sdk-0.7.0.tgz
+        version: file:apps/web/vendor/acongm-peng-agent-session-sdk-0.7.0.tgz
       '@acongm-peng/assistant-ui-theme':
         specifier: file:vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz
         version: file:apps/web/vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz
@@ -47,8 +47,8 @@ importers:
         specifier: file:vendor/acongm-peng-kb-types-0.5.1.tgz
         version: file:apps/web/vendor/acongm-peng-kb-types-0.5.1.tgz
       '@acongm-peng/platform-header':
-        specifier: file:vendor/acongm-peng-platform-header-0.9.0.tgz
-        version: file:apps/web/vendor/acongm-peng-platform-header-0.9.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: file:vendor/acongm-peng-platform-header-0.10.0.tgz
+        version: file:apps/web/vendor/acongm-peng-platform-header-0.10.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/ui-theme':
         specifier: 0.3.0
         version: 0.3.0
@@ -131,9 +131,9 @@ importers:
 
 packages:
 
-  '@acongm-peng/agent-session-sdk@file:apps/web/vendor/acongm-peng-agent-session-sdk-0.6.0.tgz':
-    resolution: {integrity: sha512-wKs93NzYOCAUGuBb1E3tCt/Mc+9uTbaOKUv6zFW6iWwUCKT6wozdjCyv55z97A+EGX1T+BcFtoHvJmKoSw1LgA==, tarball: file:apps/web/vendor/acongm-peng-agent-session-sdk-0.6.0.tgz}
-    version: 0.6.0
+  '@acongm-peng/agent-session-sdk@file:apps/web/vendor/acongm-peng-agent-session-sdk-0.7.0.tgz':
+    resolution: {integrity: sha512-Y0ZwERJPW1yQ6FIEHT15+6EXOwX7Aoyd83F/WBkOoPvV1BkxH2+FGtIhgQOwbp+jOXsCp9ouPU8e1/49MvvNAw==, tarball: file:apps/web/vendor/acongm-peng-agent-session-sdk-0.7.0.tgz}
+    version: 0.7.0
 
   '@acongm-peng/assistant-ui-theme@file:apps/web/vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz':
     resolution: {integrity: sha512-zHTaByXsx6z/Dxd4OXPwlWh4HZqbVfsOulbDtWs9G565mqXsWtQRIFV1IIt8snA7f9yvWuaQ/7WjKap2pJ+4Jg==, tarball: file:apps/web/vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz}
@@ -169,9 +169,9 @@ packages:
     resolution: {integrity: sha512-YBPKg3JhAPdsLwPOBk4fy0VY3DGEIJQlJ8gdiEQ4iGpTihEIDY+J2o+7mU6med1i+W5Rb4sWMejxAXfrt357Ww==, tarball: file:apps/web/vendor/acongm-peng-kb-types-0.5.1.tgz}
     version: 0.5.1
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.9.0.tgz':
-    resolution: {integrity: sha512-JJ1gXedQEjzDRGxCQf83kqJveyl8O6lOU2myGjy78Cei64FFVrhR5YezFcX6lJ+9ow30RSSRiJbnQulNj2zW4Q==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.9.0.tgz}
-    version: 0.9.0
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.10.0.tgz':
+    resolution: {integrity: sha512-XTaJuQxVKiiMatS9qb7pUwy+WM8LORoqZPq6QPSFPjrJHsgiY2C8MsRUqeBGdx3HHWbFbVg2HGUVgslzbiysMQ==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.10.0.tgz}
+    version: 0.10.0
     peerDependencies:
       react: ^18.3.1 || ^19.0.0
       react-dom: ^18.3.1 || ^19.0.0
@@ -3521,7 +3521,7 @@ onlyBuiltDependencies:
 
 snapshots:
 
-  '@acongm-peng/agent-session-sdk@file:apps/web/vendor/acongm-peng-agent-session-sdk-0.6.0.tgz': {}
+  '@acongm-peng/agent-session-sdk@file:apps/web/vendor/acongm-peng-agent-session-sdk-0.7.0.tgz': {}
 
   '@acongm-peng/assistant-ui-theme@file:apps/web/vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz':
     dependencies:
@@ -3541,7 +3541,7 @@ snapshots:
 
   '@acongm-peng/chat-sdk@file:apps/web/vendor/acongm-peng-chat-sdk-0.6.1.tgz':
     dependencies:
-      '@acongm-peng/agent-session-sdk': file:apps/web/vendor/acongm-peng-agent-session-sdk-0.6.0.tgz
+      '@acongm-peng/agent-session-sdk': file:apps/web/vendor/acongm-peng-agent-session-sdk-0.7.0.tgz
       '@acongm-peng/kb-types': file:apps/web/vendor/acongm-peng-kb-types-0.5.1.tgz
       eventsource-parser: 4.1.3
 
@@ -3585,9 +3585,9 @@ snapshots:
 
   '@acongm-peng/kb-types@file:apps/web/vendor/acongm-peng-kb-types-0.5.1.tgz':
     dependencies:
-      '@acongm-peng/agent-session-sdk': file:apps/web/vendor/acongm-peng-agent-session-sdk-0.6.0.tgz
+      '@acongm-peng/agent-session-sdk': file:apps/web/vendor/acongm-peng-agent-session-sdk-0.7.0.tgz
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.9.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.10.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react: 19.2.8

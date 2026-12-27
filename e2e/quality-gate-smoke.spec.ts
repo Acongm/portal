@@ -40,12 +40,13 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await expect(projects).toBeVisible({ timeout: 30_000 });
     await projects.click();
     const options = page.getByRole('option');
-    await expect(options).toHaveCount(5);
+    await expect(options).toHaveCount(6);
     await expect(options.nth(0)).toHaveAccessibleName('Portal');
     await expect(options.nth(1)).toHaveAccessibleName('文档');
     await expect(options.nth(2)).toHaveAccessibleName('Chat');
     await expect(options.nth(3)).toHaveAccessibleName('教育');
-    await expect(options.nth(4)).toHaveAccessibleName('笔记');
+    await expect(options.nth(4)).toHaveAccessibleName('家庭助手');
+    await expect(options.nth(5)).toHaveAccessibleName('笔记');
     await page.keyboard.press('Escape');
     await expect(projects).toBeFocused();
     await expect(page.getByRole('button', { name: '登录' })).toBeVisible();

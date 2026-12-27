@@ -15,7 +15,7 @@ import { PortalThemeSwitchWithKnowledge } from './portal-theme-switch-with-knowl
 const HeaderTool = createContext<HTMLSpanElement | null>(null);
 
 const StandaloneSwitcher = () => (
-  <ProjectSwitcher current="portal" edu="https://edu.acongm.com/" notes="https://acongm.com/notes" onProjectChange={openStandaloneProject} />
+  <ProjectSwitcher current="portal" edu="https://edu.acongm.com/" life="https://acongm.com/life" notes="https://acongm.com/notes" onProjectChange={openStandaloneProject} />
 );
 
 const HeaderActions = () => (
