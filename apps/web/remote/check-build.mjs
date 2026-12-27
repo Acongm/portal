@@ -1,3 +1,4 @@
+import { documentSlugs } from '../lib/document-slugs.mjs';
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { loader } from 'fumadocs-core/source';
@@ -13,7 +14,11 @@ assert.deepEqual(manifest.shared, []);
 const prerendered = Object.keys(read('.next/prerender-manifest.json').routes)
   .filter((path) => /^\/docs(?:\/|$)/.test(path))
   .map(decodeURI);
-const pages = loader({ baseUrl: '/docs', source: { files } }).getPages();
+const pages = loader({ slugs: documentSlugs, baseUrl: '/docs', source: { files } }).getPages();
+for (const [file, suffix] of [['index', ''], ['entry', '/INDEX']]) {
+  const page = pages.find(({ path }) => path === `career/interview-prep/${file}.mdx`);
+  assert.equal(page?.url, `/docs/career/interview-prep${suffix}`);
+}
 assert.deepEqual(pages.map(({ url }) => decodeURI(url)).sort(), prerendered.sort());
 assert.deepEqual(pages.map(({ path }) => path).sort(), Object.keys(articles).sort());
 console.log(`Portal MF: ${pages.length} article URLs match the standalone build`);

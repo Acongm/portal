@@ -1,3 +1,5 @@
+import { documentSlugs } from './document-slugs.mjs';
+
 function listKnownModuleFolders(registry) {
   const folders = new Set();
   for (const domain of registry.domains ?? []) {
@@ -15,7 +17,8 @@ function listKnownModuleFolders(registry) {
 }
 
 export function filePathToLegacyPagePath(relPath, registry) {
-  const parts = relPath.replace(/\.(mdx?)$/i, '').split('/');
+  const publicSlugs = documentSlugs({ path: relPath });
+  const parts = publicSlugs ?? relPath.replace(/\.(mdx?)$/i, '').split('/');
   const knownFolders = listKnownModuleFolders(registry);
 
   let folder = '';
@@ -38,7 +41,7 @@ export function filePathToLegacyPagePath(relPath, registry) {
   }
 
   const last = slugParts[slugParts.length - 1];
-  if (/^(index|readme)$/i.test(last)) {
+  if (!publicSlugs && /^(index|readme)$/i.test(last)) {
     return `/${folder}/README.md`;
   }
 

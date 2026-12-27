@@ -2,7 +2,7 @@
   "title": "面试准备",
   "pages": [
     "index",
-    "INDEX",
+    "entry",
     "BLINDSPOTS",
     "matrix__bundler-webpack-vite-rollup",
     "matrix__cicd-release-strategy",

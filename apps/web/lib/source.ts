@@ -1,3 +1,4 @@
+import { documentSlugs } from './document-slugs.mjs';
 import { loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
 import { docsContentRoute, docsImageRoute, docsRoute } from './shared';
@@ -21,6 +22,7 @@ const docs = defineDocs({
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const source = loader({
   baseUrl: docsRoute,
+  slugs: documentSlugs,
   source: docs.toFumadocsSource(),
   plugins: [lucideIconsPlugin()],
 });

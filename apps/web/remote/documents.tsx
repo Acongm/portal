@@ -1,3 +1,4 @@
+import { documentSlugs } from '../lib/document-slugs.mjs';
 import { loader } from 'fumadocs-core/source';
 import { articles, files } from 'portal-content';
 import { DomainLayout } from '@/components/domain-layout';
@@ -10,7 +11,7 @@ import { docsRoute } from '@/lib/shared';
 import { DocumentBindings, HeaderBindings } from './header';
 import { useBridge, useLocation } from './navigation';
 
-const source = loader({ baseUrl: docsRoute, source: { files } });
+const source = loader({ slugs: documentSlugs, baseUrl: docsRoute, source: { files } });
 
 const Missing = () => <><HeaderBindings /><p role="alert">404</p></>;
 

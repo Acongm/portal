@@ -3518,6 +3518,10 @@
       "processedAt": "2026-06-14T14:40:36.827Z",
       "reason": "preserved-until-reanalysis"
     },
+    "/interview-prep/INDEX.md": {
+      "sourceHash": "sha256:b12add5bb61fe1804389c8a62e8620aa90c1be53404584d582971d80f235818a",
+      "status": "missing"
+    },
     "/interview-prep/matrix__bundler-webpack-vite-rollup.md": {
       "sourceHash": "sha256:3c7232a8b7bffce553ee5f0e91d5911dd5d5c03b3e7b1d42c899d1ea54b45083",
       "analysisHash": "sha256:97a09445a8df6ba096ba5b151e8350c5e0d6eeed0954d9e8c0ecdded7b97179d",

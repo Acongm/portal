@@ -171,7 +171,7 @@ export function buildModuleIndex(snapshot, registry) {
     const moduleKey = segments[0];
     if (!moduleKey || !moduleDescriptions.has(moduleKey)) continue;
     const slug = segments.slice(1).join('/');
-    if (!slug || /^readme$/i.test(slug.replace(/\.md$/i, ''))) continue;
+    if (!slug || /^(readme|index)$/i.test(slug.replace(/\.md$/i, ''))) continue;
 
     if (!modules[moduleKey]) {
       modules[moduleKey] = {

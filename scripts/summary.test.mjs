@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createSummaryReader } from '../apps/web/lib/summary-cache.mjs';
 import { generateDocumentSummary } from '../apps/web/lib/summary-provider.mjs';
-import { buildModuleIndex } from './ai-summary-v1.mjs';
+import { buildModuleIndex, filePathToLegacyPagePath } from './ai-summary-v1.mjs';
 
 const doc = { title: 'CSS', legacyPath: '/css/scss.md', content: 'article body' };
 const settings = { model: 'test', apiKey: 'local-test', baseUrl: 'https://test.invalid/v1' };
@@ -111,4 +111,14 @@ test('provider rejects failures and mock output before populating the success ca
   for (let index = 0; index < 5; index++)
     await assert.rejects(generateDocumentSummary(doc, settings));
   assert.equal((await generateDocumentSummary(doc, settings)).summary, 'OK');
+});
+
+test('面试准备的总纲和入口使用不同摘要键，索引页不会成为普通搜索结果', () => {
+  const registry = { domains: [{ nestedModules: [{ folder: 'interview-prep' }] }] };
+  const key = name => filePathToLegacyPagePath('career/interview-prep/' + name + '.mdx', registry);
+  assert.equal(key('index'), '/interview-prep/README.md');
+  assert.equal(key('entry'), '/interview-prep/INDEX.md');
+  const files = Object.fromEntries(['index', 'entry', 'BLINDSPOTS'].map(name => [key(name), { status: 'missing' }]));
+  const index = buildModuleIndex({ files }, registry);
+  assert.deepEqual(index.modules['interview-prep'].files.map(row => row.path), [key('BLINDSPOTS')]);
 });
