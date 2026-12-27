@@ -6,7 +6,7 @@ import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { SidebarTrigger, useSidebar } from 'fumadocs-ui/layouts/docs/slots/sidebar';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { PanelLeft } from 'lucide-react';
-import { ProjectSwitcher } from '@acongm-peng/platform-header';
+import { ProjectSwitcher, useHistorySwipe } from '@acongm-peng/platform-header';
 import { openStandaloneProject } from '@acongm-peng/platform-header/remote';
 import '@acongm-peng/platform-header/style.css';
 import { HomeContainer } from './home-container';
@@ -25,6 +25,7 @@ const HeaderActions = () => (
 );
 
 export const PlatformBar = ({ children, nav, ...options }: BaseLayoutProps) => {
+  useHistorySwipe();
   const [tool, setTool] = useState<HTMLSpanElement | null>(null);
   return (
     <HeaderTool.Provider value={tool}>

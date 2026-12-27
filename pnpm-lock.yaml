@@ -47,8 +47,8 @@ importers:
         specifier: file:vendor/acongm-peng-kb-types-0.5.1.tgz
         version: file:apps/web/vendor/acongm-peng-kb-types-0.5.1.tgz
       '@acongm-peng/platform-header':
-        specifier: file:vendor/acongm-peng-platform-header-0.7.1.tgz
-        version: file:apps/web/vendor/acongm-peng-platform-header-0.7.1.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: file:vendor/acongm-peng-platform-header-0.8.0.tgz
+        version: file:apps/web/vendor/acongm-peng-platform-header-0.8.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/ui-theme':
         specifier: 0.3.0
         version: 0.3.0
@@ -169,9 +169,9 @@ packages:
     resolution: {integrity: sha512-YBPKg3JhAPdsLwPOBk4fy0VY3DGEIJQlJ8gdiEQ4iGpTihEIDY+J2o+7mU6med1i+W5Rb4sWMejxAXfrt357Ww==, tarball: file:apps/web/vendor/acongm-peng-kb-types-0.5.1.tgz}
     version: 0.5.1
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.7.1.tgz':
-    resolution: {integrity: sha512-SZtGWU493Ym0up7mCz+aW2mEy2vozVnokNyLwGqODG5X8xqNtKUZKtCIirm6/i1TTE5XpaQhRFJRts+v1He64Q==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.7.1.tgz}
-    version: 0.7.1
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.8.0.tgz':
+    resolution: {integrity: sha512-hBX7gfx8E876p9UyV6QPCXvQOP0S1aQaaf5qrSS63wX4K3OG5yzWL3JlABmEKayLBvVNMkWkaDFRih93qE31vg==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.8.0.tgz}
+    version: 0.8.0
     peerDependencies:
       react: ^18.3.1 || ^19.0.0
       react-dom: ^18.3.1 || ^19.0.0
@@ -3587,7 +3587,7 @@ snapshots:
     dependencies:
       '@acongm-peng/agent-session-sdk': file:apps/web/vendor/acongm-peng-agent-session-sdk-0.5.1.tgz
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.7.1.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.8.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react: 19.2.8
