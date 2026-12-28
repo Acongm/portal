@@ -13,7 +13,7 @@
     "build:remote": "next typegen && node remote/generate.mjs && rsbuild build"
   },
   "dependencies": {
-    "@acongm-peng/agent-session-sdk": "file:vendor/acongm-peng-agent-session-sdk-0.7.0.tgz",
+    "@acongm-peng/agent-session-sdk": "file:vendor/acongm-peng-agent-session-sdk-0.8.0.tgz",
     "@acongm-peng/assistant-ui-theme": "file:vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz",
     "@acongm-peng/auth-client": "file:vendor/acongm-peng-auth-client-0.3.4.tgz",
     "@acongm-peng/chat-sdk": "file:vendor/acongm-peng-chat-sdk-0.6.1.tgz",

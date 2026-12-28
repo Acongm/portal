@@ -39,7 +39,7 @@
       "sharp"
     ],
     "overrides": {
-      "@acongm-peng/agent-session-sdk": "file:apps/web/vendor/acongm-peng-agent-session-sdk-0.7.0.tgz",
+      "@acongm-peng/agent-session-sdk": "file:apps/web/vendor/acongm-peng-agent-session-sdk-0.8.0.tgz",
       "@acongm-peng/assistant-ui-theme": "file:apps/web/vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz",
       "@acongm-peng/chat-sdk": "file:apps/web/vendor/acongm-peng-chat-sdk-0.6.1.tgz",
       "@acongm-peng/chat-ui": "file:apps/web/vendor/acongm-peng-chat-ui-0.6.2.tgz",
