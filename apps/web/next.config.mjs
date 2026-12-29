@@ -18,6 +18,8 @@ for (const domain of registry.domains) {
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  // 测试时避免开发指示器遮住窄屏全宽助手的左下角按钮。
+  ...(process.env.PLAYWRIGHT_TEST === '1' ? { devIndicators: false } : {}),
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
   transpilePackages: [
     '@acongm-peng/chat-ui',

@@ -1,7 +1,7 @@
+import './global.css';
 import { PlatformBar } from '@/components/platform-bar';
 import { baseOptions } from '@/lib/layout.shared';
 import { RootProvider } from 'fumadocs-ui/provider/next';
-import './global.css';
 import { Inter } from 'next/font/google';
 import type { Metadata } from 'next';
 import { ThemeCookieBridge } from '@/components/theme-cookie-bridge';

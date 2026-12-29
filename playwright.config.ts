@@ -30,6 +30,7 @@ export default defineConfig({
     timeout: 180_000,
     env: {
       PORT: '3310',
+      PLAYWRIGHT_TEST: '1',
       // No test run may charge a real summary provider.
       AI_API_KEY: '',
       AI_SUMMARY_ENDPOINT: '',

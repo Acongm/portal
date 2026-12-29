@@ -8,7 +8,7 @@ overrides:
   '@acongm-peng/agent-session-sdk': file:apps/web/vendor/acongm-peng-agent-session-sdk-0.8.0.tgz
   '@acongm-peng/assistant-ui-theme': file:apps/web/vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz
   '@acongm-peng/chat-sdk': file:apps/web/vendor/acongm-peng-chat-sdk-0.6.1.tgz
-  '@acongm-peng/chat-ui': file:apps/web/vendor/acongm-peng-chat-ui-0.6.2.tgz
+  '@acongm-peng/chat-ui': file:apps/web/vendor/acongm-peng-chat-ui-0.6.3.tgz
   '@acongm-peng/kb-catalog': file:apps/web/vendor/acongm-peng-kb-catalog-0.5.0.tgz
   '@acongm-peng/kb-types': file:apps/web/vendor/acongm-peng-kb-types-0.5.1.tgz
 
@@ -34,12 +34,15 @@ importers:
       '@acongm-peng/auth-client':
         specifier: file:vendor/acongm-peng-auth-client-0.3.4.tgz
         version: file:apps/web/vendor/acongm-peng-auth-client-0.3.4.tgz(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@acongm-peng/base-ui':
+        specifier: file:vendor/acongm-peng-base-ui-0.2.0.tgz
+        version: file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/chat-sdk':
         specifier: file:vendor/acongm-peng-chat-sdk-0.6.1.tgz
         version: file:apps/web/vendor/acongm-peng-chat-sdk-0.6.1.tgz
       '@acongm-peng/chat-ui':
-        specifier: file:vendor/acongm-peng-chat-ui-0.6.2.tgz
-        version: file:apps/web/vendor/acongm-peng-chat-ui-0.6.2.tgz(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))
+        specifier: file:vendor/acongm-peng-chat-ui-0.6.3.tgz
+        version: file:apps/web/vendor/acongm-peng-chat-ui-0.6.3.tgz(@acongm-peng/base-ui@file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))
       '@acongm-peng/kb-catalog':
         specifier: file:vendor/acongm-peng-kb-catalog-0.5.0.tgz
         version: file:apps/web/vendor/acongm-peng-kb-catalog-0.5.0.tgz
@@ -47,8 +50,8 @@ importers:
         specifier: file:vendor/acongm-peng-kb-types-0.5.1.tgz
         version: file:apps/web/vendor/acongm-peng-kb-types-0.5.1.tgz
       '@acongm-peng/platform-header':
-        specifier: file:vendor/acongm-peng-platform-header-0.10.0.tgz
-        version: file:apps/web/vendor/acongm-peng-platform-header-0.10.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: file:vendor/acongm-peng-platform-header-0.11.0.tgz
+        version: file:apps/web/vendor/acongm-peng-platform-header-0.11.0.tgz(@acongm-peng/base-ui@file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/ui-theme':
         specifier: 0.3.0
         version: 0.3.0
@@ -146,14 +149,22 @@ packages:
       '@supabase/supabase-js': ^2.49.1
       react: ^19.0.0
 
+  '@acongm-peng/base-ui@file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz':
+    resolution: {integrity: sha512-WWfDK+N4cicNGhtU2RIXkuAS32iz+XKgQvCj2MerL7YDKLUHOqkipTk3MfQbJ0K8Ts4gslWZ5v+hKf/PdItxAg==, tarball: file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz}
+    version: 0.2.0
+    peerDependencies:
+      react: ^18.3.1 || ^19.0.0
+      react-dom: ^18.3.1 || ^19.0.0
+
   '@acongm-peng/chat-sdk@file:apps/web/vendor/acongm-peng-chat-sdk-0.6.1.tgz':
     resolution: {integrity: sha512-vD2zkALIipusZ4cSBX4H6cvXvZwQ27j8V/HT5kx72BLKKkgxS21xs5TOyq/xGOBLWk9ykdrx7Rs4OOs6+44F0g==, tarball: file:apps/web/vendor/acongm-peng-chat-sdk-0.6.1.tgz}
     version: 0.6.1
 
-  '@acongm-peng/chat-ui@file:apps/web/vendor/acongm-peng-chat-ui-0.6.2.tgz':
-    resolution: {integrity: sha512-FOicxxr9hVN5FmW7YS5cuiFRlXJkcLk/1CBkxnyMPSjsZMYhvUXD1z2EKYAdv1uqX4Jd74nD+M7EpzOlXB9muw==, tarball: file:apps/web/vendor/acongm-peng-chat-ui-0.6.2.tgz}
-    version: 0.6.2
+  '@acongm-peng/chat-ui@file:apps/web/vendor/acongm-peng-chat-ui-0.6.3.tgz':
+    resolution: {integrity: sha512-Nqep4ld4w4lZnOegmr5Kvpxx8seG7jiCSZ1zEwP7WuaURke//EZhLA6Z/nN//zfSUHmwScqQSrhunbV1+N4uLA==, tarball: file:apps/web/vendor/acongm-peng-chat-ui-0.6.3.tgz}
+    version: 0.6.3
     peerDependencies:
+      '@acongm-peng/base-ui': 0.2.0
       react: ^19.0.0
       react-dom: ^19.0.0
 
@@ -169,10 +180,11 @@ packages:
     resolution: {integrity: sha512-YBPKg3JhAPdsLwPOBk4fy0VY3DGEIJQlJ8gdiEQ4iGpTihEIDY+J2o+7mU6med1i+W5Rb4sWMejxAXfrt357Ww==, tarball: file:apps/web/vendor/acongm-peng-kb-types-0.5.1.tgz}
     version: 0.5.1
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.10.0.tgz':
-    resolution: {integrity: sha512-XTaJuQxVKiiMatS9qb7pUwy+WM8LORoqZPq6QPSFPjrJHsgiY2C8MsRUqeBGdx3HHWbFbVg2HGUVgslzbiysMQ==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.10.0.tgz}
-    version: 0.10.0
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.11.0.tgz':
+    resolution: {integrity: sha512-FGV8kzMhQv/NhYLtA3pJj7YfnJYxl8fg+0Zd3ir5EGvY2Aq5KQ6ye3cznMJFxQniRmii9NVv7o2LptnxjVESLQ==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.11.0.tgz}
+    version: 0.11.0
     peerDependencies:
+      '@acongm-peng/base-ui': 0.2.0
       react: ^18.3.1 || ^19.0.0
       react-dom: ^18.3.1 || ^19.0.0
 
@@ -3539,15 +3551,26 @@ snapshots:
       - date-fns
       - react-dom
 
+  '@acongm-peng/base-ui@file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+    transitivePeerDependencies:
+      - '@date-fns/tz'
+      - '@types/react'
+      - date-fns
+
   '@acongm-peng/chat-sdk@file:apps/web/vendor/acongm-peng-chat-sdk-0.6.1.tgz':
     dependencies:
       '@acongm-peng/agent-session-sdk': file:apps/web/vendor/acongm-peng-agent-session-sdk-0.8.0.tgz
       '@acongm-peng/kb-types': file:apps/web/vendor/acongm-peng-kb-types-0.5.1.tgz
       eventsource-parser: 4.1.3
 
-  '@acongm-peng/chat-ui@file:apps/web/vendor/acongm-peng-chat-ui-0.6.2.tgz(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))':
+  '@acongm-peng/chat-ui@file:apps/web/vendor/acongm-peng-chat-ui-0.6.3.tgz(@acongm-peng/base-ui@file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(use-sync-external-store@1.6.0(react@19.2.8))':
     dependencies:
       '@acongm-peng/assistant-ui-theme': file:apps/web/vendor/acongm-peng-assistant-ui-theme-0.4.0.tgz
+      '@acongm-peng/base-ui': file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/chat-sdk': file:apps/web/vendor/acongm-peng-chat-sdk-0.6.1.tgz
       '@acongm-peng/kb-catalog': file:apps/web/vendor/acongm-peng-kb-catalog-0.5.0.tgz
       '@acongm-peng/ui-theme': 0.3.0
@@ -3587,8 +3610,9 @@ snapshots:
     dependencies:
       '@acongm-peng/agent-session-sdk': file:apps/web/vendor/acongm-peng-agent-session-sdk-0.8.0.tgz
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.10.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.11.0.tgz(@acongm-peng/base-ui@file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
+      '@acongm-peng/base-ui': file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)

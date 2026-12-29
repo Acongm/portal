@@ -3,6 +3,7 @@
 @import 'fumadocs-ui/css/preset.css';
 @import '@acongm-peng/ui-theme/tokens.css';
 @import '@acongm-peng/ui-theme/auth.css';
+@import '@acongm-peng/base-ui/style.css';
 
 /* Docs / Home 全宽布局：侧栏与顶栏贴边，内容区吃满宽度 */
 :root {
@@ -235,6 +236,16 @@ html > body[data-scroll-locked] {
 }
 
 @media (width < 48rem) {
+  /* 代码块两侧沿用正文留白，保留原生横向滚动区及复制操作。 */
+  #nd-page .prose > figure.shiki {
+    margin: 0.75rem -0.75rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  #nd-page .prose > figure.shiki .fd-scroll-container {
+    padding-inline: 0;
+  }
   .portal-header-title {
     padding-inline-start: 9px;
     font-size: 0.8125rem;

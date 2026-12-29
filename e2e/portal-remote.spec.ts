@@ -160,6 +160,12 @@ test('真实联邦容器加载两个独立入口，保留阅读状态并委托�
   await expect(docs.getByText('SCSS 按需摘要测试', { exact: false }).first()).toBeVisible();
   const model = docs.getByRole('combobox', { name: 'DeepSeek 模型' });
   await expect(model).toHaveText('DeepSeek Pro · 思考');
+  await model.press('Enter');
+  const option = docs.getByRole('option', { name: 'DeepSeek Flash' });
+  await expect(option).toBeInViewport({ ratio: 1 });
+  await option.click({ trial: true });
+  await page.keyboard.press('Escape');
+  await expect(model).toBeFocused();
   expect(preferences).toEqual(['GET']);
   const composer = docs.locator('.acongm-gpt-composer__input');
   await composer.fill('keep this draft');

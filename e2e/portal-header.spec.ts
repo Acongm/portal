@@ -30,6 +30,39 @@ test('a single header persists from the home page into real docs', async ({ page
   await expect(header).toHaveAttribute('data-persistent', 'true');
 });
 
+test('mobile home keeps modules full width and articles skip the repeated breadcrumb', async ({ page }) => {
+  await installQualityGateMocks(page);
+  await page.setViewportSize({ width: 360, height: 760 });
+  await page.goto('/');
+  const home = page.locator('section').first();
+  await expect(home.getByRole('heading', { name: 'acongm', level: 1 })).toHaveCount(1);
+  await expect(home.locator('img')).toBeHidden();
+  const domains = home.getByRole('navigation', { name: '按领域浏览' });
+  const last = domains.getByRole('link').last();
+  await expect(last).not.toBeInViewport();
+  await domains.hover();
+  await page.mouse.wheel(1000, 0);
+  await expect(last).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('body')).toHaveJSProperty('scrollWidth', 360);
+  const card = page.locator('section [data-slot="card"]').first();
+  await expect(card).toHaveCSS('border-top-width', '0px');
+  await expect(card).toHaveCSS('width', '336px');
+  await expect(card.getByRole('link')).toBeInViewport();
+  const href = await last.getAttribute('href');
+  if (!href) throw new Error('首页末项缺少链接');
+  await last.click();
+  await expect(page).toHaveURL(href);
+  await page.goto('/docs/core/css/scss');
+  const article = page.locator('#nd-page');
+  await expect(article.locator('h1').first()).toBeVisible();
+  await expect(article.locator('> :visible').first()).toHaveJSProperty('tagName', 'H1');
+  await expect(article).toHaveCSS('width', '360px');
+  const sample = article.locator('figure.shiki').first();
+  await expect(sample).toHaveCSS('width', '360px');
+  await expect(sample.getByRole('button')).toBeInViewport();
+  await expect(page.locator('body')).toHaveJSProperty('scrollWidth', 360);
+});
+
 test('mobile footer links stay clear of the floating assistant', async ({ page }) => {
   await installQualityGateMocks(page);
   await page.setViewportSize({ width: 390, height: 780 });

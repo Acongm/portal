@@ -32,7 +32,13 @@ export const DocumentArticle = ({
     : undefined;
   return (
     <>
-      <DocsPage toc={toc} full={full} footer={{ className: 'max-md:mr-14 md:max-xl:mr-30' }}>
+      <DocsPage
+        toc={toc}
+        full={full}
+        className="max-md:gap-3 max-md:px-3 max-md:py-3"
+        breadcrumb={{ className: 'max-md:hidden' }}
+        footer={{ className: 'max-md:mr-14 max-md:gap-1 max-md:[&>a]:border-0 max-md:[&>a]:px-0 max-md:[&>a]:py-2 md:max-xl:mr-30' }}
+      >
         <DocsTitle>{title}</DocsTitle>
         {description ? <DocsDescription className="mb-0">{description}</DocsDescription> : null}
         <DocsBody>{children}</DocsBody>
