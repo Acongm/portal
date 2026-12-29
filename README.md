@@ -25,6 +25,8 @@ pnpm dev
 
 `www.acongm.com` 使用 Next App Router 独立渲染。相同部署的 [联邦清单](https://www.acongm.com/mf/mf-manifest.json) 通过 Rsbuild 和 Module Federation 暴露 `portal/Module`。Shell 在 Portal、文档两个容器中分别调用 `mount`，每个容器独占 React 19 根。项目切换保留组件状态，宿主释放实例才调用 `unmount`。
 
+Shell 将首页的文档链接与顶栏文档入口交给同一个阅读实例。带有 `data-project="portal"` 和 `data-project="docs"` 的宿主负责展示和隐藏各自的容器，切换时保留页面节点。旧宿主允许两个入口分别打开文章，隐藏时会移除对应的 DOM，避免重复锚点。切文章时保留领域目录，标题和目录选中项立即跟随地址变化，正文分块加载完成后恢复阅读位置。
+
 首页、文章和目录共用组件。两种构建读取同一个 `content/docs` 目录、Fumadocs 配置和摘要索引。联邦入口使用原站路径匹配文章，正文按页加载；搜索、标题、侧栏与导航通过 `ProjectBridge` 对接，API 前缀由宿主提供。只有独立站使用 Next 路由。
 
 - `pnpm build` 生成联邦产物和 Next 站点，最后逐项校验两者的文章 URL 并检查清单。

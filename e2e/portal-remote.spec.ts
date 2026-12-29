@@ -4,16 +4,22 @@ import { installPortalUser } from './fixtures/portal-session';
 
 const host = 'http://localhost:8127/';
 
-const mountPortal = async (page: Page, baseURL?: string) => {
+const mountPortal = async (
+  page: Page,
+  baseURL?: string,
+  { initialDoc = '/docs/core/css/scss', retained = false } = {},
+) => {
   if (!baseURL) throw new Error('缺少 Portal 测试地址');
   await page.context().grantPermissions(['local-network-access'], { origin: host });
   await page.route(host, (route) => route.fulfill({
     contentType: 'text/html',
     body: `<!doctype html>
+      <meta charset="utf-8">
       <style>body{margin:0}header{height:56px}.slot{height:calc(100dvh - 56px);overflow:auto}</style>
       <header><button id="swap">切换</button><button id="search">搜索</button>
       <button id="sidebar">目录</button><button id="dispose">卸载</button><button id="theme">主题</button><span id="detail"></span></header>
-      <div class="slot remote-slot" id="portalSlot"></div><div class="slot remote-slot" id="docsSlot" hidden></div>
+      <div class="slot remote-slot" id="portalSlot" ${retained ? 'data-project="portal"' : ''}></div>
+      <div class="slot remote-slot" id="docsSlot" ${retained ? 'data-project="docs"' : ''} hidden></div>
       <script type="module">
         const base = '${baseURL}/mf/';
         const { name, metaData } = await (await fetch(base + 'mf-manifest.json')).json();
@@ -64,7 +70,7 @@ const mountPortal = async (page: Page, baseURL?: string) => {
         }
         theme.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
         const togglePortal = start('portal', portalSlot, '/', true);
-        const toggleDocs = start('docs', docsSlot, '/docs/core/css/scss', false);
+        const toggleDocs = start('docs', docsSlot, ${JSON.stringify(initialDoc)}, false);
         swap.onclick = () => { togglePortal(); toggleDocs(); };
         search.onclick = () => current('search');
         sidebar.onclick = () => current('sidebar');
@@ -131,16 +137,19 @@ test('真实联邦容器加载两个独立入口，保留阅读状态并委托�
   await expect(page.locator('#detail')).toHaveText('常用 SCSS 宏');
   expect(await docs.evaluate((slot) => slot.scrollTop)).toBe(410);
   // 让下一篇正文的真实异步分块首次请求失败。重试后能读到正文，后退仍回到原先位置。
+  const sidebar = await docs.locator('#nd-sidebar').elementHandle();
   const chunk = /\/mf\/static\/js\/async\/[^/?]+\.js$/;
   await page.route(chunk, (route) => route.abort('failed'), { times: 1 });
   await docs.locator('#nd-sidebar a[href$="/docs/core/JavaScript"]').first().click();
   await expect(docs.getByRole('alert')).toBeVisible();
+  expect(await sidebar.evaluate((node) => node.isConnected)).toBe(true);
   await docs.getByRole('button', { name: '重试' }).click();
   await expect(docs.locator('#nd-page h1')).toHaveText('js 基础知识');
   expect(await docs.evaluate((slot) => slot.scrollTop)).toBe(0);
   await page.goBack();
   await expect(docs.locator('#nd-page h1')).toHaveText('常用 SCSS 宏');
   await expect.poll(() => docs.evaluate((slot) => slot.scrollTop)).toBe(410);
+  expect(await sidebar.evaluate((node) => node.isConnected)).toBe(true);
   await page.locator('#search').click();
   const search = page.getByRole('dialog').getByRole('textbox');
   await expect(search).toBeVisible();
@@ -182,6 +191,63 @@ test('真实联邦容器加载两个独立入口，保留阅读状态并委托�
   await page.locator('#dispose').click();
   await expect(page.locator('.ac-portal-remote')).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test('慢网切文时目录保持可用，晚到的分块不会覆盖新正文，返回恢复锚点', async ({ page, baseURL }) => {
+  await installQualityGateMocks(page);
+  await mountPortal(page, baseURL, { initialDoc: '/docs/core/css/scss#滚动', retained: true });
+  await expect(page.locator('#portalSlot h1')).toHaveText('acongm');
+  await page.locator('#swap').click();
+  const docs = page.locator('#docsSlot');
+  const title = docs.locator('#nd-page h1');
+  await expect(title).toHaveText('常用 SCSS 宏');
+  await expect(docs.locator('#滚动')).toBeInViewport();
+  await expect.poll(() => docs.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+  const sidebar = await docs.locator('#nd-sidebar').elementHandle();
+  await docs.locator('#nd-sidebar button[aria-haspopup="dialog"]').first().click();
+  const menu = page.locator('[data-radix-popper-content-wrapper] .fd-scroll-container');
+  await expect(menu).toBeVisible();
+  // 模拟历史切换，不产生点击外部时由浮层自行触发的关闭。
+  await page.locator('#swap').evaluate((button: HTMLButtonElement) => button.click());
+  await expect(menu).toBeHidden();
+  await expect(docs).toBeHidden();
+  expect(await sidebar.evaluate((node) => node.isConnected)).toBe(true);
+  await page.keyboard.press('ControlOrMeta+k');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.locator('#swap').click();
+  await expect(docs.locator('#滚动')).toBeInViewport();
+  const chunk = /\/mf\/static\/js\/async\/[^/?]+\.js$/;
+  const blocked = Promise.withResolvers<void>();
+  const request = page.waitForRequest(chunk);
+  await page.route(chunk, async (route) => {
+    await blocked.promise;
+    await route.continue();
+  }, { times: 1 });
+  const jsLink = docs.locator('#nd-sidebar a[href$="/docs/core/JavaScript"]').first();
+  await jsLink.click();
+  const pending = await request;
+  try {
+    await expect(docs.getByRole('progressbar', { name: 'js 基础知识' })).toBeInViewport();
+    await expect(jsLink).toHaveAttribute('data-active', 'true');
+    await expect(page.locator('#detail')).toHaveText('js 基础知识');
+    const reactLink = docs.locator('#nd-sidebar a[href$="/docs/core/react"]').first();
+    await reactLink.click();
+    await expect(reactLink).toHaveAttribute('data-active', 'true');
+    await expect(title).toHaveText('React（INDEX）');
+  } finally {
+    blocked.resolve();
+  }
+  const late = await pending.response();
+  if (!late) throw new Error('被延迟的文章请求未返回');
+  expect(late.ok()).toBe(true);
+  await late.finished();
+  await expect(title).toHaveText('React（INDEX）');
+  await page.goBack();
+  await expect(title).toHaveText('js 基础知识');
+  await page.goBack();
+  await expect(title).toHaveText('常用 SCSS 宏');
+  await expect(docs.locator('#滚动')).toBeInViewport();
+  expect(await sidebar.evaluate((node) => node.isConnected)).toBe(true);
 });
 
 test('联邦文档恢复会话失败时只显示一个警告，键盘重试恢复输入', async ({ page, baseURL }) => {

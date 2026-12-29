@@ -4,7 +4,7 @@ declare module 'portal-content' {
   import type { SummariesV1Snapshot } from '@acongm-peng/kb-types';
   import type { MDXContent } from 'mdx/types';
   export const files: VirtualFile<{
-    pageData: PageData & { full?: boolean; reuse?: boolean };
+    pageData: PageData & { title: string; full?: boolean; reuse?: boolean };
     metaData: MetaData;
   }>[];
   export const articles: Record<string, () => Promise<{

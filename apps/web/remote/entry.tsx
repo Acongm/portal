@@ -6,25 +6,17 @@ import { resolveTheme } from '@acongm-peng/platform-header/theme';
 import HomePage from '@/components/home-page';
 import { HeaderBindings } from './header';
 import { PortalNavigation, useLocation } from './navigation';
-import { ReadingBoundary, ReadingPosition } from './reading';
+import { ReadingBoundary, ReadingPlaceholder, ReadingPosition, type ReadingProps } from './reading';
 import './styles.css';
 
 const instances = new WeakMap<HTMLElement, () => void>();
 
-const Page = ({ pathname, container, positions }: {
-  pathname: string;
-  container: HTMLElement;
-  positions: Map<string, number>;
-}) => {
-  // 在 Suspense 的父级保存加载器，避免首次挂起时反复创建；重试和切文章才会创建新加载器。
-  const [Document] = useState(() => lazy(async () => {
-    const { loadDocument } = await import('./documents');
-    return loadDocument(pathname);
-  }));
+const Documents = (props: ReadingProps & { onRetry?: () => void }) => {
+  // 只在首次进入文档或加载索引失败重试时创建，切换正文时保留整个目录。
+  const [Reader] = useState(() => lazy(() => import('./documents')));
   return (
-    <Suspense fallback={<progress />}>
-      {pathname === '/' ? <><HeaderBindings /><HomePage /></> : <Document container={container} />}
-      <ReadingPosition container={container} positions={positions} />
+    <Suspense fallback={<ReadingPlaceholder />}>
+      <Reader {...props} />
     </Suspense>
   );
 };
@@ -32,21 +24,30 @@ const Page = ({ pathname, container, positions }: {
 const Content = ({ container, onRetry }: { container: HTMLElement; onRetry?: () => void }) => {
   const { localPath } = useLocation();
   const [positions] = useState(() => new Map<string, number>());
-  const pathname = localPath.split(/[?#]/, 1)[0];
+  const home = localPath.split(/[?#]/, 1)[0] === '/';
   return (
-    <ReadingBoundary key={pathname} path={localPath} onRetry={onRetry}>
-      <Page pathname={pathname} container={container} positions={positions} />
+    <ReadingBoundary key={home ? 'home' : 'docs'} path={localPath} onRetry={onRetry}>
+      {home ? (
+        <>
+          <HeaderBindings />
+          <HomePage />
+          <ReadingPosition container={container} positions={positions} />
+        </>
+      ) : (
+        <Documents container={container} positions={positions} onRetry={onRetry} />
+      )}
     </ReadingBoundary>
   );
 };
 
-// 两个入口共用联邦容器，各自持有 React 19 根与阅读状态。离开时摘下 DOM，避免同名
-// Fumadocs 目录、锚点和浮层互相命中；只在宿主主动释放时销毁组件。
+// 新宿主把文档统一分发到 docs，切换时由宿主控制可见性，保留内容直到下一页就绪。
+// 旧宿主可同时挂载两份文档，仍需摘下非活动容器，避免目录与锚点 ID 冲突。
 export const mount = (
   element: HTMLElement,
   { bridge, reloadModule }: RemoteProps & { reloadModule?: () => void },
 ) => {
   if (instances.has(element)) return;
+  const retained = Boolean(element.closest('[data-project="portal"], [data-project="docs"]'));
   const container = document.createElement('div');
   const view = document.createElement('div');
   container.append(view);
@@ -58,8 +59,11 @@ export const mount = (
     container.classList.add('ac-portal-remote');
     container.classList.toggle('dark', color === 'dark');
     container.dataset.theme = color;
-    if (active && !container.parentNode) element.append(container);
-    if (!active) container.remove();
+    if (retained || active) {
+      if (!container.parentNode) element.append(container);
+    } else {
+      container.remove();
+    }
   };
   sync();
   const unsubscribe = bridge.subscribe(sync);
