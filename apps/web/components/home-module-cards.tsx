@@ -1,3 +1,4 @@
+import { ArrowRight } from '@acongm-peng/base-ui/icons';
 import { Link } from 'fumadocs-core/framework';
 import { getDomainIcon } from '@/lib/domain-icons';
 import { Badge } from '@/components/ui/badge';
@@ -34,7 +35,7 @@ export function HomeModuleCards() {
                 href={getDomainHref(domain.id)}
                 className="shrink-0 text-sm font-medium text-primary hover:underline max-md:flex max-md:min-h-11 max-md:items-center"
               >
-                进入领域 →
+                进入领域 <ArrowRight size={16} className="inline-block" />
               </Link>
             </div>
 
@@ -82,7 +83,7 @@ export function HomeModuleCards() {
                                 </p>
                               ) : null}
                               <span className="mt-4 hidden text-xs font-medium text-primary md:inline-flex">
-                                进入文档 →
+                                进入文档 <ArrowRight size={16} className="inline-block" />
                               </span>
                             </Link>
                           </Card>
