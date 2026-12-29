@@ -1,64 +1,13 @@
 import type { LinkItemType } from 'fumadocs-ui/layouts/shared';
-import type { LucideIcon } from 'lucide-react';
-import {
-  AppWindow,
-  Atom,
-  BookOpen,
-  Braces,
-  Bug,
-  ClipboardList,
-  Code2,
-  Component,
-  FileType,
-  FileUser,
-  Flower2,
-  Gauge,
-  GitBranch,
-  GraduationCap,
-  MessageSquare,
-  Newspaper,
-  Package,
-  Palette,
-  School,
-  Server,
-  Shapes,
-  Sparkles,
-  Wrench,
-} from 'lucide-react';
+import { getDomainIcon } from '@/lib/domain-icons';
 import {
   docDomains,
   getDomainHref,
   getModuleHref,
 } from '@/lib/modules.registry';
 
-const iconMap: Record<string, LucideIcon> = {
-  Code2,
-  Flower2,
-  School,
-  Newspaper,
-  Braces,
-  FileType,
-  Palette,
-  Atom,
-  Component,
-  Shapes,
-  Package,
-  Server,
-  GitBranch,
-  Gauge,
-  Wrench,
-  AppWindow,
-  BookOpen,
-  Sparkles,
-  Bug,
-  ClipboardList,
-  GraduationCap,
-  MessageSquare,
-  FileUser,
-};
-
 function DomainIcon({ name }: { name?: string }) {
-  const Icon = iconMap[name ?? ''] ?? BookOpen;
+  const Icon = getDomainIcon(name);
   return <Icon aria-hidden />;
 }
 

@@ -1,65 +1,14 @@
 import { Link } from 'fumadocs-core/framework';
-import type { LucideIcon } from 'lucide-react';
-import {
-  AppWindow,
-  Atom,
-  BookOpen,
-  Braces,
-  Bug,
-  ClipboardList,
-  Code2,
-  Component,
-  FileType,
-  FileUser,
-  Flower2,
-  Gauge,
-  GitBranch,
-  GraduationCap,
-  MessageSquare,
-  Newspaper,
-  Package,
-  Palette,
-  School,
-  Server,
-  Shapes,
-  Sparkles,
-  Wrench,
-} from 'lucide-react';
+import { getDomainIcon } from '@/lib/domain-icons';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { docDomains, getDomainHref, getModuleHref } from '@/lib/modules.registry';
-
-const iconMap: Record<string, LucideIcon> = {
-  Code2,
-  Flower2,
-  School,
-  Newspaper,
-  Braces,
-  FileType,
-  Palette,
-  Atom,
-  Component,
-  Shapes,
-  Package,
-  Server,
-  GitBranch,
-  Gauge,
-  Wrench,
-  AppWindow,
-  BookOpen,
-  Sparkles,
-  Bug,
-  ClipboardList,
-  GraduationCap,
-  MessageSquare,
-  FileUser,
-};
 
 export function HomeModuleCards() {
   return (
     <div className="space-y-7 md:space-y-16">
       {docDomains.map((domain) => {
-        const DomainIcon = iconMap[domain.icon ?? ''] ?? BookOpen;
+        const DomainIcon = getDomainIcon(domain.icon);
         const domainAccent = domain.accent ?? 'var(--primary)';
         const hasModules = (domain.categories ?? []).some((c) => c.modules.length > 0);
 
@@ -102,7 +51,7 @@ export function HomeModuleCards() {
                     </h3>
                     <div className="grid md:grid-cols-2 md:gap-4 lg:grid-cols-3 xl:grid-cols-4">
                       {category.modules.map((module) => {
-                        const Icon = iconMap[module.icon ?? ''] ?? BookOpen;
+                        const Icon = getDomainIcon(module.icon);
                         const accent = module.accent ?? domainAccent;
 
                         return (

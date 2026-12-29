@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { SidebarTrigger, useSidebar } from 'fumadocs-ui/layouts/docs/slots/sidebar';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { PanelLeft } from 'lucide-react';
+import { PanelLeft } from '@acongm-peng/platform-header/icons';
 import { ProjectSwitcher, useHistorySwipe } from '@acongm-peng/platform-header';
 import { openStandaloneProject } from '@acongm-peng/platform-header/remote';
 import '@acongm-peng/platform-header/style.css';
